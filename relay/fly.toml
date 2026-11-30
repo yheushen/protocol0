@@ -1,0 +1,43 @@
+# Fly.io settings for the protocol0 relay. Nothing here is deployed until you run `fly deploy`.
+# Steps: docs/relay/DEPLOY.md
+
+# CHANGE ME: an app name is unique on all of Fly. Use letters, digits and hyphens.
+app = 'protocol0-relay-yheu'
+# CHANGE ME if you like: the place of the machine. `fly platform regions` lists them.
+primary_region = 'sin'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  # The port the relay listens on inside the machine. It must match internal_port below.
+  PORT = '8080'
+  RELAY_MODE = 'production'
+  # The volume (see [mounts]) holds the boxes, so they survive a restart.
+  RELAY_DIR = '/data'
+  # Fly puts the real address of the sender in this header. The rate limit per address needs it.
+  RELAY_TRUST_PROXY_HEADER = 'fly-client-ip'
+
+[mounts]
+  source = 'relay_data'
+  destination = '/data'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # The relay keeps its boxes in memory and on 1 volume, so there must be exactly 1 machine.
+  auto_stop_machines = 'off'
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = '10s'
+    interval = '30s'
+    method = 'GET'
+    timeout = '5s'
+    path = '/health'
+
+[[vm]]
+  memory = '512mb'
+  cpu_kind = 'shared'
+  cpus = 1

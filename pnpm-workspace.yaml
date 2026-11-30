@@ -1,0 +1,13 @@
+packages:
+  - protocol0
+  - protocol0-tests
+  - pubstad
+  - tiny-example
+  - relay
+
+# Build scripts: allow only what the app needs. Native add-ons stay off.
+allowBuilds:
+  msgpackr-extract: false
+  electron: true
+  esbuild: true
+  electron-winstaller: false

@@ -1,0 +1,30 @@
+{
+  "name": "protocol0-tests",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@localfirst/auth": "7.0.0",
+    "@localfirst/crdx": "7.0.0",
+    "@localfirst/relay": "^4.2.2",
+    "@types/node": "^26.6.11",
+    "libsodium-wrappers-sumo": "0.7.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "protocol0": "workspace:*",
+    "relay": "workspace:*"
+  },
+  "scripts": {
+    "test": "vitest run --reporter=verbose",
+    "attack": "tsx --conditions=protocol0-source bin/attack.ts",
+    "probe": "vitest run --reporter=verbose probe",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "exports": {
+    ".": "./src/attacks.ts"
+  },
+  "types": "./src/attacks.ts"
+}

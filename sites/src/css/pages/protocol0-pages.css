@@ -1,0 +1,39 @@
+/* The plain pages of protocol0.org: Report a security problem, the threat model and the missing page. */
+
+.plain { max-width: 760px; margin: 0 auto; padding: 64px 40px 80px; }
+.plain h1 { font-size: 44px; font-weight: 700; line-height: 1.1; }
+.plain h2 { margin-top: 40px; font-size: 24px; font-weight: 700; line-height: 1.25; }
+.plain p { margin-top: 16px; font-size: 17px; line-height: 1.6; }
+.plain .plain-lead { margin-top: 18px; font-size: 18px; color: var(--grey); }
+.plain a { text-decoration: underline; }
+.plain a.btn { text-decoration: none; }
+.plain .kicker { margin: 0 0 12px; font-size: 14px; color: var(--grey); }
+.plain-list { margin-top: 16px; padding-left: 22px; list-style: disc; font-size: 17px; line-height: 1.6; }
+.plain-list.numbered { list-style: decimal; }
+.plain-list li { margin-top: 10px; padding-left: 4px; }
+.plain-list li::marker { color: var(--blue); font-weight: 600; }
+.plain-act, .plain-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.plain .btn-lg { height: 48px; width: 240px; font-size: 15px; }
+.plain .btn-line { border-color: var(--text); }
+.plain .btn-line:hover { background: var(--band); }
+
+/* The text of docs/SECURITY.md or docs/THREAT-MODEL.md, when the file exists. */
+.md h2 { margin-top: 36px; }
+.md h3 { margin-top: 28px; font-size: 19px; font-weight: 700; }
+.md ul, .md ol { margin-top: 14px; padding-left: 22px; font-size: 17px; line-height: 1.6; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md li { margin-top: 8px; }
+.md code { font-size: 14px; background: #f0f2f6; padding: 1px 5px; }
+.md figure.code { margin-top: 16px; }
+.md figure.code code { background: none; padding: 0; }
+
+@media (max-width: 719px) {
+  .plain { padding: 36px 24px 56px; }
+  .plain h1 { font-size: 32px; }
+  .plain h2 { margin-top: 32px; font-size: 21px; }
+  .plain p, .plain-list, .md ul, .md ol { font-size: 16px; }
+  .plain .plain-lead { font-size: 16px; }
+  .plain-act, .plain-btns { flex-direction: column; gap: 10px; }
+  .plain .btn-lg { width: 100%; }
+}

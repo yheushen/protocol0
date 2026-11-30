@@ -1,0 +1,15 @@
+node_modules/
+.tools/
+dist/
+protocol0/dist/
+out/
+release/
+coverage/
+*.log
+.DS_Store
+test-results/
+playwright-report/
+.tmp/
+pubstad/.e2e-data/
+**/.keystore-test/
+release/

@@ -1,0 +1,52 @@
+{
+  "name": "protocol0",
+  "version": "0.1.0",
+  "description": "Rules for a group that trusts no server: a record of signed entries, where a change counts only when more than half of the members signed it.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "protocol0",
+    "group",
+    "governance",
+    "decisions",
+    "signatures",
+    "local-first",
+    "peer-to-peer",
+    "ed25519"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yheushen/protocol0.git",
+    "directory": "protocol0"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "protocol0-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^3.2.0",
+    "@noble/hashes": "^2.4.0",
+    "libsodium-wrappers": "^0.8.4"
+  },
+  "devDependencies": {
+    "@types/libsodium-wrappers": "^0.8.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

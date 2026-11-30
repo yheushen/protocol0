@@ -1,0 +1,76 @@
+# Builds the Windows installer of Pubstad on a Windows runner.
+# It has never run. It waits for Yheu-Shen's word (see docs/RELEASE-CHECKLIST.md).
+# It is started by hand only, from the Actions tab of the repository.
+#
+# Signing is optional. With no signing secret in the repository, the installer is built unsigned.
+# Option A, a certificate from a certificate authority, as a .pfx file:
+#   secrets WIN_CSC_LINK (the .pfx file in base64) and WIN_CSC_KEY_PASSWORD
+# Option B, Azure Artifact Signing (called Trusted Signing before):
+#   secrets AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET,
+#   AZURE_SIGN_ENDPOINT, AZURE_SIGN_ACCOUNT, AZURE_SIGN_PROFILE and AZURE_SIGN_PUBLISHER
+# When both are set, option A wins. No step prints a secret.
+name: Windows installer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      # Only "true" or "false" lands here, never the secret itself.
+      HAS_CERTIFICATE: ${{ secrets.WIN_CSC_LINK != '' }}
+      HAS_AZURE: ${{ secrets.AZURE_CLIENT_SECRET != '' && secrets.AZURE_SIGN_ENDPOINT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Turn on pnpm (the same version as the project)
+        run: |
+          corepack enable
+          corepack prepare pnpm@12.23.0 --activate
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Download the Electron files
+        run: node pubstad/node_modules/electron/install.js
+      - name: Test
+        run: pnpm test
+
+      - name: Build the installer, unsigned
+        if: env.HAS_CERTIFICATE != 'true' && env.HAS_AZURE != 'true'
+        run: pnpm --filter pubstad build:win
+
+      - name: Build the installer, signed with a certificate file (optional)
+        if: env.HAS_CERTIFICATE == 'true'
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: pnpm --filter pubstad build:win
+
+      - name: Build the installer, signed with Azure Artifact Signing (optional)
+        if: env.HAS_AZURE == 'true' && env.HAS_CERTIFICATE != 'true'
+        shell: bash
+        working-directory: pubstad
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SIGN_ENDPOINT: ${{ secrets.AZURE_SIGN_ENDPOINT }}
+          AZURE_SIGN_ACCOUNT: ${{ secrets.AZURE_SIGN_ACCOUNT }}
+          AZURE_SIGN_PROFILE: ${{ secrets.AZURE_SIGN_PROFILE }}
+          AZURE_SIGN_PUBLISHER: ${{ secrets.AZURE_SIGN_PUBLISHER }}
+        run: |
+          # A config file for this run only. It extends electron-builder.yml and adds the Azure values.
+          node -e "const e=process.env;require('fs').writeFileSync('electron-builder.azure.json',JSON.stringify({extends:'electron-builder.yml',win:{azureSignOptions:{endpoint:e.AZURE_SIGN_ENDPOINT,codeSigningAccountName:e.AZURE_SIGN_ACCOUNT,certificateProfileName:e.AZURE_SIGN_PROFILE,publisherName:e.AZURE_SIGN_PUBLISHER}}}))"
+          node scripts/build.mjs
+          node node_modules/electron-builder/cli.js --win --config electron-builder.azure.json --publish never
+          rm electron-builder.azure.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pubstad-windows
+          path: pubstad/release/*.exe

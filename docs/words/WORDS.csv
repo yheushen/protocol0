@@ -1,0 +1,1009 @@
+key,words,screen,type
+shell.app,Pubstad,shell,label
+shell.nav.groups,Groups,shell,label
+shell.nav.you,You,shell,label
+shell.nav.apps,Apps,shell,label
+shell.tabs.overview,Overview,shell,label
+shell.tabs.talk,Talk,shell,label
+shell.tabs.decide,Decide,shell,label
+shell.tabs.keep,Keep,shell,label
+shell.tabs.teams,Teams,shell,label
+shell.tabs.members,Members,shell,label
+shell.tabs.record,Record,shell,label
+shell.tabs.helper,Helper,shell,label
+shell.tabs.community,Community,shell,label
+shell.kits.talk,Talk kit,shell,label
+shell.kits.decide,Decide kit,shell,label
+shell.kits.keep,Keep kit,shell,label
+shell.kits.empty,No kit,shell,label
+shell.side.yourGroups,Your groups,shell,label
+shell.side.empty,Your communities will appear here once you start or join one.,shell,sentence
+shell.side.allGroups,All groups,shell,label
+shell.side.newGroup,Start or join a group,shell,label
+shell.side.search,Search or jump to,shell,label
+shell.side.keyMac,Cmd K,shell,label
+shell.side.keyOther,Ctrl K,shell,label
+shell.side.keyWord,Key,shell,label
+shell.side.keyWhere,(mac ? 'on this Mac' : 'on this computer'),shell,label
+shell.side.waiting,${n(k)} waiting for your signature,shell,label
+shell.side.openDecisions,${n(k)} open decisions,shell,label
+shell.search.placeholder,"Search groups, decisions, members and sub chats",shell,label
+shell.search.kinds.group,Group,shell,label
+shell.search.kinds.decision,Decision,shell,label
+shell.search.kinds.member,Member,shell,label
+shell.search.kinds.subchat,Sub chat,shell,label
+shell.search.decision,Decision ${n(no)}. ${title},shell,label
+shell.search.netDecision,Network decision ${n(no)}. ${title},shell,label
+shell.search.none,"No group, decision, member or sub chat matches these words.",shell,sentence
+shell.search.hint,"Press Enter to open the first result, or use the arrow keys to pick another.",shell,sentence
+shell.signed.decided,"You signed and ${n(count)} of ${n(size)} have signed, so ${what} is decided.",shell,sentence
+shell.signed.open,"You signed and ${n(count)} of ${n(size)} have signed, and it needs ${n(needed)} signatures.",shell,sentence
+shell.signed.groupsDecided,"You signed and ${n(groups)} of ${n(size)} groups have signed, so ${what} is decided.",shell,sentence
+shell.signed.groupsOpen,"You signed and ${n(groups)} of ${n(size)} groups have signed, and it needs ${n(needed)} groups.",shell,sentence
+shell.signed.townsDecided,"You signed and ${n(towns)} of ${n(size)} towns have signed, so ${what} is decided.",shell,sentence
+shell.signed.townsOpen,"You signed and ${n(towns)} of ${n(size)} towns have signed, and it needs ${n(needed)} towns.",shell,sentence
+shell.signed.what.pause,the pause,shell,label
+shell.signed.what.hide,the hiding of the post,shell,label
+shell.signed.what.page,the change of the page,shell,label
+shell.signed.what.constitution,the change of the constitution,shell,label
+shell.signed.what.object,the objection,shell,label
+"shell.signed.what[""member.add""]",the new member,shell,label
+"shell.signed.what[""member.remove""]",the removal,shell,label
+"shell.signed.what[""team.create""]",the new team,shell,label
+"shell.signed.what[""team.members""]",the new member list of the team,shell,label
+shell.signed.whatOther,the decision,shell,label
+shell.signed.close,Close,shell,label
+shell.goThere,Go there,shell,label
+shell.startAgain,Start again,shell,label
+shell.loading,Opening the record,shell,label
+shell.exampleSign,Example members sign,shell,label
+shell.onlyExample,Only in example groups,shell,label
+shell.groupCaption,A group of ${n(o.members)} members with ${n(o.teams)} teams and ${n(o.entries)} entries in its record. It runs protocol0 ${o.version} with the code ${o.code}.,shell,sentence
+shell.error,Every copy refused this because ${msg}.,shell,sentence
+shell.captions.flood,"o.tab === 'members'
+          ? `${n(o.members)} volunteers in ${n(o.groups)} towns. Each volunteer signs in their own town.`
+          : `A network of ${n(o.groups)} towns that runs protocol0 ${o.version} with the code ${o.code}.`",shell,sentence
+shell.captions.fishers,A co-op of ${n(o.members)} fishing families who share 1 bay. It opens on talk.,shell,sentence
+shell.captions.land,A trust of ${n(o.members)} households who own land together. It opens on its pages.,shell,sentence
+shell.captions.renters,An online group of ${n(o.members)} renters in 1 city who met in this app. It opens on talk.,shell,sentence
+shell.captions.scam,A group of ${n(o.members)} members inside the Scam List network of 5 groups. It opens on a page.,shell,sentence
+shell.captions.riders,"An online group of ${n(o.members)} delivery riders in 1 city, with 12 moderators. It opens on talk.",shell,sentence
+shell.tabCaptions.flood.decide,Decisions of the ${n(o.groups)} towns,shell,label
+shell.tabCaptions.flood.keep,'Pages of the network',shell,label
+shell.tabCaptions.flood.teams,${n(o.groups)} towns and ${n(o.teams)} teams with their own decisions,shell,label
+shell.tabCaptions.flood.helper,'The helper of the network',shell,label
+shell.tabCaptions.fishers.decide,'Decisions of the co-op',shell,label
+shell.tabCaptions.land.decide,'Decisions of the trust',shell,label
+shell.story.step1,Step 1 of 8. Make your key.,shell,sentence
+shell.story.step2,Step 2 of 8. Open the network Flood Relief Network.,shell,sentence
+shell.story.step3,Step 3 of 8. Read the thread on money for Hill End in Talk.,shell,sentence
+shell.story.step4,Step 4 of 8. Sign network decision 9 in Decide.,shell,sentence
+shell.story.step5,Step 5 of 8. Let ${k === 1 ? '1 more town' : `${k} more towns`} sign in Decide.,shell,sentence
+shell.story.step6,Step 6 of 8. See the changed page in Keep.,shell,sentence
+shell.story.step7,Step 7 of 8. Find your signature in the Record.,shell,sentence
+shell.story.step8,Step 8 of 8. Try to break the group in the Record.,shell,sentence
+shell.story.done1,"The story is done. Next, open the Riders Forum.",shell,sentence
+shell.story.done2,The story is done. A member appeals in the Riders Forum.,shell,sentence
+shell.story.done3,"The story is done. Next, open the Renters Forum.",shell,sentence
+shell.groupsCaption,${o.mac ? 'This Mac' : 'This computer'} holds ${o.groups === 1 ? '1 group' : `${n(o.groups)} groups`} and every app that runs protocol0 can open them.,shell,sentence
+shell.outsideTabs.groups,Your groups,shell,label
+shell.outsideTabs.startGroup,Start a group,shell,label
+shell.outsideTabs.join,Join with a code,shell,label
+shell.outsideTabs.you,You,shell,label
+shell.outsideTabs.apps,Apps,shell,label
+shell.outsideTitles.start[0],Start on this computer,shell,label
+shell.outsideTitles.start[1],"Pubstad makes a key for you on this computer. No server holds an account, and you choose no password.",shell,sentence
+shell.outsideTitles.groups[0],Your groups,shell,label
+shell.outsideTitles.groups[1],"Every protocol0 group on this computer is listed here, whichever app made it.",shell,sentence
+shell.outsideTitles.startGroup[0],Start a group,shell,label
+shell.outsideTitles.startGroup[1],You need nobody's permission. The group can change each choice later by a decision.,shell,sentence
+shell.outsideTitles.join[0],Join with a code,shell,label
+shell.outsideTitles.join[1],A member of a group emailed you a code. You join as a guest with no vote.,shell,sentence
+shell.outsideTitles.you[0],You,shell,label
+shell.outsideTitles.you[1],Your key lives on your computers and no server holds an account for you.,shell,sentence
+shell.outsideTitles.apps[0],Apps,shell,label
+shell.outsideTitles.apps[1],An app is a program that runs protocol0. A group is a record that these apps open.,shell,sentence
+outside.open,Open,outside,label
+outside.words.warning,"Anyone who has these words can use your key, so never type them into a website or a chat.",outside,sentence
+outside.start.welcome,Welcome to Pubstad,outside,label
+outside.start.intro,Your key lives on this computer and no server holds an account for you. These 3 steps take about 2 minutes.,outside,sentence
+outside.start.name,Your name,outside,label
+outside.start.note,The members of your groups see this name next to your key.,outside,sentence
+outside.start.step1,Make your key,outside,label
+outside.start.step1Text,Pubstad makes a key on this computer and shows it to you as 24 words.,outside,sentence
+outside.start.step1Done,Your key is made on this computer and its short code is ${code}.,outside,sentence
+outside.start.make,Make my key,outside,label
+outside.start.step2,Write down the 24 words,outside,label
+outside.start.step2Text,The 24 words bring your key back if you ever lose this computer.,outside,sentence
+outside.start.showWords,Show the words,outside,label
+outside.start.hideWords,Hide the words,outside,label
+outside.start.step3,Start a community or join one,outside,label
+outside.start.step3Text,You can start with a kit or join with a code that a member sends you.,outside,sentence
+outside.start.startCommunity,Start a community,outside,label
+outside.start.join,Join with a code,outside,label
+outside.start.openExamples,Open the 6 example groups,outside,label
+outside.start.opening,Opening the 6 example groups,outside,label
+outside.groups.none,"No group is on this computer yet. Start a community, join one with a code, or open the example groups to look around.",outside,sentence
+outside.groups.forumCard,An online group of ${n(members)} renters in 1 city,outside,sentence
+outside.groups.floodCard,A network of ${n(towns)} town groups with ${n(members)} volunteers,outside,sentence
+outside.groups.fishersCard,A co-op of ${n(members)} fishing families who share 1 bay,outside,sentence
+outside.groups.landCard,A trust of ${n(members)} households who own land together,outside,sentence
+outside.groups.scamCard,A group of ${n(members)} members inside a network of ${n(groups)} groups,outside,sentence
+outside.groups.ridersCard,"An online group of ${n(members)} delivery riders in 1 city, with ${n(mods)} moderators",outside,sentence
+outside.groups.forumJoin,"o.done ? `${o.name} joined with ${n(o.count)} of ${n(o.size)} signatures.` : `${o.name} asks to join, and ${n(o.count)} of ${n(o.size)} members have signed.`",outside,sentence
+outside.groups.forumNoJoin,No one asks to join this forum at the moment.,outside,sentence
+outside.groups.forumLine,"o.join && o.hide ? 'A join request and a post wait for your signature.' : o.join || o.hide ? '1 thing waits for your signature.' : 'Nothing waits for you, and the group talks.'",outside,sentence
+outside.groups.floodLine,"o.decided
+          ? `Network decision ${n(o.no)} is decided with ${n(o.signed)} of ${n(o.size)} towns.`
+          : `Network decision ${n(o.no)} has ${n(o.signed)} of ${n(o.size)} towns and ${o.mine ? 'your town has signed.' : 'your town is missing.'}`",outside,sentence
+outside.groups.floodNone,No network decision is open in this network.,outside,sentence
+outside.groups.decisionLine,"o.decided
+          ? `Decision ${n(o.no)} is decided with ${n(o.count)} signatures.`
+          : `Decision ${n(o.no)} has ${n(o.count)} of the ${n(o.needed)} signatures it needs, and ${o.mine ? 'yours is 1 of them.' : 'yours is missing.'}`",outside,sentence
+outside.groups.decisionNone,No decision is open in this group at the moment.,outside,sentence
+outside.groups.netTop,Network decision ${n(no)}. ${title}.,outside,label
+outside.groups.netShort,"o.decided
+          ? `${n(o.signed)} of ${n(o.groups)} groups have signed, so the site is listed.`
+          : `${n(o.signed)} of ${n(o.groups)} groups have signed, and ${o.mine ? 'yours is one of them.' : 'yours is missing.'}`",outside,sentence
+outside.groups.netNone,No network decision is open at the moment.,outside,sentence
+outside.groups.ridersTop,"o.phase === 'pause'
+          ? `The moderators decide on a pause, and ${n(o.count)} of ${n(o.size)} have signed.`
+          : o.phase === 'appeal'
+            ? `A paused member appeals, and ${n(o.count)} of ${n(o.size)} members have signed.`
+            : o.phase === 'ended'
+              ? `The pause ended after an appeal to all ${n(o.size)} members.`
+              : `The pause is decided with ${n(o.count)} of ${n(o.size)} signatures.`",outside,sentence
+outside.groups.ridersNoPause,No pause is open in this group.,outside,sentence
+outside.groups.ridersLine,"o.phase === 'pause'
+          ? `You are a moderator, and ${o.mine ? 'you have signed.' : 'your signature is missing.'}`
+          : o.phase === 'appeal'
+            ? 'The appeal is open in every sub chat.'
+            : o.phase === 'ended'
+              ? 'Nothing waits for you, and the group talks.'
+              : 'The member can still appeal to all members.'",outside,sentence
+outside.groups.waitHeading,Waiting for you,outside,label
+outside.groups.nothingWaits,Nothing waits for you.,outside,label
+outside.groups.waitFlood,(more > 0 ? `Sign network decision ${n(no)} and ${n(more)} more` : `Sign network decision ${n(no)}`),outside,label
+outside.groups.waitFishers,Sign the bay closure or object,outside,label
+outside.groups.waitLand,Sign the sale of the north field or object,outside,label
+outside.groups.waitForum,o.join && o.hide ? `Let ${o.join} in and hide 1 post` : o.join ? `Let ${o.join} in` : 'Hide 1 post',outside,label
+outside.groups.waitNet,Sign network decision ${n(no)},outside,label
+outside.groups.waitRiders,Sign the pause for ${name},outside,label
+outside.groups.otherHeading,Other groups,outside,label
+outside.groups.otherKind,"o.role === 'guest'
+          ? `${o.members === 1 ? '1 member' : `${n(o.members)} members`}. You are a guest with no vote.`
+          : `${o.members === 1 ? '1 member' : `${n(o.members)} members`}. ${o.kit}. ${o.setting}.${o.members === 1 ? ' You are the only member.' : ''}`",outside,label
+"outside.groups.settings[""more than half""]",More than half,outside,label
+outside.groups.settings.everyone,Everyone,outside,label
+"outside.groups.settings[""2 of every 3""]",2 of every 3,outside,label
+outside.startGroup.h1,1. What it is mostly for,outside,label
+outside.startGroup.h1note,"Every kit has talk, decide and keep. The kit sets what opens first.",outside,sentence
+outside.startGroup.kits[0][0],talk,outside,label
+outside.startGroup.kits[0][1],Talk,outside,label
+outside.startGroup.kits[0][2],A forum with threads and a live chat.,outside,sentence
+outside.startGroup.kits[1][0],decide,outside,label
+outside.startGroup.kits[1][1],Decide,outside,label
+outside.startGroup.kits[1][2],A council that votes on proposals.,outside,sentence
+outside.startGroup.kits[2][0],keep,outside,label
+outside.startGroup.kits[2][1],Keep,outside,label
+outside.startGroup.kits[2][2],"Shared pages, such as a list or a guide.",outside,sentence
+outside.startGroup.kits[3][0],empty,outside,label
+outside.startGroup.kits[3][1],Empty,outside,label
+outside.startGroup.kits[3][2],No kit. The group adds parts later by a decision.,outside,sentence
+outside.startGroup.h2,2. Its constitution,outside,label
+outside.startGroup.h2note,This is how many members sign a change. protocol0 accepts no number at or below half.,outside,sentence
+outside.startGroup.rules[0][0],half,outside,label
+outside.startGroup.rules[0][1],More than half,outside,label
+outside.startGroup.rules[1][0],two,outside,label
+outside.startGroup.rules[1][1],2 of every 3,outside,label
+outside.startGroup.rules[2][0],all,outside,label
+outside.startGroup.rules[2][1],Everyone,outside,label
+outside.startGroup.rule,With ${n(members)} members a change needs ${n(signatures)} signatures.,outside,sentence
+outside.startGroup.h3,3. Who is in it,outside,label
+outside.startGroup.h3note,You can start alone and invite people later with a code.,outside,sentence
+outside.startGroup.who[0][0],alone,outside,label
+outside.startGroup.who[0][1],You alone for now,outside,label
+outside.startGroup.who[0][2],"From the second member on, you have 1 signature like everyone.",outside,sentence
+outside.startGroup.who[1][0],inside,outside,label
+outside.startGroup.who[1][1],A group inside a community,outside,label
+outside.startGroup.who[1][2],It counts as 1 group when the community decides.,outside,sentence
+outside.startGroup.nameLabel,Name of the group,outside,label
+outside.startGroup.nameDefault,New group,outside,label
+outside.startGroup.relaysLabel,Relay addresses,outside,label
+outside.startGroup.relaysPlaceholder,relay.protocol0.org,outside,label
+outside.startGroup.relaysNote,"A relay passes entries between computers. Write 1 address on each line, or leave this empty to start without one.",outside,sentence
+outside.startGroup.start,Start this group,outside,label
+outside.startGroup.note,"The first entry of the record is signed with your key, and no server takes part.",outside,sentence
+outside.invite.sentence,You are invited to join ${group} in Pubstad. Open Join with a code and paste this whole text.,outside,sentence
+outside.join.placeholder,Paste the text of the invite or the code,outside,label
+outside.join.name,The name the group sees,outside,label
+outside.join.note,Each code works only once so a copied code cannot let in a second person.,outside,sentence
+outside.join.ask,Ask to join,outside,label
+outside.join.cancel,Cancel,outside,label
+outside.join.doneTitle,You are a guest of ${name},outside,sentence
+outside.join.done1,You can read the group now. You can post after 1 member lets you in.,outside,sentence
+outside.join.done2,You cannot sign until more than half of the ${n(members)} members sign you in.,outside,sentence
+outside.join.back,Back to your groups,outside,label
+outside.join.guestHeading,What a guest can do,outside,label
+outside.join.guest[0][0],Read the group,outside,label
+outside.join.guest[0][1],"Yes, from the first minute",outside,label
+outside.join.guest[1][0],Post in Talk,outside,label
+outside.join.guest[1][1],After 1 member lets the guest in,outside,sentence
+outside.join.guest[2][0],Sign a decision,outside,label
+outside.join.guest[2][1],"No, because a guest has no vote",outside,sentence
+outside.join.guest[3][0],Become a member,outside,label
+outside.join.guest[3][1],By a decision of the group with more than half,outside,sentence
+outside.you.shortCode,Your key has the short code,outside,label
+outside.you.madeOn,This computer made your key on ${day} and it never leaves your computers.,outside,sentence
+outside.you.computersHeading,Computers linked to your key,outside,label
+outside.you.now,Now,outside,label
+outside.you.computerKind,"(o.thisOne ? o.kind : `${o.kind}, linked on ${o.day}`)",outside,label
+outside.you.link,Link another computer,outside,label
+outside.you.shownA,Type the code,outside,label
+outside.you.shownB,on the other computer. The code works for ${n(minutes)} minutes.,outside,sentence
+outside.you.wordsHeading,Words on paper,outside,label
+outside.you.wordsNote,The 24 words are your key in words. Write them on paper in this order.,outside,sentence
+outside.you.wordsButton,Show the words,outside,label
+outside.you.wordsHide,Hide the words,outside,label
+outside.you.restoreLabel,Restore a key from 24 words,outside,label
+outside.you.restoreNote,Type the 24 words with a space between them.,outside,sentence
+outside.you.restoreButton,Restore,outside,label
+outside.you.restored,The key is restored on this computer.,outside,sentence
+outside.you.loseHeading,If you lose this computer,outside,label
+outside.you.loseTown,More than half of a group can sign your new key in. In ${o.town} that means ${n(o.needed)} of its ${n(o.size)} volunteers.,outside,sentence
+outside.you.groupsLine,(k === 1 ? 'A member of 1 group' : `A member of ${n(k)} groups`),outside,label
+outside.you.loseGeneral,More than half of a group can sign your new key in. The number is more than half of its members.,outside,sentence
+outside.you.lose2,A group of 1 needs a second computer or words on paper.,outside,sentence
+outside.you.lose3,No server can reset your key because no server holds it.,outside,sentence
+outside.apps.protocol,protocol0 ${version},outside,label
+outside.apps.itsCode,Its code is,outside,label
+outside.apps.protocolText,The rules as code. Every app below runs this code.,outside,sentence
+outside.apps.pubstad,Pubstad 0.1,outside,label
+outside.apps.thisApp,This app,outside,label
+outside.apps.pubstadText,A program that runs protocol0. It adds 3 kits for a quick start.,outside,sentence
+outside.apps.groupRecord,A record with ${n(members)} members,outside,label
+outside.apps.more,and ${n(k)} more groups,outside,label
+outside.apps.approved,You approved it on ${day},outside,label
+outside.apps.appText,A program by another maker. It runs protocol0 and has no kits.,outside,sentence
+outside.apps.note1,"A group is a record with no code of its own. Every app that runs protocol0 can open it, once you approve that app.",outside,sentence
+outside.apps.note2,An app that breaks a rule gets its entries refused by every other app.,outside,sentence
+outside.apps.runsHeading,What runs what,outside,label
+outside.apps.runs[0][0],protocol0,outside,label
+outside.apps.runs[0][1],Code with the fixed rule. It does nothing until an app runs it.,outside,sentence
+outside.apps.runs[1][0],An app,outside,label
+outside.apps.runs[1][1],"A program that runs protocol0. Pubstad is 1 app, and Tiny example is another.",outside,sentence
+outside.apps.runs[2][0],A group,outside,label
+outside.apps.runs[2][1],A record of signed entries. It holds no code.,outside,sentence
+outside.apps.runs[3][0],A kit,outside,label
+outside.apps.runs[3][1],A starting setup that Pubstad gives to a new group.,outside,sentence
+outside.apps.approve,Approve another app,outside,label
+outside.apps.shownA,Type the code,outside,label
+outside.apps.shownB,in the other app. That app then gets its own key.,outside,sentence
+decide.you,You,decide,label
+decide.group.body,the group,decide,label
+decide.group.by,The group,decide,label
+decide.group.people,members,decide,label
+decide.group.person,member,decide,label
+decide.folk.flood.body,the network,decide,label
+decide.folk.flood.by,The network,decide,label
+decide.folk.flood.people,volunteers,decide,label
+decide.folk.flood.person,volunteer,decide,label
+decide.folk.fishers.body,the co-op,decide,label
+decide.folk.fishers.by,The co-op,decide,label
+decide.folk.fishers.people,families,decide,label
+decide.folk.fishers.person,family,decide,label
+decide.folk.land.body,the trust,decide,label
+decide.folk.land.by,The trust,decide,label
+decide.folk.land.people,households,decide,label
+decide.folk.land.person,household,decide,label
+decide.bodyTeam,the ${name},decide,label
+decide.byTeam,The ${name},decide,label
+decide.today,today,decide,label
+decide.yesterday,yesterday,decide,label
+decide.onDay,on ${d},decide,label
+decide.overview.members,Members,decide,label
+decide.overview.membersNet,Volunteers,decide,label
+decide.overview.memberLineNet,${n(o.needed)} of ${n(o.size)} towns decide for the network.,decide,sentence
+decide.overview.needsNet,The network needs ${n(needed)} towns,decide,label
+decide.overview.mapHeadNet,The ${n(k)} towns of the network,decide,label
+decide.overview.mapVolunteers,${n(c)} volunteers,decide,label
+decide.overview.noteNet,"The charter, the relief fund and the list of towns stay with all ${n(k)} towns.",decide,sentence
+decide.overview.proposeChange,Propose a change,decide,label
+decide.overview.open,Open decisions,decide,label
+decide.overview.waiting,Waiting for your signature,decide,label
+decide.overview.entries,Entries in the record,decide,label
+decide.overview.memberLine,${o.needed === 1 ? '1 signature decides a change' : `${n(o.needed)} signatures decide a change`} for ${o.body}.,decide,sentence
+decide.overview.nextEnds,The next open decision ends ${day}.,decide,sentence
+decide.overview.noneOpen,No decision is open in this group at the moment.,decide,sentence
+decide.overview.lastEntry,The last entry was written ${when}.,decide,sentence
+decide.overview.atTime,${day} at ${time},decide,label
+decide.overview.waitingLine,Decisions ${list},decide,label
+decide.overview.waitingNone,Nothing in this group waits for your signature.,decide,sentence
+decide.overview.and,and,decide,label
+decide.overview.more,${n(c)} more,decide,label
+decide.overview.openHead,Open decisions,decide,label
+decide.overview.needs,"${by}, needs ${n(needed)}",decide,label
+decide.overview.ofCount,${n(c)} of ${n(s)},decide,label
+decide.overview.barLabel,${n(o.count)} of ${n(o.size)} have signed and ${n(o.needed)} are needed,decide,label
+decide.overview.barHint,The thin mark on each bar shows the number of signatures it needs.,decide,sentence
+decide.overview.listNone,No decision is open in this group at the moment.,decide,sentence
+decide.overview.mapHead,${name} and its teams,decide,label
+decide.overview.mapMembers,${n(c)} members,decide,label
+decide.overview.teamCount,(c === 1 ? '1 member' : `${n(c)} members`),decide,label
+decide.overview.teamKeeps,(pages === 1 ? 'Keeps 1 page' : `Keeps ${n(pages)} pages`),decide,label
+decide.overview.teamPowers,Hides posts and pauses members,decide,label
+decide.overview.teamNothing,Keeps no page,decide,label
+decide.overview.teamSigned,${n(c)} of ${n(s)} signed,decide,label
+decide.overview.teamNote,The constitution and the member list stay with all ${n(o.size)} ${o.people}.,decide,sentence
+decide.overview.teamNoteNone,"This group has no team, so all ${n(o.size)} ${o.people} decide everything.",decide,sentence
+decide.decide.filters.open,Open ${n(c)},decide,label
+decide.decide.filters.decided,Decided ${n(c)},decide,label
+decide.decide.filters.closed,Closed ${n(c)},decide,label
+decide.decide.filters.objections,Objections ${n(c)},decide,label
+decide.decide.itemDecision,Decision ${n(no)},decide,label
+decide.decide.itemDecisionTeam,Decision ${n(no)} of the ${team},decide,label
+decide.decide.itemDecisionTown,Decision ${n(no)} of ${town},decide,label
+decide.decide.itemObjection,Objection to decision ${n(no)},decide,label
+decide.decide.itemNet,Network decision ${n(no)},decide,label
+decide.decide.itemObjectionNet,Objection to network decision ${n(no)},decide,label
+decide.decide.kickerNetOpen,Network decision ${n(o.no)}. It ends ${o.day}.,decide,sentence
+decide.decide.kickerNetDecided,Network decision ${n(o.no)}. It was decided ${o.day}.,decide,sentence
+decide.decide.kickerNetClosed,Network decision ${n(no)}. It is closed now.,decide,sentence
+decide.decide.kickerNetObjOpen,Objection to network decision ${n(o.no)}. It ends ${o.day}.,decide,sentence
+decide.decide.kickerNetObjDecided,Objection to network decision ${n(o.no)}. It was decided ${o.day}.,decide,sentence
+decide.decide.kickerNetObjClosed,Objection to network decision ${n(no)}. It is closed.,decide,sentence
+decide.decide.netOf,"o.open
+          ? `of ${n(o.size)} towns have signed and it needs ${n(o.needed)}.`
+          : o.decided
+            ? `of ${n(o.size)} towns have signed and it needed ${n(o.needed)}.`
+            : `of ${n(o.size)} towns signed, and it needed ${n(o.needed)}.`",decide,sentence
+decide.decide.netLine,${n(o.count)} of the ${n(o.total)} volunteers have signed so far. ${o.town} is your town and it signs once ${n(o.needed)} of its ${n(o.size)} volunteers agree.,decide,sentence
+decide.decide.netLineSigned,${n(o.count)} of the ${n(o.total)} volunteers have signed so far. ${o.town} is your town and it has signed with ${n(o.signed)} of its ${n(o.size)} volunteers.,decide,sentence
+decide.decide.townSigned,The town signed,decide,label
+decide.decide.townCount,${n(c)} of ${n(s)} volunteers,decide,label
+decide.decide.signTown,Sign for ${town},decide,label
+decide.decide.moreTowns,Let ${n(k)} more ${k === 1 ? 'town' : 'towns'} sign,decide,label
+decide.decide.legendVolunteer,Blue square: a volunteer signed,decide,label
+decide.decide.legendFrame,Blue frame: the town signed,decide,label
+decide.decide.whoNet,Each of the ${n(k)} towns signs once after more than half of its own volunteers agree.,decide,sentence
+decide.decide.whoObjectionNet,Each of the ${n(k)} towns signs an objection to a network decision once more than half of its volunteers agree.,decide,sentence
+decide.decide.objByNet,"${name}, ${n(c)} of ${n(size)} towns signed",decide,label
+decide.decide.itemOf,${n(c)} of ${n(s)},decide,label
+decide.decide.stateDecided,Decided ${day},decide,label
+decide.decide.stateClosed,Closed,decide,label
+decide.decide.stateUndone,Undone,decide,label
+decide.decide.listNone,No decision is in this list.,decide,sentence
+decide.decide.none,This group has no decision to show yet.,decide,sentence
+decide.decide.legendSigned,Blue: signed,decide,label
+decide.decide.legendNotYet,Empty: not yet,decide,label
+decide.decide.legendNotSigned,Empty: not signed,decide,label
+decide.decide.legendYou,Red outline: you,decide,label
+decide.decide.kickerOpen,Decision ${n(o.no)} of ${o.where}. It ends ${o.day}.,decide,sentence
+decide.decide.kickerDecided,Decision ${n(o.no)} of ${o.where}. It was decided ${o.day}.,decide,sentence
+decide.decide.kickerClosed,Decision ${n(o.no)} of ${o.where}. It is closed.,decide,sentence
+decide.decide.kickerObjOpen,Objection to decision ${n(o.no)} of ${o.where}. It ends ${o.day}.,decide,sentence
+decide.decide.kickerObjDecided,Objection to decision ${n(o.no)} of ${o.where}. It was decided ${o.day}.,decide,sentence
+decide.decide.kickerObjClosed,Objection to decision ${n(o.no)} of ${o.where}. It is closed.,decide,sentence
+decide.decide.haveSigned,"o.open
+          ? `of ${n(o.size)} ${o.people} have signed. It needs ${n(o.needed)}.`
+          : o.decided
+            ? `of ${n(o.size)} ${o.people} have signed and it needed ${n(o.needed)}.`
+            : `of ${n(o.size)} ${o.people} signed, and it needed ${n(o.needed)}.`",decide,sentence
+decide.decide.lineOpenYours,"${missing === 1 ? '1 more signature decides it' : `${n(missing)} more signatures decide it`}, and yours is 1 of them.",decide,sentence
+decide.decide.lineOpenSigned,"${missing === 1 ? '1 more signature decides it' : `${n(missing)} more signatures decide it`}, and you have signed.",decide,sentence
+decide.decide.lineOpenOutside,"${missing === 1 ? '1 more signature decides it' : `${n(missing)} more signatures decide it`}, and you do not sign here.",decide,sentence
+decide.decide.lineClosed.closed,"It ended without enough signatures, so it is closed.",decide,sentence
+decide.decide.lineClosed.stopped,"A signed objection stopped it, so it is closed.",decide,sentence
+decide.decide.lineClosed.undone,A signed objection undid this decision after it took effect.,decide,sentence
+"decide.decide.lineClosed[""out-of-date""]","Another decision changed the same lines first, so this one is out of date and closed.",decide,sentence
+decide.decide.lineClosed.replaced,"Another decision changed who is in the team first, so this one is replaced and closed.",decide,sentence
+decide.decide.lineClosedOther,"This decision is ${status}, so no signature counts now.",decide,sentence
+decide.decide.pillDecided,Decided,decide,label
+decide.decide.pillClosed,Closed,decide,label
+decide.decide.pillUndone,Undone,decide,label
+decide.decide.sign,Sign decision ${n(no)},decide,label
+decide.decide.signObjection,Sign this objection,decide,label
+decide.decide.object,Object,decide,label
+decide.decide.signed,You have signed,decide,label
+decide.decide.openPage,Open the page ${page},decide,label
+decide.decide.openDecision,Open decision ${n(no)},decide,label
+decide.decide.more,Let ${n(c)} more ${c === 1 ? person : people} sign,decide,label
+decide.decide.exampleNote,Only in example groups,decide,label
+decide.decide.pickedSigned,${name} has already signed this decision.,decide,sentence
+decide.decide.pickedNot,${name} has not yet signed this decision.,decide,sentence
+decide.decide.pickedYouSigned,This square is you. You have signed.,decide,sentence
+decide.decide.pickedYouNot,This square is you. You have not signed yet.,decide,sentence
+decide.decide.changesHead,What it changes,decide,label
+decide.decide.changes.page,It changes the page ${name}. It changes no member.,decide,sentence
+decide.decide.changes.constitution,"It changes the constitution, so it needs ${n(o.needed)} of ${n(o.size)} signatures.",decide,sentence
+decide.decide.changes.memberAdd,It admits ${names} to the member list.,decide,sentence
+decide.decide.changes.memberRemove,It removes ${name} from the member list.,decide,sentence
+decide.decide.changes.hide,It hides 1 post. Its words are gone from every copy.,decide,sentence
+decide.decide.changes.pause,It pauses ${name} for ${n(days)} days.,decide,sentence
+decide.decide.changes.team,It changes the teams of the group.,decide,sentence
+decide.decide.changes.other,"It makes a change of the kind ""${type}"".",decide,sentence
+decide.decide.changes.objection,"o.done
+            ? `It undoes decision ${n(o.no)} because ${n(o.needed)} signatures were reached.`
+            : `It stops or undoes decision ${n(o.no)} when it reaches ${n(o.needed)} signatures.`",decide,sentence
+decide.decide.changes.objectionNet,o.done ? `It undoes network decision ${n(o.no)} because ${n(o.needed)} towns signed it.` : `It stops or undoes network decision ${n(o.no)} when ${n(o.needed)} towns sign it.`,decide,sentence
+decide.decide.done.page,The page ${name} has changed in the record.,decide,sentence
+decide.decide.done.constitution,The constitution of the group has changed.,decide,sentence
+decide.decide.done.other,The change is now in the record.,decide,sentence
+decide.decide.whoHead,Who could sign,decide,label
+decide.decide.whoGroup,"All ${n(o.size)} ${o.people} can sign, and each has 1 signature.",decide,sentence
+decide.decide.whoTeam,Only the ${n(o.size)} members of the ${o.team} can sign here.,decide,sentence
+decide.decide.whoRule,"A rule or a page needs ${n(o.num)} of every ${n(o.den)} ${o.people}, because ${o.body} wrote it that way.",decide,sentence
+decide.decide.whoObjection,"All ${n(o.size)} ${o.people} can sign an objection, even when a team made the decision.",decide,sentence
+decide.decide.objectionsHead,(c === 0 ? 'No objections' : c === 1 ? '1 objection' : `${n(c)} objections`),decide,label
+decide.decide.objBy,"${name}, ${n(c)} of ${n(size)} signed",decide,label
+decide.decide.reasonHead,Its reason,decide,label
+decide.decide.yourObjection,Your objection,decide,label
+decide.decide.file,File this objection,decide,label
+decide.decide.objectionNote,An objection asks ${body} to stop or undo a decision. It needs the same number of signatures.,decide,sentence
+"decide.decide.myObjection.flood[""9""]",Old Quay flooded too and needs money for its own repairs.,decide,sentence
+"decide.decide.myObjection.flood[""10""]",Some towns have no room to store 400 sandbags.,decide,sentence
+"decide.decide.myObjection.flood[""11""]",A higher limit gives the treasurers too much room.,decide,sentence
+"decide.decide.myObjection.fishers[""14""]",Some families live from summer nets and need more time.,decide,sentence
+"decide.decide.myObjection.land[""6""]","Once the field is sold, the trust cannot get it back.",decide,sentence
+decide.decide.exampleObjection,We should talk about this together before it takes effect.,decide,sentence
+decide.decide.myObjectionOther,I ask for more time to talk about this decision.,decide,sentence
+decide.decide.unknownPage,a page,decide,label
+decide.members.countLine,"${o.name} has ${n(o.count)} ${o.people}, and each ${o.person} holds 1 signature.",decide,sentence
+decide.members.invite,Invite with a code,decide,label
+decide.members.founder,Founder,decide,label
+decide.members.oneSignature,1 signature,decide,label
+decide.members.noTeam,No team,decide,label
+decide.members.you,You,decide,label
+decide.members.moreMembers,${n(c)} more members,decide,label
+decide.members.fewer,Show fewer members,decide,label
+decide.members.guestsHead,(c === 0 ? 'No guest is waiting' : c === 1 ? '1 guest is waiting' : `${n(c)} guests are waiting`),decide,label
+decide.members.noGuests,No guest waits at the door of this group.,decide,sentence
+decide.members.guestAsked,Asked to join ${day},decide,label
+decide.members.guestAskedTown,Asked to join ${town} ${day},decide,label
+decide.members.guestNeedsTown,Letting ${o.name} in needs ${n(o.needed)} of the ${n(o.size)} volunteers of ${o.town}.,decide,sentence
+decide.members.guestCountTown,${n(o.count)} of the ${n(o.size)} volunteers of ${o.town} have signed so far.,decide,sentence
+decide.members.oneSignatureTown,1 signature in the town,decide,label
+decide.members.removeHeadNet,Removing a volunteer,decide,label
+decide.members.removeTextNet,A removal needs more than half of the volunteers of their town. The removed volunteer keeps what was written before the removal and cannot read anything after it.,decide,sentence
+decide.members.guestLetIn,A member let this guest post.,decide,sentence
+decide.members.guestReads,This guest can read but cannot post yet.,decide,sentence
+decide.members.guestNeeds,Letting ${o.name} in needs ${n(o.needed)} signatures of ${o.body}.,decide,sentence
+decide.members.guestCount,${n(o.count)} of ${n(o.size)} ${o.people} have signed so far.,decide,sentence
+decide.members.guestYouSigned,You have signed to let this guest in.,decide,sentence
+decide.members.signLetIn,Sign to let ${name} in,decide,label
+decide.members.propose,Propose ${name} as a member,decide,label
+decide.members.letIn,Let in to post,decide,label
+decide.members.admitTitle,Admit ${name},decide,label
+decide.members.codeHead,Your code,decide,label
+decide.members.codeLine,Email this code to the person you invite. The code works once.,decide,sentence
+decide.members.copy,Copy a text for your mail program,decide,label
+decide.members.copied,The text is copied. Paste it into a new mail.,decide,sentence
+decide.members.mailText,"Hello,\n\nI invite you to the group ${o.group} in Pubstad. Open Pubstad, choose ""Join with a code"" and paste the code below.\n\n${o.code}\n\nThe code works once.",decide,sentence
+decide.members.removeHead,Removing a member,decide,label
+decide.members.removeText,A removal needs ${n(o.needed)} signatures of ${o.body}. The removed member keeps what was written before the removal and cannot read anything after it.,decide,sentence
+talk.you,You,talk,label
+talk.someone,A member,talk,label
+talk.today,Today,talk,label
+talk.threads,Threads,talk,label
+talk.chat,Chat,talk,label
+talk.subchats,Sub chats,talk,label
+talk.closedSubchats,Closed sub chats,talk,label
+talk.newSub,New sub chat,talk,label
+talk.openSub,New sub chat,talk,label
+talk.closedLabel,"${name} ${n(k)} members, and you are 1",talk,label
+talk.noSubchats,This group has no sub chats yet.,talk,sentence
+talk.movingName,Moving out,talk,label
+talk.movingOpen,The sub chat Moving out is open. Nobody signed anything.,talk,sentence
+talk.kickerOf,Sub chat of the ${group},talk,label
+talk.kickerInside,Sub chat inside ${parent},talk,label
+talk.kickerClosed,"Closed sub chat with ${n(k)} members, and you are 1 of them",talk,sentence
+talk.threadKicker,Thread in ${group} with ${n(posts)} ${posts === 1 ? 'post' : 'posts'},talk,sentence
+talk.about,About this group,talk,label
+talk.postsCount,${n(k)} ${k === 1 ? 'post' : 'posts'}.,talk,label
+talk.becameDecision,This post became decision ${no} of the group.,talk,sentence
+talk.becameDecisionNet,This thread became network decision ${no} of the towns.,talk,sentence
+talk.lastPost,The last post is from ${date}.,talk,sentence
+talk.noPostsYet,No one has written a post here yet.,talk,sentence
+talk.helperLabel,AI with no vote,talk,label
+talk.threadHidden,"no === null ? 'A decision of the group hid this post.' : `This post is hidden by decision ${no}, and ${n(count)} of ${n(size)} members signed it.`",talk,sentence
+talk.threadBecame,This thread became decision ${no} of the group.,talk,sentence
+talk.threadBecameNet,This thread became network decision ${no} of the towns.,talk,sentence
+talk.openDecision,Open decision ${no},talk,label
+talk.openDecisionNet,Open network decision ${no},talk,label
+talk.propose,Propose a change from this thread,talk,label
+talk.fromThread.flood.title,Fill sandbags in Northgate every Saturday from October to March,talk,label
+talk.fromThread.flood.rule,Volunteers fill sandbags in Northgate every Saturday from October to March.,talk,label
+talk.ruleBy,Added by decision ${no},talk,label
+talk.ruleByNet,Added by network decision ${no},talk,label
+talk.chatWhere,in ${title},talk,label
+talk.chatHidden,(no === null ? 'A decision of the group hid this post.' : `This post is hidden by decision ${no}.`),talk,sentence
+talk.chatSideHead,Chat and threads hold the same posts,talk,sentence
+talk.chatSideText,Chat shows the newest posts of the group in the order of time. A thread shows the posts on 1 subject.,talk,sentence
+talk.noThreads,This group has no threads yet.,talk,sentence
+talk.earlier,Show earlier posts,talk,label
+talk.yourPost,Write to ${sub},talk,label
+talk.post,Post,talk,label
+talk.posted,Your post is now in the record.,talk,sentence
+talk.forumPosted,Your post is in this sub chat.,talk,sentence
+talk.empty,"No posts yet. You opened this sub chat, and nobody had to sign.",talk,sentence
+talk.pinGroup,Decision of ${name},talk,label
+talk.pinTeam,Decision of the ${team},talk,label
+talk.pinNet,Network decision ${no},talk,label
+talk.signedLineTowns,"${n(count)} of ${n(size)} towns have signed, and it needs ${n(need)}.",talk,sentence
+talk.pinJoin,A guest asks to join,talk,label
+talk.pinAppeal,An appeal to all members,talk,label
+talk.endsOn,Ends on ${date},talk,label
+talk.decided,Decided,talk,label
+talk.signButton,Sign,talk,label
+talk.signedLine,"${n(count)} of ${n(size)} ${who} have signed, and it needs ${n(need)}.",talk,sentence
+talk.youSigned,"You have signed, and the record keeps your signature.",talk,sentence
+talk.joinAsks,${name} asks to join,talk,label
+talk.joinInvited,${by} invited them with a code.,talk,sentence
+talk.joinSigned,"You have signed, and the record keeps your signature.",talk,sentence
+talk.joinLine,"${n(count)} of ${n(size)} members have signed, and it needs ${n(need)}.",talk,sentence
+talk.joinSign,Let ${name} in,talk,label
+talk.joinMore,Let ${n(k)} more ${k === 1 ? 'member' : 'members'} sign,talk,label
+talk.joinDone,${name} is a member now,talk,label
+talk.joinDoneLine,"${n(count)} of ${n(size)} members signed, and the group has ${n(total)} members.",talk,sentence
+talk.hideLine,${n(count)} of ${n(size)} ${who} have signed to hide this post. It needs ${n(need)}.,talk,sentence
+talk.hideButton,Hide this post,talk,label
+talk.hiddenLine,Hidden by ${n(count)} of ${n(size)} ${who}. Its words are gone from every copy.,talk,sentence
+talk.hiddenPlain,This post is hidden. Its words are gone from every copy.,talk,sentence
+talk.members,members,talk,label
+talk.pauseHint,The moderators also decide on a pause for ${name}.,talk,sentence
+talk.openTeam,Open the sub chat ${name},talk,label
+talk.pauseHead,Pause ${name}'s posting for ${n(days)} days,talk,label
+talk.pauseWhy,"Rule 3 forbids home addresses, and this is his third post with one.",talk,sentence
+talk.pauseLine,"${n(count)} of ${n(size)} ${who} have signed, and it needs ${n(need)}.",talk,sentence
+talk.pauseSign,Sign the pause,talk,label
+talk.pauseDone,${name} cannot post for ${n(days)} days,talk,label
+talk.pauseDoneLine,${n(count)} of ${n(size)} ${who} signed the pause.,talk,sentence
+talk.pauseDoneTail,"${name} can still read, and can appeal to all members.",talk,sentence
+talk.appealHead,${name} appeals the pause,talk,label
+talk.appealReason,"${name} gave this reason for the appeal, ""${reason}""",talk,sentence
+talk.appealYouSigned,You have signed to end it.,talk,sentence
+talk.appealLine,"${n(count)} of ${n(size)} members have signed to end the pause, and it needs ${n(need)}.",talk,sentence
+talk.appealSign,Sign to end the pause,talk,label
+talk.appealMore,Let ${n(k)} more ${k === 1 ? 'member' : 'members'} sign,talk,label
+talk.appealDone,The pause ended after the appeal,talk,label
+talk.appealDoneLine,"${n(count)} of ${n(size)} members signed, so ${name} can post again. Both decisions stay in the record.",talk,sentence
+talk.modsHead,How the moderators were chosen,talk,label
+talk.modsSigned,"${n(count)} of ${n(size)} members signed on ${date}, and it needed ${n(need)}.",talk,sentence
+talk.modsWho1,"The ${n(k)} ${people} sign to hide a post or to pause a member, and ${n(need)} of them decide it.",talk,sentence
+talk.modsWho2,"All ${n(size)} members sign an appeal against a pause, and ${n(need)} of them end it.",talk,sentence
+talk.thisGroup,This group,talk,label
+talk.membersHead,Members,talk,label
+talk.memberLine,${n(k)} members who met in this app,talk,sentence
+talk.constitutionHead,Its constitution,talk,label
+talk.constitutionHalf,"More than half sign a change, so ${n(need)} of ${n(size)}",talk,sentence
+talk.constitutionOther,A change needs ${n(need)} of ${n(size)} signatures,talk,sentence
+talk.decidedHead,How often it decided,talk,label
+talk.decidedLine,${n(k)} ${k === 1 ? 'time' : 'times'},talk,label
+talk.newSubHead,A new sub chat,talk,label
+talk.newSubLine,"Any member opens one, and nobody signs",talk,sentence
+talk.moderatorsHead,Its moderators,talk,label
+talk.moderatorsLine,"${n(k)} members are moderators, and you are 1. ${n(need)} moderators can hide a post or pause a member for up to 30 days.",talk,sentence
+talk.appealHeadBox,An appeal,talk,label
+talk.appealBoxLine,"It goes to all members, and ${n(need)} signatures end a pause",talk,sentence
+talk.answer,Answer,talk,label
+talk.answering,You are writing an answer to ${name}.,talk,sentence
+talk.cancelAnswer,Cancel,talk,label
+talk.proposeHide,Propose to hide,talk,label
+talk.proposePause,Propose a pause,talk,label
+talk.hideTitle,Hide a post in ${sub},talk,label
+talk.pauseTitle,Pause ${name} for 30 days,talk,label
+talk.proposedHide,You proposed to hide this post. The card under the post waits for signatures.,talk,sentence
+talk.proposedPause,You proposed a pause for ${name}. It waits for signatures in the sub chat ${team}.,talk,sentence
+talk.draftOther,Thank you. That helps me.,talk,label
+talk.draftsThreads.money,I will sign once the treasurers post the first bills.,talk,label
+talk.draftsThreads.sandbags,I can fill sandbags in Northgate on Saturdays.,talk,label
+talk.draftsThreads.welcome,Welcome. The next meeting is in the store room on Friday.,talk,label
+talk.draftsRiders.general,I will be there.,talk,label
+talk.draftsRiders.roads,Thanks for the warning.,talk,label
+talk.draftsRiders.flooded,Thanks for the warning.,talk,label
+talk.draftsRiders.pay,Mine dropped as well.,talk,label
+talk.draftsRiders.newcomers,Welcome to the forum.,talk,label
+talk.draftsRiders.team,I agree with a pause.,talk,label
+keep.onlyExample,Only in example groups,keep,label
+keep.noPages,This group holds no page that this copy can show.,keep,sentence
+keep.noKey,"This copy holds no key for this page, so it cannot show the words.",keep,sentence
+keep.version,This is version ${n(v)}.,keep,label
+keep.listLine.decision,Changed by decision ${n(no)},keep,label
+keep.listLine.teamKeeps,Kept by the ${team},keep,label
+keep.listLine.community,Kept by the community,keep,label
+keep.listLine.networkDecision,Changed by network decision ${n(no)},keep,label
+keep.listLine.ownGroup,Kept by ${group},keep,label
+keep.listLine.first,Written when the group began,keep,label
+keep.caption.group,A page of ${o.who}. It changes only by a decision with ${n(o.needed)} signatures. ${o.version},keep,sentence
+keep.caption.constitution,The constitution of ${o.who}. It changes only by a decision with ${n(o.needed)} signatures. ${o.version},keep,sentence
+keep.caption.team,A page of the ${o.team} inside ${o.group}. A decision with ${n(o.needed)} of ${n(o.size)} signatures of the team changes it. ${o.version},keep,sentence
+keep.caption.community,A page of the community around ${o.name}. A decision of ${n(o.needed)} of ${n(o.size)} groups changes it. ${o.version},keep,sentence
+keep.caption.ownGroup,A page of ${o.group}. A decision with ${n(o.needed)} of ${n(o.size)} signatures of this group changes it. ${o.version},keep,sentence
+keep.caption.network,A page of the network. It changes only by a network decision that ${n(o.needed)} of the ${n(o.size)} towns sign. ${o.version},keep,sentence
+keep.caption.charter,The charter of the network. It changes only by a network decision that ${n(o.needed)} of the ${n(o.size)} towns sign. ${o.version},keep,sentence
+keep.constitutionTitle,Constitution of ${name},keep,label
+keep.charterName,The charter,keep,label
+keep.charterTitle,The charter of ${name},keep,label
+keep.propose,Propose a change to this page,keep,label
+keep.seeVersions,See every version,keep,label
+keep.fewerVersions,Show the newest versions only,keep,label
+keep.history.head,How this page changed,keep,label
+keep.history.row,${o.label}. ${o.title},keep,label
+keep.history.decision,Decision ${n(no)},keep,label
+keep.history.teamDecision,Decision ${n(no)} of the ${team},keep,label
+keep.history.networkDecision,Network decision ${n(no)},keep,label
+keep.history.first,The first version of this page,keep,label
+keep.history.other,Version ${n(i)},keep,label
+keep.history.signed,${n(count)} of ${n(size)} signed,keep,label
+keep.history.signedTowns,${n(count)} of ${n(size)} towns signed,keep,label
+keep.waiting.fund,An entry is waiting for signatures,keep,label
+keep.waiting.schedule,A new schedule is waiting for signatures,keep,label
+keep.waiting.other,A change is waiting for signatures,keep,label
+keep.waiting.paidOut,"${entry}, paid out ${amount}",keep,label
+keep.waiting.paidIn,"${entry}, paid in ${amount}",keep,label
+keep.waiting.groupCount,${n(o.count)} of ${n(o.size)} ${o.who} have signed.,keep,sentence
+keep.waiting.teamCount,${n(o.count)} of ${n(o.size)} members of the ${o.team} have signed. It needs ${n(o.needed)}.,keep,sentence
+keep.waiting.openDecision,Open decision ${n(no)},keep,label
+keep.waiting.openNet,Open network decision ${n(no)},keep,label
+keep.waiting.netCount,"${n(o.count)} of ${n(o.size)} towns have signed, and it needs ${n(o.needed)}.",keep,sentence
+keep.waiting.constitutionNet,"Network decision ${n(o.no)} would change ${o.article ?? 'the charter'}. ${n(o.count)} of ${n(o.size)} towns have signed, and it needs ${n(o.needed)}.",keep,sentence
+keep.waiting.openTeam,Open the ${team},keep,label
+keep.waiting.constitution,"Decision ${n(o.no)} would change ${o.article ?? 'the constitution'}. ${n(o.count)} of ${n(o.size)} ${o.who} have signed, and it needs ${n(o.needed)}.",keep,sentence
+keep.members,members,keep,label
+keep.changed.fund,Decision ${n(o.no)} added the last entry. All ${n(o.computers)} computers changed the page in the same way.,keep,sentence
+keep.changed.fundNet,Network decision ${n(o.no)} added the last entry. All ${n(o.computers)} computers of your town changed the page in the same way.,keep,sentence
+keep.changed.schedule,${o.label} changed this page. All ${n(o.computers)} computers hold the new schedule.,keep,sentence
+keep.changed.page,${o.label} changed this page. All ${n(o.computers)} computers hold the new page.,keep,sentence
+keep.changed.decision,Decision ${n(no)},keep,label
+keep.changed.teamDecision,Decision ${n(no)} of the ${team},keep,label
+keep.fixed.title,The fixed rule above this page,keep,label
+keep.fixed.inProtocol,In protocol0,keep,label
+keep.fixed.inProtocolValue,More than half signs any change to the rules or the member list.,keep,sentence
+keep.fixed.whoChangesRule,Who can change that rule,keep,label
+keep.fixed.whoChangesRuleValue,"Nobody can change it, and no vote can.",keep,sentence
+keep.fixed.whoChangesPage,Who can change this page,keep,label
+keep.fixed.whoChangesPageValue,Only a decision with ${n(needed)} of ${n(size)} signatures can change it.,keep,sentence
+keep.fixed.whoChangesCharter,Only a network decision that ${n(needed)} of the ${n(size)} towns sign can change it.,keep,sentence
+keep.list.heading,The list,keep,label
+keep.list.takenOff,Taken off,keep,label
+keep.list.none,Nothing is on the list yet.,keep,sentence
+keep.list.waiting,An entry is waiting for signatures,keep,label
+keep.list.count,"${n(o.count)} of ${n(o.size)} members have signed, and it needs ${n(o.needed)}.${o.mine ? '' : ' Yours is missing.'}",keep,sentence
+keep.list.sign,Sign this entry,keep,label
+keep.list.listed,"`Your signature is one of ${n(o.count)} of ${n(o.size)} on this entry.` +
+        (o.groups === null ? '' : ` It also counts for your group in the network, where ${n(o.groups)} of ${n(o.groupSize)} groups have signed.`)",keep,sentence
+keep.list.openNetwork,Open the network,keep,label
+keep.teams.head,${n(k)} team${k === 1 ? '' : 's'} with their own decisions,keep,label
+keep.teams.none,"This group has no teams, so the whole group takes every decision.",keep,sentence
+keep.teams.members,${n(k)} members,keep,label
+keep.teams.youAre,You are a member,keep,label
+keep.teams.youAreNot,You are not a member,keep,label
+keep.teams.cardLine,"{
+        const parts = [...(o.pages.length ? [`Keeps ${o.pages.join(' and ')}`] : []), ...o.powers];
+        return parts.length ? parts.join(', ') : 'Keeps no page';
+      }",keep,label
+"keep.teams.power[""keep-pages""]",,keep,label
+"keep.teams.power[""hide-post""]",hides posts,keep,label
+"keep.teams.power[""pause-member""]",pauses members,keep,label
+keep.teams.open,Open,keep,label
+keep.teams.back,All teams,keep,label
+keep.teams.note,A new team needs a decision of ${who}. Any member can object to a team decision and more than half of ${who} can undo it.,keep,sentence
+keep.teams.noteNet,"A new town needs a network decision that ${n(needed)} of the ${n(size)} towns sign. A new team needs a decision of 1 town, and that town hears an objection to a team decision.",keep,sentence
+keep.teams.volunteers,${n(k)} volunteers,keep,label
+keep.teams.townLines.hillend,Hit hardest when the river broke its bank,keep,label
+keep.teams.townLines.millane,Cooks for the 3 shelters,keep,label
+keep.teams.townLines.northgate,Runs the store room for the network,keep,label
+keep.teams.townLines.riverside,Your town that fills the sandbags,keep,label
+keep.teams.townLines.oldquay,Keeps the 2 boats of the network,keep,label
+keep.teams.townLines.elmbridge,Drives supplies to the hill farms,keep,label
+keep.teams.teamLines.treasurers,Pays out only what the network decides,keep,label
+keep.teams.teamLines.boats,Runs the rota for the 2 boats,keep,label
+keep.teams.townKicker,A town of the network with ${n(o.size)} volunteers. It signs a network decision once ${n(o.needed)} of them agree.${o.mine ? ' It is your town.' : ''},keep,sentence
+keep.teams.townNetSigned,The town signed network decision ${n(o.no)} with ${n(o.count)} of its ${n(o.size)} volunteers.,keep,sentence
+keep.teams.townNetOpen,"${n(o.count)} of its ${n(o.size)} volunteers have signed network decision ${n(o.no)}, and the town signs at ${n(o.needed)}.",keep,sentence
+keep.teams.townDecisions,Decisions of this town,keep,label
+keep.teams.townNone,This town has no decision of its own in the record yet.,keep,sentence
+keep.teams.kicker,A team inside ${o.group} with ${n(o.members)} members. ${o.mine ? 'You are a member.' : 'You are not a member.'},keep,sentence
+keep.teams.keepsPages,(names.length === 0 ? 'This team keeps no page of its own.' : `This team keeps the page${names.length === 1 ? '' : 's'} ${names.join(' and ')}.`),keep,sentence
+keep.teams.decision,Decision ${n(o.no)} of the ${o.team},keep,label
+keep.teams.noDecision,No decision is open,keep,label
+keep.teams.noDecisionTitle,Nothing waits in this team,keep,label
+keep.teams.line,"o.status === 'open'
+          ? `${n(o.count)} of ${n(o.size)} members have signed. It needs ${n(o.needed)}.`
+          : o.status === 'decided'
+            ? `${n(o.count)} of ${n(o.size)} members have signed. It needed ${n(o.needed)}, so it is decided.`
+            : o.status === 'replaced'
+              ? `${n(o.count)} of ${n(o.size)} members have signed. It needed ${n(o.needed)}, and a later decision on who is in this team replaced it, so it never takes effect.`
+              : `${n(o.count)} of ${n(o.size)} members have signed. It needed ${n(o.needed)}, and it is ${o.status}.`",keep,sentence
+keep.teams.status.open,open,keep,sentence
+keep.teams.status.decided,decided,keep,sentence
+keep.teams.status.closed,closed,keep,sentence
+keep.teams.status.stopped,stopped,keep,sentence
+keep.teams.status.undone,undone,keep,sentence
+"keep.teams.status[""out-of-date""]",out of date,keep,sentence
+keep.teams.status.replaced,replaced,keep,sentence
+keep.teams.sign,Sign decision ${n(no)},keep,label
+keep.teams.more,Let ${n(missing)} more member${missing === 1 ? '' : 's'} sign,keep,label
+keep.teams.openPage,Open the page ${name},keep,label
+keep.teams.notMember,"You are not a member of this team, so you cannot sign here. You can read its pages, and you can object to its decisions.",keep,sentence
+keep.teams.listHead,Proposals of this team,keep,label
+keep.teams.listRow,Decision ${n(o.no)}. ${o.title},keep,label
+keep.teams.listRowGroup,Group decision ${n(o.no)}. ${o.title},keep,label
+keep.teams.listStatus,"o.status === 'open'
+          ? `Open, with ${n(o.count)} of ${n(o.size)} signatures. It needs ${n(o.needed)}.`
+          : o.status === 'decided'
+            ? `Decided, with ${n(o.count)} of ${n(o.size)} signatures.`
+            : o.status === 'replaced'
+              ? `Replaced. A later decision changed who is in this team, so this proposal never takes effect.`
+              : `${o.status.charAt(0).toUpperCase()}${o.status.slice(1)}, with ${n(o.count)} of ${n(o.size)} signatures.`",keep,sentence
+keep.teams.versionLine,"The member list of this team is at version ${code}. When a decision changes who is in the team, every older open proposal on its members is replaced.",keep,sentence
+keep.teams.chosenHead,How this team was chosen,keep,label
+keep.teams.chosenDecision,Decision ${n(o.no)}. ${o.title},keep,label
+keep.teams.chosenSigned,"${n(o.count)} of ${n(o.size)} members signed it, and it needed ${n(o.needed)}.",keep,sentence
+keep.teams.chosenNames,The people it chose,keep,label
+keep.teams.whoSignsChoice,The members of the group sign who is in the team. This choice needed ${n(o.needed)} of ${n(o.size)} signatures.,keep,sentence
+keep.teams.whoSignsWork,The ${o.team} signs what it decides${o.powers.length ? ` when it ${o.powers.join(' and ')}` : ''}. A team decision needs ${n(o.needed)} of its ${n(o.size)} members.,keep,sentence
+keep.teams.decides,What a team decides,keep,label
+keep.teams.ownPages,Its own pages,keep,label
+keep.teams.keepsLine,The ${team} keeps ${pages.length === 0 ? 'no page' : pages.map((p) => p.charAt(0).toLowerCase() + p.slice(1)).join(' and ')},keep,label
+keep.teams.ownNumber,With its own number,keep,label
+keep.teams.numberLine,${n(needed)} of its ${n(size)} members sign a change,keep,label
+keep.teams.stays,(network ? 'What stays with the network' : 'What stays with the group'),keep,label
+keep.teams.charter,The charter,keep,label
+keep.teams.reliefFund,The relief fund,keep,label
+keep.teams.townMembers,Each town admits and removes its own volunteers,keep,label
+keep.teams.needsTowns,It needs ${n(needed)} of ${n(size)} towns,keep,label
+keep.teams.constitution,The constitution,keep,label
+keep.teams.memberList,The member list,keep,label
+keep.teams.fund,The fund,keep,label
+keep.teams.needs,It needs ${n(needed)} of ${n(size)} signatures,keep,label
+keep.edit.button,Propose a new version,keep,label
+keep.edit.title,New version of ${name},keep,label
+keep.edit.heading,A new version of ${name},keep,label
+keep.edit.note,"Write the whole page. A line that starts with a bar is a row of a table, and the first row is its head.",keep,sentence
+keep.edit.propose,Propose this version,keep,label
+keep.edit.cancel,Cancel,keep,label
+keep.add.button,Add a page,keep,label
+keep.add.heading,Add a page,keep,label
+keep.add.name,Name of the page,keep,label
+keep.add.content,The words of the page,keep,label
+keep.add.title,Add the page ${name},keep,label
+keep.add.propose,Propose this page,keep,label
+keep.add.needName,Give the page a name before you propose it.,keep,sentence
+keep.con.settingsTitle,The numbers and settings now,keep,label
+keep.con.rulePage,A rule or a page,keep,label
+keep.con.constitution,The constitution,keep,label
+keep.con.memberList,The member list,keep,label
+keep.con.hidePost,Hiding a post or pausing a member,keep,label
+keep.con.lifetime,A proposal lasts,keep,label
+keep.con.days,${n(d)} days,keep,label
+keep.con.relays,Relays,keep,label
+keep.con.noRelays,none,keep,label
+keep.con.runs,Runs protocol0,keep,label
+keep.con.runsLine,"version ${version}, code ${code}",keep,label
+keep.con.helperPages,Pages open to the helper,keep,label
+keep.con.noHelperPages,none,keep,label
+keep.con.choice.half,More than half,keep,label
+keep.con.choice.two,2 of every 3,keep,label
+keep.con.choice.all,Everyone,keep,label
+keep.con.custom,${n(num)} of every ${n(den)},keep,label
+keep.con.townsNumber,${n(needed)} of the ${n(size)} towns,keep,label
+keep.con.groupsNumber,${n(needed)} of the ${n(size)} groups,keep,label
+keep.con.number,${choice} (${n(needed)} of ${n(size)}),keep,label
+keep.con.edit,Propose a change of the constitution,keep,label
+keep.con.formTitle,Change the constitution,keep,label
+keep.con.relaysField,"Relay addresses, separated by commas",keep,label
+keep.con.version,Version of protocol0,keep,label
+keep.con.code,Code of that version,keep,label
+keep.con.propose,Propose this change,keep,label
+keep.con.title,Change the constitution,keep,sentence
+keep.con.nothing,"Nothing is changed yet, so there is nothing to propose.",keep,sentence
+keep.con.cancel,Cancel,keep,label
+keep.make.button,Propose a new team,keep,label
+keep.make.heading,Propose a new team,keep,label
+keep.make.name,Name of the team,keep,label
+keep.make.members,Members of the team,keep,label
+keep.make.pages,Pages the team keeps,keep,label
+keep.make.powers,What the team may do,keep,label
+"keep.make.power[""keep-pages""]",Keep pages,keep,label
+"keep.make.power[""hide-post""]",Hide a post,keep,label
+"keep.make.power[""pause-member""]",Pause a member,keep,label
+keep.make.you,You,keep,label
+keep.make.title,Make the ${name},keep,label
+keep.make.propose,Propose this team,keep,label
+keep.make.needName,Give the team a name before you propose it.,keep,sentence
+keep.make.needMembers,Pick at least 1 member for the team.,keep,sentence
+keep.make.cancel,Cancel,keep,label
+keep.network.kicker,Network decision ${n(no)},keep,label
+keep.network.none,This group is not part of a community.,keep,sentence
+keep.network.noDecision,No network decision is open at this time.,keep,sentence
+keep.network.open,"`${n(o.signed)} of ${n(o.size)} groups have signed. ` +
+        (o.missing > 0
+          ? `Your group needs ${n(o.missing)} more signature${o.missing === 1 ? '' : 's'}${o.mine ? '.' : ', and yours is missing.'}`
+          : 'Your group has signed.')",keep,sentence
+keep.network.decided,"${n(o.signed)} of ${n(o.size)} groups have signed, so ${o.listed ? 'the site is on the shared list' : 'it is decided'}.",keep,sentence
+keep.network.other,${n(o.signed)} of ${n(o.size)} groups have signed. It is ${o.status}.,keep,sentence
+keep.network.yourGroup,${name} (your group),keep,label
+keep.network.tile,${n(o.count)} of ${n(o.size)}. ${o.signed ? 'Signed.' : 'Not yet.'},keep,label
+keep.network.sign,Sign in your group,keep,label
+keep.network.done,Your signature is one of ${n(o.count)} of ${n(o.size)} in your group. ${n(o.groups)} of the ${n(o.groupSize)} groups have signed.,keep,sentence
+keep.network.howTitle,How the count works,keep,label
+keep.network.inGroup,Inside a group,keep,label
+keep.network.inGroupLine,Each group decides by its own number. Your group needs ${n(needed)} of ${n(size)}.,keep,sentence
+keep.network.inNetwork,In the network,keep,label
+keep.network.inNetworkLine,The decision counts when ${n(needed)} of the ${n(size)} groups have signed.,keep,sentence
+keep.network.limit,The limit,keep,label
+keep.network.limitLine,${n(few)} of the ${n(people)} people can pass a network decision.,keep,sentence
+record.tabs.newest,Newest entries,record,label
+record.tabs.tests,Try to break this group,record,label
+record.head,The record of ${n(entries)} entries,record,label
+record.columns.no,No.,record,label
+record.columns.what,What,record,label
+record.columns.by,By,record,label
+record.columns.code,Code,record,label
+record.columns.builds,Builds on,record,label
+record.you,You,record,label
+record.decision,decision ${no},record,label
+record.teamDecision,decision ${no} of the ${team},record,label
+record.networkDecision,network decision ${no},record,label
+record.signatureOn,Signature on ${what},record,label
+record.proposalFor,Proposal for ${what},record,label
+record.objectionTo,Objection to ${what},record,label
+record.pageChanged,Page ${page} changed,record,label
+record.constitutionChanged,Constitution changed,record,label
+record.membersChanged,Member list changed,record,label
+record.tookEffect,Change of ${what} took effect,record,label
+record.postIn,Post in Talk,record,label
+"record.kinds[""first entry""]",First entry,record,label
+record.kinds.post,Post in Talk,record,label
+"record.kinds[""sub chat""]",Sub chat opened,record,label
+record.kinds.proposal,Proposal,record,label
+record.kinds.signature,Signature,record,label
+record.kinds.invite,Invite,record,label
+"record.kinds[""join as guest""]",Guest joined,record,label
+"record.kinds[""let a guest in""]",Guest let in,record,label
+"record.kinds[""keys for members""]",Keys for members,record,label
+record.kinds.leave,Member left,record,label
+"record.kinds[""link offer""]",Link offer,record,label
+"record.kinds[""new key linked""]",New key linked,record,label
+"record.kinds[""helper answer""]",Helper answer,record,label
+"record.kinds[""helper draft""]",Helper draft,record,label
+record.kinds.sealed,Sealed entry,record,label
+record.checksHead,Every copy checks every entry,record,label
+record.checked,This copy checked ${n(checked)} entries. It refused ${n(refused)} ${refused === 1 ? 'entry' : 'entries'} and kept the rest.,record,sentence
+record.codesLine,Each entry carries the code of the entry before it. A changed entry no longer matches its code.,record,sentence
+record.noEntries,The record of this group holds no entries yet.,record,sentence
+record.testsHead,Pick an attack,record,label
+record.testsLead,Each attack sends a wrong entry to copies of this group.,record,sentence
+record.testButtons.old,Change an old entry,record,label
+record.testButtons.one,Pass a decision with 1 signature,record,label
+record.testButtons.removed,Sign with the key of a removed member,record,label
+record.testButtons.maker,Switch the group off as the maker of Pubstad,record,label
+record.waiting,The copies are checking the wrong entry. This takes a few seconds.,record,sentence
+record.none,Pick an attack on the left. The answer of the copies shows here.,record,sentence
+record.refusedBy,Refused by ${n(by)} of ${n(of)} copies,record,label
+record.refused,Refused,record,label
+record.notRefused,Not refused,record,label
+record.cannotRun,This test cannot run on this computer.,record,sentence
+record.whatCopiesDid,What each copy did,record,label
+record.oldText,${o.entry && o.code ? `Entry ${o.entry} no longer matches its code ${o.code}.` : 'A changed entry no longer matches its code.'} ${n(o.by)} of ${n(o.of)} copies refuse the change and name the computer that sent it.,record,sentence
+record.oneText,"${o.needed ? `A decision needs ${n(o.needed)} signatures` : 'A decision needs more signatures'}, and this entry carries 1. Every app counts the signatures itself. ${n(o.by)} of ${n(o.of)} copies refuse it.",record,sentence
+record.removedText,The key of ${o.name ?? 'this person'} left the member list${o.decision ? ` with ${o.decision}` : ''}. ${o.entries ? `${n(o.entries)} ${o.entries === 1 ? 'entry' : 'entries'} signed with it ${o.entries === 1 ? 'is' : 'are'} refused. ` : ''}${n(o.by)} of ${n(o.of)} copies refuse entries signed with it.,record,sentence
+record.makerText,"No copy takes orders from the maker of Pubstad. The app has no off switch, and the record stays on ${n(o.of)} copies. ${n(o.by)} of ${n(o.of)} copies refused the order.",record,sentence
+record.otherText,${n(o.by)} of ${n(o.of)} copies refused the wrong entry.,record,sentence
+record.protocolTestsLead,These 4 attacks belong to the ${n(tests)} tests of protocol0 and anyone can run all ${n(tests)} with,record,sentence
+record.protocolTestsCommand,pnpm attack,record,label
+record.helperHeadOff,The helper is off for ${name},record,label
+record.helperHeadOn,The helper is on for ${name},record,label
+record.helperTurnOn,Turning it on needs a decision of ${who} with ${n(needed)} signatures.,record,sentence
+record.helperTurnOnNet,Turning it on needs a network decision that ${n(needed)} of the ${n(size)} towns sign.,record,sentence
+record.helperOnLine,${o.no ? `Decision ${n(o.no)} of the group` : 'A decision of the group'} opened ${n(o.pages)} page${o.pages === 1 ? '' : 's'} to it.,record,sentence
+record.helperOnLineNet,Network decision ${n(o.no)} opened ${n(o.pages)} page${o.pages === 1 ? '' : 's'} to it.,record,sentence
+record.helperWaitingNet,"Network decision ${n(o.no)} would turn it on. ${n(o.signed)} of ${n(o.size)} towns have signed, and it needs ${n(o.needed)}.",record,sentence
+record.helperWaiting,"Decision ${n(o.no)} would turn it on. ${n(o.count)} of ${n(o.size)} have signed, and it needs ${n(o.needed)}.",record,sentence
+record.helperOpenDecision,Open decision ${n(no)},record,label
+record.helperPropose,Propose to turn it on,record,label
+record.helperProposeTitle,Turn the helper on,record,label
+record.helperRefusedPropose,Every copy refused the proposal of the helper. ${msg},record,sentence
+record.canHead,What the helper can do,record,label
+record.can.read,Read the pages that a decision opened to it,record,label
+record.can.sum,Sum up a long sub chat for you,record,label
+record.can.draft,Draft a proposal for you to check,record,label
+record.can.sign,Sign a decision or change the member list,record,label
+record.can.readClosed,Read a page that no decision opened,record,label
+record.keyLine,The helper holds its own key with no signature. Test 5 and test 6 check that every copy refuses it when it oversteps.,record,sentence
+record.pagesOpenHead,Pages open to the helper,record,label
+record.pagesWouldHead,Pages that turning it on opens,record,label
+record.pagesClosed,The ${k === 1 ? 'page' : 'pages'} ${names} ${k === 1 ? 'stays' : 'stay'} closed to the helper.,record,sentence
+record.pagesNone,No page is open to the helper.,record,sentence
+record.askHead,Ask the helper,record,label
+record.ask.change,What does decision ${no} change,record,label
+record.ask.changeNet,What does network decision ${no} change,record,label
+record.ask.thread,Sum up the thread on ${name},record,label
+record.ask.needs,What does decision ${no} need,record,label
+record.ask.needsNet,What does network decision ${no} need,record,label
+record.floodThread,the money for Hill End,record,label
+record.noModel,No AI model runs here. The helper answers from the record with fixed rules.,record,sentence
+record.tryHead,Try it,record,label
+record.trySign,Let the helper sign decision ${no},record,label
+record.helperRefused,"Refused by ${n(by)} of ${n(of)} copies. The helper has no signature, so no copy counts its entry.",record,sentence
+record.helperNotRefused,Refused by ${n(by)} of ${n(of)} copies.,record,sentence
+record.helperReason,"The copies gave ""${r}"" as the reason.",record,sentence
+record.askWaiting,The helper is reading the record.,record,sentence
+record.tryWaiting,The copies are checking the helper entry. This takes a few seconds.,record,sentence
+record.trySkipped,There is no decision to sign yet.,record,sentence
+record.who.group,the group,record,label
+settings.title,Settings,settings,label
+settings.contactTitle,Write to Yheu-Shen,settings,label
+settings.contactLine,"Questions, ideas and security problems go to this address of the project.",settings,sentence
+settings.contactCopy,Copy the address,settings,label
+settings.contactCopied,Copied,settings,label
+fresh.title,Example groups,fresh,label
+fresh.openText,"The 6 example groups are made-up communities in their own folder, so you can look around before you start your own.",fresh,sentence
+fresh.open,Open the 6 example groups,fresh,label
+fresh.opening,Opening the 6 example groups,fresh,label
+fresh.removeText,"The 6 example groups sit in their own folder, and removing them keeps your own groups and your key.",fresh,sentence
+fresh.remove,Remove the example groups,fresh,label
+notify.title,Notifications,notify,label
+notify.toggle,Show system notifications,notify,label
+notify.help,A notification names the group and the kind of event and never shows the words of a post.,notify,sentence
+notify.own,Your own actions never send you a notification.,notify,sentence
+notify.waiting,(k === 1 ? 'A decision waits for your signature.' : `${n(k)} decisions wait for your signature.`),notify,sentence
+notify.tookEffect,(k === 1 ? 'A decision that you signed took effect.' : `${n(k)} decisions that you signed took effect.`),notify,sentence
+notify.answer,(k === 1 ? 'Someone answered one of your posts.' : `${n(k)} answers to your posts arrived.`),notify,sentence
+study.button,Export study counts,study,label
+study.lead,The file holds counts for each week and nothing else. It holds no words of posts and no names.,study,sentence
+study.saved,The counts are saved in the file ${path}.,study,sentence
+study.failed,The counts could not be saved. ${msg},study,sentence
+study.columns.week,week,study,label
+study.columns.proposals,proposals,study,label
+study.columns.signatures,signatures,study,label
+study.columns.objections,objections,study,label
+study.columns.posts,posts,study,label
+study.columns.joins,joins,study,label
+study.columns.hides,hides,study,label
+study.columns.pauses,pauses,study,label
+updates.title,Check for updates,updates,label
+updates.button,Check for updates,updates,label
+updates.checking,Checking,updates,label
+updates.intro,"Pubstad looks for a newer version only when you click this button, and it sends nothing about you.",updates,sentence
+updates.newer,"Version ${latest} of Pubstad is out, and this computer runs version ${current}.",updates,sentence
+updates.upToDate,"This computer runs version ${current}, and no newer version is out.",updates,sentence
+updates.getIt,"Pubstad downloads and installs nothing by itself, so you fetch the new version from this address.",updates,sentence
+updates.copy,Copy the address,updates,label
+updates.copied,Copied,updates,label
+updates.protocolNote,"An update of the app never changes the version of protocol0 that a group runs, because that needs a decision of the group.",updates,sentence
+updates.noAddress,"No address for updates is set in this build, so there is nothing to check.",updates,sentence
+updates.failed,"The address for updates did not answer, so nothing was checked. Try again later.",updates,sentence
+updates.unreadable,"The address for updates answered with something this app cannot read, so nothing was checked.",updates,sentence
+updates.unsafe,"The address for updates is not a safe address, so nothing was checked.",updates,sentence
+helper.noModel,No AI model runs here. The helper answers from the record with fixed rules.,helper,sentence
+helper.off,The helper is off for this group. A decision of the group has to open pages to it before it answers.,helper,sentence
+helper.unknown,"I answer from the record only. Ask about a decision by its number, or about a thread by its subject.",helper,sentence
+helper.noDecision,The record holds no decision ${no}.,helper,sentence
+helper.changes,"Decision ${o.no}, ""${o.title}"", ${o.what} It has ${n(o.count)} of ${n(o.size)} signatures and needs ${n(o.needed)}. It is ${o.status}.",helper,sentence
+helper.needs,"Decision ${o.no} changes ${o.kind}, so it needs ${n(o.needed)} of ${n(o.size)} signatures. ${n(o.count)} have signed, so ${n(o.left)} more are needed. It ends on ${o.ends}.",helper,sentence
+helper.thread,"The thread ""${o.name}"" holds ${n(o.posts)} posts by ${n(o.writers)} writers, from ${o.first} to ${o.last}.${o.hidden ? ` ${n(o.hidden)} post${o.hidden === 1 ? ' is' : 's are'} hidden.` : ''}",helper,sentence
+helper.noThread,The record holds no thread on that subject.,helper,sentence
+helper.whatPage,"changes the page ${name} to the words ""${content}"".",helper,label
+helper.whatConstitution,changes the constitution.,helper,label
+helper.whatMemberAdd,admits ${names}.,helper,label
+helper.whatMemberRemove,removes ${name}.,helper,label
+helper.whatOther,"makes a change of the kind ""${type}"".",helper,sentence
+helper.kindConstitution,the constitution,helper,label
+helper.kindMembers,the member list,helper,label
+helper.kindPage,a page,helper,sentence
+helper.kindOther,the group,helper,label
+helper.status.open,open,helper,label
+helper.status.decided,decided,helper,label
+helper.status.closed,closed,helper,label
+helper.status.stopped,stopped,helper,label
+helper.status.undone,undone,helper,label
+"helper.status[""out-of-date""]",out of date,helper,label
+helper.status.replaced,replaced,helper,label
+kits.general,General,kits,label
+kits.newcomers,Newcomers,kits,label
+kits.keepPage,Our list,kits,label
+kits.keepPageText,Nothing is on the list yet.,kits,sentence
+kits.rules,No rules yet. A rule is added by a decision.,kits,sentence
+kits.constitution,Article 1. Members. Every member has 1 signature.\nArticle 2. Decisions. A change needs ${choice}. A proposal ends after 14 days.\nArticle 3. Changes to this constitution. A change needs ${choice}. protocol0 accepts no number at or below half.,kits,sentence

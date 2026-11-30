@@ -1,0 +1,162 @@
+/* The look of Overview, Decide and Members (boards 2, 3, 5 and 11). Colours come from design.css. */
+
+/* The wrap rules of sites/checks/wrap.css, for these screens. */
+.b-screen p, .b-screen div, .b-screen span, .b-screen button { text-wrap-style: pretty; }
+.b-screen h2, .b-screen h3 { text-wrap-style: balance; }
+.b-screen { min-width: 0; }
+
+.b-h { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.b-grey { color: var(--muted); }
+
+/* ----- the big squares of Decide: 1 square for each member, rows of equal length */
+.b-grid { flex: 0 0 auto; }
+.b-grid .squares { display: grid; grid-template-columns: repeat(var(--cols), var(--size)) !important; gap: var(--gap); }
+.b-grid .sq { width: var(--size); height: var(--size); box-sizing: border-box; border-color: var(--empty); cursor: pointer; }
+.b-grid .sq.signed { border-color: var(--ink); }
+.b-grid .sq[data-mine='yes'] { outline: 2px solid var(--red); outline-offset: 1px; }
+.b-grid .sq.mine { outline: 2px solid var(--red); outline-offset: 1px; }
+.b-grid .sq.pick { cursor: pointer; }
+.b-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.b-legend .you { color: var(--red); }
+
+/* the small squares of the map of teams */
+.b-mini { display: grid; gap: 2px; grid-template-columns: repeat(var(--cols), 7px); font-size: 0; line-height: 0; }
+.b-mini i { display: block; width: 7px; height: 7px; box-sizing: border-box; background: var(--white); border: 1px solid var(--empty); }
+.b-mini i.on { background: var(--ink); border-color: var(--ink); }
+.b-mini i.me { outline: 1.5px solid var(--red); outline-offset: 0.5px; }
+
+/* ----- a button with an icon, 40 px high, as on the boards */
+.b-btn { height: 40px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+.b-btn.mid { height: 36px; }
+.b-btn.wide { width: 100%; }
+.b-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 340px; max-width: 100%; margin-top: 16px; }
+
+/* ----- Overview */
+.b-over { display: flex; flex-direction: column; gap: 20px; padding-top: 4px; }
+.b-over-top, .b-over-cols { display: flex; gap: 32px; align-items: flex-start; }
+.b-numbers { flex: 1 1 0; min-width: 0; display: flex; gap: 20px; }
+.b-num { flex: 1 1 0; min-width: 0; }
+.b-num-label { font-size: 13.5px; color: var(--muted); }
+.b-num-value { font-size: 36px; line-height: 1.15; color: var(--slate); }
+.b-num-line { font-size: 12.5px; color: var(--muted); }
+.b-num.red .b-num-value, .b-num.red .b-num-line { color: var(--red); }
+.b-right { flex: 0 0 330px; min-width: 0; }
+.b-left { flex: 1 1 0; min-width: 0; }
+.b-rows { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.b-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 14px; border: none; border-top: 1px solid var(--line-soft); background: var(--white); font-size: 14px; text-align: left; cursor: pointer; }
+.b-row:first-child { border-top: none; }
+.b-row:hover { background: var(--head); }
+.b-row-no { flex: 0 0 24px; color: var(--muted); }
+.b-row-text { flex: 1 1 auto; min-width: 0; }
+.b-row-title { display: block; font-weight: 600; }
+.b-row-sub { display: block; font-size: 12.5px; color: var(--muted); }
+.b-bar { flex: 0 0 104px; width: 104px; height: 6px; border-radius: 3px; background: var(--line-soft); position: relative; }
+.b-bar-fill { position: absolute; left: 0; top: 0; height: 6px; border-radius: 3px; background: var(--ink); }
+.b-bar-mark { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--slate); }
+.b-row-count { flex: 0 0 72px; text-align: right; white-space: nowrap; }
+.b-hint { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.b-map { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #f7f8fa; }
+.b-map-head { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.b-map-head span:first-child { font-weight: 600; }
+.b-map-head span:last-child { color: var(--muted); white-space: nowrap; }
+.b-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.b-team { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
+.b-team-head { display: flex; justify-content: space-between; gap: 6px; font-size: 13.5px; }
+.b-team-head span:first-child { font-weight: 600; }
+.b-team-head span:last-child { color: var(--muted); }
+.b-team .b-mini { margin-top: 6px; }
+.b-team-line { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.b-team-signed { margin-top: 2px; font-size: 12px; color: var(--ink); }
+.b-note { margin-top: 10px; padding: 8px 10px; border: 1px dashed var(--empty); border-radius: 8px; font-size: 12.5px; }
+
+/* ----- Decide: a list on the left, the open decision on the right, as wide as the main area */
+.b-split { display: flex; margin: -16px -28px; height: calc(100% + 32px); min-height: 0; }
+.b-list { flex: 0 0 250px; border-right: 1px solid var(--line); padding: 16px 12px; overflow: auto; }
+.b-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.b-pill { padding: 3px 10px; border-radius: 999px; font-size: 12.5px; border: 1px solid var(--line); background: var(--white); color: var(--slate); cursor: pointer; white-space: nowrap; }
+.b-pill.on { background: var(--slate); border-color: var(--slate); color: var(--white); }
+.b-item { display: block; width: 100%; padding: 10px 12px; border-radius: 8px; border: none; background: transparent; margin-bottom: 4px; text-align: left; cursor: pointer; }
+.b-item:hover { background: var(--head); }
+.b-item.on { background: var(--red-tint); }
+.b-item-kicker, .b-item-title, .b-item-state, .b-obj-text > span { display: block; }
+.b-item-kicker { font-size: 12.5px; color: var(--muted); }
+.b-item-title { font-size: 14px; font-weight: 600; color: var(--slate); }
+.b-item.on .b-item-title { color: var(--red); }
+.b-item-bar { margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+.b-item-track { flex: 1 1 auto; min-width: 0; height: 5px; border-radius: 3px; background: var(--line-soft); position: relative; }
+.b-item-fill { position: absolute; left: 0; top: 0; height: 5px; border-radius: 3px; background: var(--ink); }
+.b-item-of { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.b-item-state { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.b-list-none { font-size: 13px; color: var(--muted); padding: 6px 4px; }
+.b-detail { flex: 1 1 0; min-width: 0; padding: 22px 28px; overflow: auto; display: flex; gap: 32px; align-items: flex-start; }
+.b-info { flex: 1 1 0; min-width: 0; }
+.b-kicker { font-size: 12.5px; color: var(--muted); }
+.b-title { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 2px 0 0; }
+.b-count { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; }
+.b-count-n { font-size: 64px; line-height: 1; color: var(--ink); }
+.b-count-of { font-size: 15px; min-width: 0; }
+.b-line { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.b-state { margin-top: 16px; display: flex; gap: 8px; align-items: center; }
+.b-block { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 14px; }
+.b-block + .b-block { margin-top: 12px; padding-top: 0; border-top: none; }
+.b-block-head { font-weight: 600; }
+.b-objs { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.b-obj { display: flex; gap: 10px; align-items: center; border: none; background: transparent; padding: 0; text-align: left; cursor: pointer; width: 100%; font-size: 14px; }
+.b-obj-text { line-height: 1.35; min-width: 0; }
+.b-obj-sub { font-size: 12.5px; color: var(--muted); }
+.b-picked { margin-top: 8px; font-size: 13px; color: var(--muted); min-height: 20px; }
+.b-form { margin-top: 12px; }
+.b-form .field { height: 72px; padding: 8px 12px; resize: none; margin: 6px 0 8px; }
+.b-example { margin-top: 12px; padding: 8px 12px; border: 1px dashed var(--empty); border-radius: 8px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.b-error { margin-top: 10px; }
+
+/* ----- Members */
+.b-mem { display: flex; flex-direction: column; gap: 16px; padding-top: 4px; }
+.b-mem-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.b-mem-cols { display: flex; gap: 24px; align-items: flex-start; }
+.b-mem-list { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.b-mrow { display: flex; align-items: center; gap: 12px; width: 100%; height: 50px; padding: 0 14px; border: none; border-top: 1px solid var(--line-soft); background: var(--white); font-size: 14px; text-align: left; cursor: default; }
+.b-mrow:first-child { border-top: none; }
+.b-mrow.on { background: var(--red-tint); }
+.b-mrow-name { flex: 0 0 170px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-mrow-you { margin-left: 6px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.b-mrow-team { flex: 1 1 auto; min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-mrow-sig { flex: 0 0 120px; color: var(--muted); }
+.b-more { display: block; width: 100%; padding: 10px 14px; border: none; border-top: 1px solid var(--line-soft); background: var(--white); font-size: 13.5px; color: var(--muted); text-align: left; cursor: pointer; }
+.b-more:hover { background: var(--head); }
+.b-mem-right { flex: 0 0 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.b-card { padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.b-card.grey { background: #f7f8fa; }
+.b-guest { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.b-guest-name { font-size: 14px; font-weight: 600; }
+.b-guest-sub { font-size: 12.5px; color: var(--muted); }
+.b-card-text { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.b-card-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.b-card-body { font-size: 13.5px; margin-top: 4px; }
+.b-code { margin-top: 8px; word-break: break-all; }
+
+/* ----- a network of towns (Flood Relief Network). Every set of squares has rows of equal length. */
+.nw-squares { display: grid; font-size: 0; line-height: 0; }
+.nw-squares .sq { box-sizing: border-box; padding: 0; border: 1px solid var(--empty); background: var(--white); cursor: default; }
+.nw-squares .sq.signed { background: var(--ink); border-color: var(--ink); }
+.nw-squares .sq.me { outline: 1.5px solid var(--red); outline-offset: 0.5px; }
+.nw-squares button[tabindex='0'] { cursor: pointer; }
+/* The 6 towns as blocks of squares, 3 on a row, as on the boards FlagOverview and FlagDecide */
+.nw-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; align-items: start; }
+.nw-town { min-width: 0; padding: 7px 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); }
+.nw-town.signed { border: 2px solid var(--ink); padding: 6px 5px 7px; }
+.nw-town-head { display: flex; justify-content: space-between; gap: 4px; font-size: 12.5px; margin-bottom: 5px; white-space: nowrap; }
+.nw-town-head span:first-child { font-weight: 600; }
+.nw-town-head span:last-child { color: var(--muted); }
+.nw-town-head .mine { color: var(--red); }
+.nw-puzzle { flex: 0 0 364px; width: 364px; }
+.nw-towns { display: grid; grid-template-columns: repeat(3, 116px); gap: 8px; align-items: start; }
+.nw-ptown { box-sizing: border-box; width: 116px; padding: 9px 10px 11px; border: 1px solid var(--line); background: var(--white); }
+.nw-ptown.signed { border: 2px solid var(--ink); padding: 8px 9px 10px; }
+.nw-ptown-name { font-size: 13.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.nw-ptown-name.mine { color: var(--red); }
+.nw-ptown-line { font-size: 11.5px; color: var(--muted); margin: 1px 0 7px; white-space: nowrap; }
+.nw-ptown-line.signed { color: var(--ink); font-weight: 600; }
+.nw-legend { flex-direction: column; gap: 2px; margin-top: 10px; }
+.b-mrow-town { flex: 1 1 auto; min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-mrow-role { flex: 0 0 180px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

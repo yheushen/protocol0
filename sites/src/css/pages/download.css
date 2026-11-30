@@ -1,0 +1,73 @@
+/* pubstad.com Download. Sizes follow PageDownload.html at 1440 and PageDownloadPhone.html at 390. */
+.dl-hero { padding: 72px var(--side) 64px; }
+.dl-hero h1 { font-size: 48px; font-weight: 700; line-height: 1.08; }
+.lead { margin-top: 14px; font-size: 19px; color: var(--grey); max-width: 680px; }
+
+.dl-cards { display: flex; gap: 36px; margin-top: 40px; }
+.dl-card { flex: 1 1 0; min-width: 0; padding: 28px; background: #ffffff; border: 1px solid var(--line); }
+.dl-card h2 { font-size: 24px; font-weight: 700; }
+.dl-text { margin-top: 6px; font-size: 15px; color: var(--grey); }
+.dl-action { margin-top: 20px; }
+.dl-btn { display: flex; width: 100%; height: 48px; font-size: 15px; }
+.dl-label { margin-top: 16px; font-size: 13.5px; color: var(--grey); }
+.dl-label2 { margin-top: 10px; }
+.dl-value { font-size: 13.5px; }
+.dl-sha { color: var(--green); overflow-wrap: anywhere; }
+.dl-later { color: var(--grey); }
+.dl-value.mono { font-family: var(--mono); }
+
+/* the phone block shows only on a phone, the computer buttons only from 720px */
+.dl-phone { display: none; }
+
+.dl-first { padding: 72px var(--side) 80px; background: var(--pale); }
+.dl-first h2 { font-size: 34px; font-weight: 700; line-height: 1.15; }
+.dl-first .lead { margin-top: 10px; font-size: 17px; max-width: 760px; }
+.dl-cols { display: flex; gap: 36px; margin-top: 36px; }
+.dl-col { flex: 1 1 0; min-width: 0; }
+.dl-col h3 { font-size: 21px; font-weight: 700; }
+.steps li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--soft); font-size: 15.5px; }
+.steps li p { min-width: 0; }
+.steps li .sq { font-size: 12px; margin-top: 0; }
+.dl-note { margin-top: 8px; font-size: 13.5px; color: var(--grey); }
+
+.dl-check { display: flex; flex-wrap: wrap; gap: 32px 80px; padding: 72px var(--side) 80px; }
+.dl-check-text { flex: 0 1 520px; }
+.dl-check h2 { font-size: 30px; font-weight: 700; line-height: 1.15; }
+.dl-check .lead { margin-top: 10px; font-size: 16.5px; max-width: none; }
+.dl-check-code { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.dl-check-code figure.code pre { font-size: 13px; line-height: 1.8; padding: 12px 18px 16px; }
+.dl-check-code figure.code figcaption { padding: 12px 18px 0; }
+
+.dl-other { padding: 56px var(--side) 64px; background: var(--band); border-top: 1px solid var(--soft); }
+.dl-other h2 { font-size: 24px; font-weight: 700; }
+.dl-other-note { margin-top: 12px; font-size: 16px; max-width: 680px; }
+.dl-links { display: flex; flex-wrap: wrap; gap: 8px 48px; margin-top: 16px; font-size: 16px; }
+.dl-links a { text-decoration: underline; }
+
+@media (max-width: 719px) {
+  .dl-hero { padding: 32px 24px 40px; }
+  .dl-hero h1 { font-size: 34px; }
+  .lead { margin-top: 10px; font-size: 16px; }
+  .dl-cards { flex-direction: column; gap: 16px; margin-top: 24px; }
+  .dl-btn { display: none; }
+  .dl-action { display: none; }
+  .dl-phone { display: block; margin-top: 16px; }
+  .dl-phone p { font-size: 15.5px; color: var(--grey); }
+  .dl-phone .btn { width: 100%; height: 48px; margin-top: 16px; font-size: 15px; }
+  .dl-first { padding: 40px 24px 44px; }
+  .dl-first h2 { font-size: 26px; }
+  .dl-first .lead { margin-top: 8px; font-size: 15.5px; }
+  .dl-cols { flex-direction: column; gap: 28px; margin-top: 24px; }
+  .dl-check { padding: 40px 24px 44px; gap: 16px; }
+  .dl-check h2 { font-size: 24px; }
+  .dl-check .lead { margin-top: 8px; font-size: 15.5px; }
+  .dl-check-text, .dl-check-code { flex: 1 1 100%; }
+  .dl-other { padding: 36px 24px 40px; }
+  .dl-other h2 { font-size: 21px; }
+  .dl-links { flex-direction: column; gap: 12px; font-size: 15.5px; }
+}
+
+/* 320px: the title keeps its size of 34px and its words. The letters sit a little closer so "Download Pubstad" fits the line. */
+@media (max-width: 359px) {
+  .dl-hero h1 { letter-spacing: -0.03em; }
+}

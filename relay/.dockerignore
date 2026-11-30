@@ -1,0 +1,7 @@
+node_modules
+test
+scripts
+*.md
+fly.toml
+Dockerfile
+.dockerignore

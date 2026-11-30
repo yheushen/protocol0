@@ -1,0 +1,102 @@
+/* Talk, from the board FinalApp4Talk.
+   The screen fills the area under the header of the shell, edge to edge: the column of sub chats sits against the sidebar. */
+
+/* The wrap rules of checks/wrap.css, so that no line ends with 1 word alone. */
+.tk, .tk p, .tk li, .tk div, .tk span { text-wrap-style: pretty; }
+.tk h2, .tk h3, .tk .tk-pin-title, .tk .tk-name, .tk .tk-sub-meta, .tk .tk-sub.two .tk-sub-name { text-wrap-style: balance; }
+
+.tk { display: flex; margin: -16px -28px; height: calc(100% + 32px); min-height: 0; background: #ffffff; }
+
+/* ----- the column of sub chats */
+.tk-subs { flex: 0 0 212px; box-sizing: border-box; border-right: 1px solid #dcdfe6; padding: 14px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 0; }
+.tk-label { margin: 4px 6px; font-size: 12.5px; color: #5a5d6a; font-weight: 600; }
+.tk-label.second { margin-top: 14px; }
+.tk-seg { display: flex; gap: 6px; margin: 0 0 10px; }
+.tk-seg button { flex: 1 1 0; height: 28px; border-radius: 6px; border: 1px solid #dcdfe6; background: #ffffff; font-size: 13px; cursor: pointer; color: #31333f; }
+.tk-seg button.on { background: #fdeaea; border-color: #d92d2d; color: #d92d2d; font-weight: 600; }
+.tk-sub { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 0 10px; border: none; border-radius: 6px; background: transparent; color: #31333f; font-size: 14px; text-align: left; cursor: pointer; }
+.tk-sub:hover { background: #f7f8fa; }
+.tk-sub.on { background: #fdeaea; color: #d92d2d; font-weight: 600; }
+.tk-sub.two { display: block; padding: 6px 10px; }
+.tk-sub-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-sub.two .tk-sub-name { font-weight: 600; white-space: normal; overflow: visible; text-overflow: clip; }
+.tk-sub-meta { display: block; font-size: 12.5px; font-weight: 400; color: #5a5d6a; line-height: 1.35; }
+.tk-sub.on .tk-sub-meta { color: #5a5d6a; }
+.tk-kids { margin-left: 16px; border-left: 1px solid #8b8e98; padding-left: 0; }
+.tk-new { margin-top: 10px; color: #5a5d6a; }
+.tk-colnote { margin: 10px 6px 0; font-size: 12.5px; color: #5a5d6a; background: #f0f2f6; border-radius: 8px; padding: 8px 10px; }
+
+/* ----- the main part */
+.tk-main { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.tk-head { flex: none; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 24px; border-bottom: 1px solid #dcdfe6; }
+.tk-name { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.tk-kicker { min-width: 0; font-size: 13px; color: #5a5d6a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-people { margin-left: auto; display: flex; align-items: center; flex: none; }
+.tk-people-tile { border: 2px solid #ffffff; border-radius: 10px; margin-left: -8px; }
+.tk-people-tile:first-child { margin-left: 0; }
+.tk-people-count { margin-left: 6px; font-size: 13px; color: #5a5d6a; }
+.tk-about-btn { flex: none; width: 30px; height: 30px; border-radius: 8px; border: 1px solid #dcdfe6; background: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.tk-about-btn.on { background: #f7f8fa; }
+.tk-about { position: absolute; z-index: 5; right: 24px; top: 60px; width: 300px; padding: 14px 16px; background: #ffffff; border: 1px solid #dcdfe6; border-radius: 10px; box-shadow: 0 8px 24px rgba(49, 51, 63, 0.14); }
+.tk-about-row { padding: 8px 0; border-top: 1px solid #e6e8ee; font-size: 14px; }
+.tk-about-row:first-of-type { border-top: none; }
+
+/* ----- how the moderators were chosen (C2) */
+.tk-mods { flex: none; margin: 12px 24px 0; padding: 12px 16px; border: 1px solid #dcdfe6; border-radius: 10px; background: #f7f8fa; }
+.tk-mods-kicker { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #5a5d6a; }
+.tk-mods-title { margin-top: 2px; font-size: 15px; font-weight: 600; }
+.tk-mods-names { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
+.tk-mods-name { white-space: nowrap; padding: 0 8px; border-radius: 999px; background: #ffffff; border: 1px solid #dcdfe6; font-size: 13px; }
+.tk-mods-lines { margin-top: 6px; font-size: 13px; color: #5a5d6a; }
+
+/* ----- pinned cards */
+.tk-pins { flex: 0 1 auto; max-height: 52%; overflow-y: auto; padding: 12px 24px 0; display: flex; flex-direction: column; gap: 8px; }
+.tk-pin { flex: none; padding: 12px 16px; border: 1px solid #dcdfe6; border-radius: 10px; box-shadow: 0 1px 2px rgba(49, 51, 63, 0.05); background: #ffffff; }
+.tk-pin-kicker { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #5a5d6a; }
+.tk-pin-ends { margin-left: auto; }
+.tk-pin-row { display: flex; align-items: center; gap: 20px; margin-top: 4px; }
+.tk-pin-main { flex: 1 1 auto; min-width: 0; }
+.tk-pin-title { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.tk-pin-text { margin-top: 2px; font-size: 13.5px; }
+.tk-pin-sq { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 13.5px; }
+.tk-pin-sq > .squares { flex: none; }
+.tk-pin-side { flex: 0 0 196px; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.tk-pin-side .btn { width: 100%; padding: 0 10px; white-space: nowrap; }
+.tk-pin-side .tk-pill { align-self: flex-start; }
+.tk-pin-note { font-size: 12.5px; color: #5a5d6a; text-align: center; }
+.tk-pill { display: inline-block; padding: 1px 10px; border-radius: 999px; border: 1px solid #a9b4ee; background: #e3e7fb; color: #1b32d1; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.tk-pin.done { background: #f7f8fa; }
+
+/* ----- the posts */
+.tk-posts { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 18px 12px 0; display: flex; flex-direction: column; }
+.tk-posts-in { margin-top: auto; display: flex; flex-direction: column; gap: 2px; }
+.tk-day { display: flex; align-items: center; gap: 10px; margin: 6px 12px; font-size: 12px; color: #5a5d6a; }
+.tk-day::before, .tk-day::after { content: ''; flex: 1; height: 1px; background: #e6e8ee; }
+.tk-earlier { align-self: center; margin: 0 0 6px; }
+.tk-post { position: relative; display: flex; gap: 12px; padding: 10px 12px; border-radius: 8px; }
+.tk-post:hover, .tk-post:focus-within { background: #fafbfc; }
+.tk-post.reply { margin-left: 24px; border-left: 1px solid #dcdfe6; border-radius: 0 8px 8px 0; }
+.tk-post-main { min-width: 0; flex: 1 1 auto; }
+.tk-post-head { font-size: 14px; }
+.tk-post-time { font-size: 12.5px; color: #5a5d6a; }
+.tk-post-text { font-size: 14.5px; }
+.tk-tag { margin-left: 6px; padding: 1px 8px; border-radius: 4px; background: #efe8fb; color: #3d1a8a; font-size: 12.5px; }
+.tk-where { margin-left: 6px; font-size: 12.5px; color: #5a5d6a; }
+.tk-tools { position: absolute; right: 12px; top: -14px; z-index: 2; display: flex; gap: 2px; padding: 3px; background: #ffffff; border: 1px solid #dcdfe6; border-radius: 8px; box-shadow: 0 2px 6px rgba(49, 51, 63, 0.08); opacity: 0; }
+.tk-post:hover .tk-tools, .tk-post:focus-within .tk-tools { opacity: 1; }
+.tk-tool { width: 28px; height: 26px; border: none; border-radius: 6px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.tk-tool:hover { background: #f0f2f6; }
+.tk-orange { margin-top: 4px; padding: 8px 12px; border-radius: 8px; background: #ffe2bd; font-size: 13px; }
+.tk-card { margin-top: 6px; padding: 8px 12px; border: 1px solid #dcdfe6; border-radius: 8px; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+.tk-card > span { min-width: 0; }
+.tk-hint { margin-top: 6px; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+.tk-empty { margin: 0 12px; padding: 9px 0; color: #5a5d6a; font-size: 14px; }
+.tk-note { margin: 0 24px; padding: 10px 12px; background: #f0f2f6; border-radius: 8px; font-size: 13px; }
+
+/* ----- the field at the bottom */
+.tk-compose { flex: none; padding: 10px 24px 16px; }
+.tk-field { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border: 1px solid #dcdfe6; border-radius: 10px; }
+.tk-field input { flex: 1 1 auto; min-width: 0; border: none; outline: none; background: transparent; font-size: 14px; height: 32px; }
+.tk-field .btn { flex: none; width: 80px; padding: 0; }
+.tk-compose-line { margin-top: 6px; }
+.tk-link { padding: 0; background: none; border: 0; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; color: #31333f; }

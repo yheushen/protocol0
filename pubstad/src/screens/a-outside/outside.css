@@ -1,0 +1,130 @@
+/* The screens outside a group: first start, Your groups, Start a group, Join with a code, You and Apps.
+   Sizes and colours come from the boards FinalApp1Home, 7You, 8Start and 9Join. */
+
+/* The wrap rules of sites/checks/wrap.css, for the screens of this folder. */
+.o-scope div,
+.o-scope span,
+.o-scope p { text-wrap-style: pretty; }
+.o-scope h1,
+.o-scope h2,
+.o-scope h3,
+.o-scope .o-title { text-wrap-style: balance; }
+
+/* The first start has its own welcome heading, so the header of the shell stays out of the way. */
+.main:has([data-testid='screen-start']) > .main-head { display: none; }
+
+/* Cards of the boards: 12 px corners, a light line, 18 by 20 inside. */
+.o-card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: var(--white); }
+.o-card-title { font-size: 15px; font-weight: 600; margin: 0; }
+.o-sub { font-size: 13.5px; color: var(--muted); }
+.o-tiny { font-size: 12.5px; color: var(--muted); }
+.o-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.o-two { display: flex; align-items: flex-start; gap: 20px; }
+.o-two > * { flex: 1 1 0; min-width: 0; }
+.o-you .panel { border-radius: 12px; }
+
+/* Buttons of the boards: 36 px high, the same width when side by side or stacked. */
+.btn.mid { height: 36px; padding: 0 14px; justify-content: center; }
+.btn.o-eq { width: 172px; }
+.btn.o-eq-s { width: 132px; }
+.btn.o-big { height: 38px; }
+
+/* First start (board 8) */
+.o-start { display: flex; gap: 48px; padding: 56px 36px; }
+.o-start-left { flex: 0 0 340px; }
+.o-welcome { font-size: 32px; font-weight: 700; line-height: 1.15; margin: 0; }
+.o-start-intro { margin-top: 12px; font-size: 16px; color: var(--muted); }
+.o-start-steps { flex: 1 1 auto; min-width: 0; }
+.o-step { display: flex; gap: 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; background: var(--white); }
+.o-step.off { opacity: 0.55; }
+.o-step-no { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; background: var(--ink); color: var(--white); font-family: 'Source Code Pro', monospace; font-size: 15px; font-weight: 500; }
+.o-step-body { flex: 1 1 auto; min-width: 0; }
+.o-step-title { font-size: 17px; font-weight: 700; margin: 0; }
+.o-step-text { margin-top: 2px; font-size: 14.5px; color: var(--muted); }
+.o-step-row { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+.o-step-fields { display: flex; gap: 12px; margin-top: 12px; }
+.o-step-fields > * { flex: 1 1 0; min-width: 0; }
+.o-link { display: inline-block; margin-top: 10px; padding: 0; background: none; border: 0; font-size: 13.5px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.o-link:disabled { opacity: 0.5; cursor: default; }
+.o-done { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14.5px; }
+
+/* The 24 words: 2 columns of 12, read down each column, in 1 grey box */
+.o-words { display: flex; gap: 12px; padding: 12px 16px; background: var(--field); border-radius: 8px; margin-top: 12px; }
+.o-words-col { flex: 1 1 0; min-width: 0; }
+.o-word { display: flex; gap: 10px; height: 25px; align-items: baseline; }
+.o-word-no { width: 18px; text-align: right; font-size: 12.5px; color: var(--muted); }
+.o-word-text { font-family: 'Source Code Pro', ui-monospace, Menlo, Consolas, monospace; font-size: 14.5px; }
+.o-warning { margin-top: 8px; font-size: 13px; color: var(--red); }
+
+/* Your groups (board 1) */
+.o-groups { display: flex; align-items: flex-start; gap: 24px; }
+.o-groups-main { flex: 1 1 auto; min-width: 0; }
+.o-groups-side { flex: 0 0 260px; display: flex; flex-direction: column; gap: 12px; }
+.o-gcard { padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: var(--white); }
+.o-gcard-top { display: flex; align-items: center; gap: 16px; }
+.o-gcard-top > :first-child { align-self: flex-start; margin-top: 4px; }
+.o-gcard-text { flex: 1 1 auto; min-width: 0; }
+.o-gcard-name { font-size: 16px; font-weight: 600; }
+.o-gcard-head { display: flex; align-items: center; gap: 8px; }
+.o-gcard-line { margin: 6px 0 0; font-size: 14px; }
+.o-gcard-cells { flex: 0 0 186px; }
+.o-gcard-top .btn { flex: 0 0 auto; width: 76px; }
+.o-grid { display: grid; gap: 2px; }
+/* The 6 towns of Flood Relief Network as blocks of squares, 3 on a row; a blue frame on a town that signed (board FlagHome) */
+.o-towns { display: grid; grid-template-columns: repeat(3, auto); gap: 4px; justify-content: start; align-items: start; }
+.o-town { padding: 2px; border: 1px solid var(--line); }
+.o-town.signed { border-color: var(--ink); }
+.o-grid .sq { padding: 0; }
+/* Each group of the network is a row of its members, so no row holds 1 square alone (the canvas rule) */
+.o-net { display: flex; flex-direction: column; gap: 4px; }
+.o-net-row { display: flex; gap: 2px; }
+.o-side-panel { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--white); }
+.o-side-panel.grey { background: #f7f8fa; }
+.o-wait { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; }
+.o-wait > div:last-child { min-width: 0; }
+.o-empty { border: 1px dashed var(--empty); border-radius: 12px; padding: 16px 20px; font-size: 14px; }
+.o-extra { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; }
+.o-textlink { padding: 0; background: none; border: 0; font-size: 14px; text-decoration: underline; cursor: pointer; min-height: 28px; }
+
+/* Start a group */
+.o-field-area { display: block; width: 100%; height: 64px; padding: 8px 12px; background: var(--field); border: 1px solid transparent; border-radius: 8px; font-size: 14px; resize: none; }
+.o-input { width: 100%; height: 40px; padding: 0 12px; background: var(--field); border: 1px solid transparent; border-radius: 8px; font-size: 14px; }
+
+/* Join with a code (board 9) */
+.o-join { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 48px; padding-top: 8px; }
+.o-join-main { flex: 0 1 620px; min-width: 320px; }
+.o-join-aside { flex: 1 1 280px; max-width: 380px; }
+.o-code { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 10px; background: var(--white); }
+.o-code textarea { flex: 1 1 auto; min-width: 0; height: 56px; padding: 0; border: 0; outline: 0; resize: none; background: transparent; font-family: 'Source Code Pro', ui-monospace, Menlo, Consolas, monospace; font-size: 15px; line-height: 1.5; }
+.o-join-note { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.o-join-card { margin-top: 20px; }
+.o-join-card-head { display: flex; align-items: center; gap: 14px; }
+.o-join-actions { display: flex; gap: 8px; margin-top: 16px; }
+
+/* You (board 7) */
+.o-person { display: flex; align-items: center; gap: 14px; }
+.o-person-name { font-size: 17px; font-weight: 700; }
+.o-keyline { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; }
+.o-computer { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.o-computer-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--field); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.o-computer-text { flex: 1 1 auto; min-width: 0; }
+.o-rowtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.o-rule { border-top: 1px solid var(--line-soft); margin-top: 16px; padding-top: 14px; }
+.o-restore { display: block; width: 100%; height: 64px; margin-top: 8px; padding: 8px 12px; background: var(--field); border: 1px solid transparent; border-radius: 8px; font-size: 14px; resize: none; }
+
+/* Apps (restyled to match You) */
+.o-apps { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; }
+.o-apps-main { flex: 999 1 560px; max-width: 680px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.o-apps-aside { flex: 1 1 300px; max-width: 380px; }
+.o-app-card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; background: var(--white); }
+.o-app-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.o-app-name { font-size: 16px; font-weight: 600; }
+.o-app-group { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 14px; }
+
+/* Settings, the part of the example groups */
+.o-set-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.o-set-text { flex: 1 1 auto; min-width: 0; }
+.o-set-row .btn { flex: 0 0 auto; width: 200px; }
+
+.o-scope .o-balance { text-wrap-style: balance; }
+.o-join-name { max-width: 320px; margin-bottom: 14px; }

@@ -1,0 +1,48 @@
+/* Record and Helper, from boards 6 and 13. The wrap rules of checks/wrap.css apply inside these screens. */
+.er, .er div, .er span, .er td, .er th { text-wrap-style: pretty; }
+.er .er-banner-title, .er .er-hcard-title { text-wrap-style: balance; }
+.er .code { white-space: nowrap; }
+
+.er-tools { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.er-head { flex: 1 1 auto; font-size: 16px; font-weight: 600; min-width: 0; }
+.er-export { width: 190px; height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; flex: none; }
+.er-seg { display: grid; grid-template-columns: 190px 190px; gap: 2px; padding: 3px; background: #f0f2f6; border: 1px solid var(--line-soft); border-radius: 10px; flex: none; }
+.er-seg-btn { height: 30px; border: 1px solid transparent; border-radius: 8px; background: transparent; font-size: 14px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.er-seg-btn.on { background: var(--white); border-color: var(--line); color: var(--slate); font-weight: 600; }
+.er-saved { background: var(--field); border-radius: 8px; padding: 10px 14px; font-size: 14px; overflow-wrap: anywhere; }
+
+.er-chain { display: flex; align-items: stretch; gap: 0; }
+.er-chain-cell { display: flex; align-items: center; min-width: 0; }
+.er-chain-item { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; background: var(--white); color: var(--slate); }
+.er-chain-item.last { background: var(--slate); color: var(--white); }
+.er-chain-code { font-size: 12.5px; }
+.er-chain-link { width: 14px; border-top: 2px solid var(--line); }
+
+.er-tests { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 28px; align-items: start; }
+.er-pick { display: flex; flex-direction: column; gap: 8px; }
+.er-attack { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); text-align: left; font-size: 14px; cursor: pointer; }
+.er-attack.on { background: var(--red-tint); border-color: var(--red); color: var(--red); font-weight: 600; }
+.er-attack:disabled { cursor: default; }
+.er-banner { display: flex; gap: 16px; align-items: center; background: var(--refused); border-radius: 12px; padding: 18px 20px; font-size: 14px; }
+.er-banner-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; }
+.er-banner-text { min-width: 0; }
+.er-banner-title { font-size: 17px; font-weight: 700; }
+.er-copy { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
+.er-copy-text { flex: 1 1 auto; min-width: 0; }
+.er-copy-name { font-size: 14px; font-weight: 600; }
+.er-laptop { flex: none; width: 32px; height: 32px; border-radius: 8px; background: #eceef2; display: flex; align-items: center; justify-content: center; }
+.er-badge { flex: none; display: inline-flex; align-items: center; gap: 4px; background: var(--refused); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.er-badge.no { background: var(--red-tint); color: var(--red); }
+
+.er-helper { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.er-hmain { min-width: 0; }
+.er-hcard { display: flex; align-items: center; gap: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; font-size: 14px; color: var(--muted); }
+.er-hicon { flex: none; width: 44px; height: 44px; border-radius: 10px; background: var(--helper-bg); display: flex; align-items: center; justify-content: center; }
+.er-hcard-text { flex: 1 1 auto; min-width: 0; }
+.er-hcard-title { font-size: 17px; font-weight: 700; color: var(--slate); }
+.er-hcard .btn { flex: none; height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; width: 200px; font-size: 14px; }
+.er-can { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); font-size: 14px; }
+.er-hask { margin-top: 22px; }
+.er-hbtns { display: grid; grid-template-columns: 1fr; gap: 6px; width: 340px; }
+.er-hside { background: #f7f8fa; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; font-size: 14px; }
+.er-hpage { display: flex; align-items: center; gap: 10px; padding: 5px 0; }

@@ -1,0 +1,4 @@
+/* The wrap rules every page uses, so that no heading or line ends with 1 word alone.
+   Use the longhand text-wrap-style, because the shorthand text-wrap also resets white-space. */
+p, li, div, span { text-wrap-style: pretty; }
+h1, h2, h3, h4, .title { text-wrap-style: balance; }

@@ -1,0 +1,76 @@
+/* The tests page of protocol0.org. It uses the index, the bands and the terminal of spec.css.
+   Wide: 3 columns per test. When the page area is narrower than 860px (and on the phone) each test stacks. */
+
+.t-head { padding: 56px var(--px) 48px; border-top: 0; }
+.t-head .cols { grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; }
+.t-head h1 { font-size: 44px; font-weight: 700; line-height: 1.1; }
+.t-head .intro { margin-top: 14px; font-size: 18px; color: var(--grey); }
+.t-head .side figure.term pre { padding: 16px 18px; }
+.run-btn { margin-top: 12px; }
+.btn-lg.btn-380 { width: 100%; }
+
+.tp .band { padding: 40px var(--px) 44px; }
+.g-h { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 24px; font-weight: 700; line-height: 1.25; }
+.g-h > span:last-child { text-wrap-style: balance; }
+.g-ico { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; }
+.g-h .g-ico { width: 36px; height: 36px; }
+.tp-idx .g-ico { width: 24px; height: 24px; }
+.tp-idx .idx-list a { gap: 10px; align-items: flex-start; }
+.tp-idx .idx-list a > span:last-child { text-wrap-style: pretty; }
+.count { color: var(--grey); }
+
+.cols-h, .test { display: grid; grid-template-columns: minmax(170px, 250px) minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+.cols-h { padding-bottom: 10px; font-size: 12.5px; font-weight: 600; color: var(--grey); }
+.test { padding: 18px 0; border-top: 1px solid #c3c7d1; align-items: start; }
+.test { grid-template-rows: auto auto auto 1fr; }
+.t-title { grid-area: 1 / 1; }
+.next { grid-area: 2 / 1; }
+.t-read { grid-area: 3 / 1; justify-self: start; }
+.t-attack { grid-area: 1 / 2 / 5 / 3; }
+.t-pill { grid-area: 1 / 3; }
+.t-result { grid-area: 2 / 3 / 5 / 4; }
+.t-title { display: flex; align-items: center; gap: 12px; font-size: 16.5px; font-weight: 700; line-height: 1.25; }
+.t-title span:last-child { text-wrap-style: balance; }
+.t-read { display: inline-block; margin: 8px 0 0 40px; font-size: 14px; text-decoration: underline; white-space: nowrap; }
+.next { margin: 8px 0 0 40px; }
+.next span { display: inline-block; padding: 1px 8px; background: var(--orange); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.next + .t-read { margin-top: 8px; }
+.t-attack, .t-result { font-size: 15.5px; }
+.t-pill { margin-bottom: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.pill.refused { background: var(--orange); }
+.pill.agrees { background: #e3e7fb; color: var(--blue); }
+.lbl { display: none; font-size: 12.5px; font-weight: 600; color: var(--grey); }
+
+/* ----- narrow page area and the phone: each test stacks */
+@container spec (max-width: 859px) {
+  .t-head .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cols-h { display: none; }
+  .test { display: flex; flex-direction: column; padding: 16px 0; }
+  .t-title, .t-attack, .t-pill, .t-result, .next, .t-read { grid-area: auto; }
+  .t-title { order: 1; font-size: 16.5px; }
+  .lbl { display: block; }
+  .lbl-a { order: 2; margin-top: 8px; }
+  .t-attack { order: 3; font-size: 15px; }
+  .lbl-r { order: 4; margin-top: 8px; }
+  .t-pill { order: 5; margin: 4px 0 0; }
+  .t-result { order: 6; margin-top: 4px; font-size: 15px; }
+  /* The tag of test 15 sits under the title, as on the phone board. It comes right after the title in the page text. */
+  .next { order: 1; margin: 8px 0 0 0; align-self: flex-start; }
+  .t-read { order: 8; margin: 8px 0 0; align-self: flex-start; }
+  .run-btn { margin-top: 10px; }
+  .btn-lg.btn-380 { width: 100%; }
+}
+
+@media (max-width: 719px) {
+  .tp-idx { display: none; }
+  .t-head { padding-block: 32px 36px; }
+  .t-head h1 { font-size: 32px; }
+  .t-head .intro { margin-top: 12px; font-size: 16px; }
+  .tp .band { padding-block: 32px 28px; }
+  .g-h { gap: 10px; margin-bottom: 8px; font-size: 21px; }
+  .g-h .g-ico { width: 30px; height: 30px; }
+  .g-h .g-ico svg { width: 23px; height: 23px; }
+  .t-title { gap: 10px; }
+  .t-title .sq { --sq: 26px !important; font-size: 12px; }
+}

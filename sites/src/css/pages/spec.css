@@ -1,0 +1,226 @@
+/* The specification page of protocol0.org. 1 change of layout: below 720px the page takes the phone board.
+   Between 720 and 1440 it stays fluid. The sections that hold 2 columns turn into 1 column when the page area is
+   narrower than 900px (a container query, so the left index does not push the columns into a squeeze). */
+
+.spec { display: flex; align-items: stretch; }
+.spec-main { flex: 1 1 0; min-width: 0; container: spec / inline-size; --px: clamp(24px, 4.2vw, 60px); }
+
+/* ----- the index on the left */
+.idx { flex: 0 0 clamp(240px, 19.5vw, 280px); min-width: 0; border-right: 1px solid var(--line); }
+.idx nav { padding: 40px clamp(20px, 2vw, 28px); }
+/* The index stays in view under the bar while it fits the window (a small script marks it with data-fits). */
+@media (min-width: 720px) { .idx nav[data-fits] { position: sticky; top: var(--bar); } }
+.idx-title { font-size: 13px; font-weight: 600; color: var(--grey); }
+.idx-list a { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: 15px; text-decoration: none; }
+.idx-list a:hover span:last-child { text-decoration: underline; }
+.idx-more { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--soft); font-size: 14.5px; line-height: 2.1; color: var(--grey); }
+.idx-more a { color: var(--grey); text-decoration: none; }
+.idx-more a:hover { text-decoration: underline; color: var(--text); }
+
+/* ----- bands */
+.band { padding: 64px var(--px); border-top: 1px solid var(--soft); }
+.b-white { background: #ffffff; }
+.b-2 { background: var(--band2); }
+.hero { border-top: 0; padding-block: 72px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 60px; align-items: start; }
+.cols > .side { width: 100%; }
+/* Section 5 has 3 boxes: the text, the terminal and the buttons. Wide: the buttons sit under the text and the terminal stands at the right. */
+.tests-cols { grid-template-areas: "text term" "btns term"; grid-template-rows: auto 1fr; row-gap: 0; }
+.tests-cols .t-text { grid-area: text; }
+.tests-cols .t-term { grid-area: term; }
+.tests-cols .t-btns { grid-area: btns; align-self: start; }
+
+.sec-h { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; line-height: 1.2; }
+.sec-h span { text-wrap-style: balance; }
+.lead { margin-top: 14px; font-size: 17px; line-height: 1.6; }
+.lead a { text-decoration: underline; }
+.note { margin-top: 10px; font-size: 13.5px; color: var(--grey); }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn-lg { height: 48px; width: 200px; font-size: 15px; }
+.btn-lg.btn-230 { width: 230px; }
+.btn-line { border-color: var(--text); }
+.btn-line:hover { background: var(--band); }
+
+/* ----- the first band */
+.kicker { font-size: 13.5px; color: var(--grey); }
+.sub { margin-top: 14px; font-size: 20px; font-weight: 600; }
+.hero h1 { margin-top: 12px; font-size: 52px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+.intro { margin-top: 18px; font-size: 18px; color: var(--grey); }
+.hero .btns { margin-top: 28px; }
+
+/* ----- terminal boxes */
+figure.term pre { padding: 16px 18px; font-size: 12.5px; line-height: 1.8; }
+figure.term .ln { display: block; white-space: pre; }
+/* The last line of a terminal is a sentence. On a narrow box it wraps in 2 balanced lines instead of running out of the box. */
+figure.term .ln.ok { white-space: normal; text-wrap: balance; }
+figure.term .dim { color: var(--grey); }
+figure.term .ok { color: var(--green); font-weight: 500; }
+figure.term .held { color: var(--green); }
+figure.term .gap { margin-top: 6px; }
+figure.term .copy { top: 10px; }
+figure.term-tests { padding: 0; }
+figure.term-tests .tbar { display: flex; gap: 6px; padding: 10px 14px; height: 36px; background: var(--band); border-bottom: 1px solid var(--line); }
+figure.term-tests .tbar i { display: block; width: 10px; height: 10px; border: 1px solid #b8bcc6; }
+figure.term-tests .copy { top: 5px; }
+figure.term-tests pre { padding: 16px 18px; font-size: 12.5px; }
+
+/* ----- quick start code */
+.qs { margin-top: 24px; }
+.qs figure.code pre { padding: 18px 20px; font-size: 13px; line-height: 1.75; }
+.qs figure.code.out { margin-top: 12px; }
+.qs figure.code.out pre { padding: 6px 20px 16px; }
+
+/* ----- chips and rows */
+.chip { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 20px; padding: 0 4px; background: #e3e7fb; color: var(--blue); font-family: var(--mono); font-size: 11.5px; }
+.chip.wide { width: 34px; height: 22px; font-size: 12.5px; }
+
+.keyrules { margin-top: 18px; }
+.keyrules li { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--soft); }
+.keyrules .ico { grid-row: 1 / span 2; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; }
+.keyrules h3, .items h3 { grid-column: 2; font-size: 16.5px; font-weight: 700; }
+.keyrules p, .items p { grid-column: 2; margin-top: 2px; font-size: 15px; color: var(--grey); }
+.rules-h { margin-top: 26px; font-size: 15px; font-weight: 700; }
+.rules { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px 16px; }
+.rules li { display: flex; align-items: center; gap: 8px; font-size: 14px; white-space: nowrap; }
+.note-box { margin-top: 20px; padding: 14px 16px; background: #ffffff; border: 1px solid var(--line); font-size: 15px; }
+.items { margin-top: 18px; }
+.items li { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--soft); }
+.items .chip { grid-row: 1 / span 2; }
+.more { margin-top: 10px; font-size: 15px; }
+.more a { text-decoration: underline; }
+
+/* ----- boxes on the right */
+.box { background: #ffffff; border: 1px solid var(--line); }
+.box.pad { padding: 20px; }
+.box figcaption { padding: 10px 16px; background: var(--band); border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+.kv li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 16px; font-size: 13.5px; white-space: nowrap; }
+.kv li + li { border-top: 1px solid var(--soft); }
+.kv .val { color: var(--blue); }
+
+/* the chain of entries */
+.chain { display: flex; align-items: stretch; gap: 4px; }
+.chain .entry { flex: 1 1 0; min-width: 0; padding: 6px 8px; background: #ffffff; border: 1px solid var(--line); }
+.chain .e-name { font-size: 12px; color: var(--grey); white-space: nowrap; }
+.chain .e-code { font-size: 12px; color: var(--green); }
+.chain .changed { background: var(--orange); border-color: var(--text); }
+.chain .changed .e-name, .chain .changed .e-code { color: var(--text); }
+.chain .arrow { flex: 0 0 auto; display: flex; align-items: center; }
+.chain-note { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; font-weight: 600; }
+
+/* the decision box */
+.decision { padding: 24px; }
+.d-kick { font-size: 12.5px; color: var(--grey); }
+.d-title { margin-top: 2px; font-size: 19px; font-weight: 600; line-height: 1.3; }
+.d-sigs { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.sigs { display: grid; grid-template-columns: repeat(6, 18px); gap: 5px; }
+.sigs .sq { font-size: 10px; }
+.sg-off { background: #ffffff; border: 1px solid #8b8e98; color: var(--grey); box-sizing: border-box; }
+.d-count { font-size: 14px; white-space: nowrap; }
+.d-line { margin-top: 16px; font-size: 13.5px; font-weight: 600; }
+.who-row { display: flex; justify-content: space-between; margin-top: 10px; }
+.who { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tag { display: flex; align-items: center; justify-content: center; width: 44px; height: 32px; font-size: 15px; font-weight: 600; color: var(--text); }
+.verb { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; white-space: nowrap; }
+.verb.took { color: var(--blue); }
+.refusal { margin-top: 18px; padding: 14px; background: var(--orange); }
+.refusal .d-line { margin-top: 0; }
+
+/* the paper */
+/* 1 Why it matters: the 2 cases and what protocol0 changes, with the box "Where it stands" */
+.items h3 .when { font-weight: 400; }
+/* The logo of the platform stands before its name and its dates, about 20px tall */
+.items h3 .why-logo { display: inline-block; width: auto; height: 20px; margin-right: 8px; vertical-align: -4px; }
+.items .why-link { grid-column: 2; margin-top: 6px; font-size: 14.5px; }
+.why-link a { display: inline-flex; align-items: center; gap: 6px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.why-link svg { flex: 0 0 auto; }
+.stands { font-size: 14.5px; line-height: 1.6; }
+.stands-link { margin-top: 12px; }
+.stands-link a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+.paper { font-size: 14px; line-height: 1.6; }
+.paper-h { margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--grey); }
+.paper-links { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.paper-links a { display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; }
+
+/* ----- the drawing of the apps */
+.drawing { margin-top: 36px; }
+.draw-svg { width: 100%; height: auto; }
+.draw-wide { max-width: 1000px; }
+.draw-narrow { display: none; max-width: 520px; }
+.draw-list { display: none; }
+
+/* ----- the closing band */
+.cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-block: 48px; }
+.cta h2 { font-size: 26px; font-weight: 700; }
+.cta p { margin-top: 6px; font-size: 15.5px; color: var(--grey); }
+.cta-act { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.cta .cta-note { margin-top: 0; font-size: 13.5px; color: var(--grey); text-wrap: balance; }
+.cmd { font-family: var(--mono); font-size: 13px; background: #f0f2f6; color: var(--green); padding: 3px 8px; white-space: nowrap; }
+
+/* ----- narrow page area: 1 column (also what the phone shows) */
+@container spec (max-width: 899px) {
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  /* Section 5 on a narrow page: text, then terminal, then buttons. */
+  .tests-cols { grid-template-areas: "text" "term" "btns"; grid-template-rows: auto; row-gap: 28px; }
+  .tests-cols .t-btns { margin-top: 0; }
+  .draw-wide { display: none; }
+  .draw-narrow { display: block; }
+  .draw-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; margin-top: 14px; }
+  .draw-list li { margin-top: 14px; }
+  .draw-list h3 { font-size: 16px; font-weight: 700; }
+  .draw-list p { font-size: 14.5px; color: var(--grey); }
+}
+
+/* ----- the phone */
+@media (max-width: 719px) {
+  .spec { display: block; }
+  .idx { border-right: 0; border-bottom: 1px solid var(--line); }
+  .idx nav { position: static; max-height: none; overflow: visible; padding: 16px 24px 12px; }
+  .idx-title { font-size: 12.5px; margin-bottom: 8px; }
+  .idx-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+  .idx-list a { gap: 8px; padding: 0; font-size: 13.5px; white-space: nowrap; }
+  .idx-list .sq { --sq: 18px !important; font-size: 11px; }
+  .idx-more { margin-top: 10px; padding-top: 0; border-top: 0; font-size: 13.5px; line-height: 1.5; }
+  .idx-more li { display: none; }
+  .idx-more li.first { display: list-item; }
+
+  .band { padding-block: 40px; }
+  .hero { padding-block: 32px 40px; }
+  .hero h1 { font-size: 36px; line-height: 1.06; letter-spacing: 0; }
+  .sub { margin-top: 10px; font-size: 17px; }
+  .hero .kicker { font-size: 12.5px; }
+  .intro { margin-top: 14px; font-size: 16px; }
+  .hero .btns { margin-top: 22px; }
+  .btns { flex-direction: column; gap: 10px; }
+  .btn-lg, .btn-lg.btn-230 { width: 100%; }
+  .sec-h { font-size: 24px; }
+  .sec-h .sq { --sq: 28px !important; font-size: 15px; }
+  .lead { font-size: 16px; }
+  figure.term pre { font-size: 12.5px; }
+  /* On a phone the code keeps its long lines and the box scrolls inside itself, as every code block of the sites does. */
+  .qs figure.code pre { padding: 40px 16px 18px; font-size: 11px; }
+  .qs figure.code.out pre { padding: 6px 16px 16px; }
+  figure.term-tests pre { font-size: 11px; padding: 16px 14px; }
+  .decision { padding: 18px 16px; }
+  .refusal { padding: 14px 12px; }
+  .verb { font-size: 11px; }
+  .who-row { gap: 4px; }
+  .box.pad { padding: 16px; }
+  .cta { display: block; padding-block: 32px 40px; }
+  .cta h2 { font-size: 22px; }
+  .cta p { font-size: 15px; }
+  .cta-act { margin-top: 16px; gap: 10px; }
+  .cta-row { flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; }
+  .cta-act .btn { width: 100%; }
+}
+
+/* ----- 320px. No type gets smaller. The index takes 1 column, a row of the constitution list wraps its value under its
+   label, and the terminal of the 15 tests runs wider than the text column (to the edges of the window) so its longest
+   line fits. */
+@media (max-width: 359px) {
+  .idx-list { grid-template-columns: minmax(0, 1fr); }
+  .kv li { flex-wrap: wrap; gap: 2px 12px; padding: 9px 12px; }
+  .cols > .t-term { width: auto; margin-inline: -24px; }
+  figure.term-tests { border-inline-width: 0; }
+}

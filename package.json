@@ -1,0 +1,37 @@
+{
+  "name": "pubstad-workspace",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node protocol0-tests/scripts/test-all.mjs",
+    "attack": "pnpm --filter protocol0-tests attack",
+    "check:border": "node protocol0-tests/scripts/check-border.mjs",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "relay": "tsx relay/src/main.ts",
+    "e2e": "pnpm --filter pubstad e2e",
+    "e2e:two": "pnpm --filter pubstad e2e:two",
+    "build:mac": "pnpm --filter pubstad build:mac",
+    "smoke:mac": "pnpm --filter pubstad smoke:mac",
+    "relay:check": "pnpm --filter relay check",
+    "e2e:fresh": "pnpm --filter pubstad e2e:fresh",
+    "check:screens": "pnpm --filter pubstad check:screens",
+    "check:words": "pnpm --filter pubstad check:words",
+    "check:quiet": "pnpm --filter pubstad check:quiet",
+    "test:large": "pnpm --filter pubstad test:large",
+    "words:export": "pnpm --filter pubstad words:export",
+    "words:import": "pnpm --filter pubstad words:import",
+    "sites:install": "pnpm --dir sites --ignore-workspace install --frozen-lockfile --ignore-scripts",
+    "sites:build": "pnpm --dir sites --ignore-workspace run build",
+    "sites:test": "pnpm --dir sites --ignore-workspace run test",
+    "release:mac": "pnpm --filter pubstad release:mac"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

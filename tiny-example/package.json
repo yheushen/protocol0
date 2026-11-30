@@ -1,0 +1,20 @@
+{
+  "name": "tiny-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A second small app, as if by another maker. It opens the same groups through protocol0.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "tsx --conditions=protocol0-source src/cli.ts",
+    "test": "pnpm --filter pubstad build && node test/run-playwright.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "protocol0": "workspace:*",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

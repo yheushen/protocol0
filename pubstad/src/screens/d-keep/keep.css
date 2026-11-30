@@ -1,0 +1,84 @@
+/* Keep, Teams and the community tab, from boards 10 and 12. The wrap rules of checks/wrap.css apply inside these screens. */
+.dk, .dk div, .dk span, .dk td, .dk th { text-wrap-style: pretty; }
+.dk .dk-title, .dk .dk-teamname { text-wrap-style: balance; }
+
+/* Keep: a list of pages on the left, the open page on the right. The split fills the whole body, edge to edge. */
+.dk-split { display: flex; align-items: stretch; margin: -16px -28px; height: calc(100% + 32px); min-height: 0; }
+.dk-list { flex: 0 0 260px; overflow-y: auto; min-height: 0; border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+.dk-page { display: block; width: 100%; padding: 10px 12px; border-radius: 8px; border: none; background: transparent; text-align: left; cursor: pointer; flex: none; }
+.dk-page.on { background: var(--red-tint); }
+.dk-page-name { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--slate); }
+.dk-page.on .dk-page-name { color: var(--red); }
+.dk-page-line { font-size: 12.5px; color: var(--muted); margin-left: 24px; }
+.dk-add { margin-top: 8px; }
+.dk-main { flex: 1 1 auto; min-width: 0; padding: 22px 28px; overflow-y: auto; min-height: 0; }
+.dk-main.narrow { max-width: 780px; }
+.dk-caption { font-size: 12.5px; color: var(--muted); }
+.dk-title { font-size: 24px; font-weight: 700; margin-top: 4px; line-height: 1.25; }
+.dk-box { margin-top: 14px; padding: 18px 20px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; font-size: 15px; line-height: 1.7; }
+.dk-box.flush { padding: 0; overflow: hidden; }
+.dk-box .table td, .dk-box .table th { padding: 0 14px; }
+.dk-box .table tr:last-child td { border-bottom: none; }
+.dk-line { font-size: 15px; line-height: 1.5; }
+.dk-art { font-size: 14px; font-weight: 600; margin-top: 10px; }
+.dk-waiting { margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+.dk-waiting.dashed { border: 1px dashed var(--slate); }
+.dk-note { margin-top: 14px; background: var(--field); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+.dk-actions { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 14px; }
+.dk-actions .btn { height: 38px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; font-size: 14px; }
+.dk-actions.stack { display: grid; grid-auto-flow: row; grid-auto-columns: auto; width: 240px; }
+.dk-h { margin-top: 22px; font-size: 14px; font-weight: 600; }
+.dk-hist-row { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line-soft); font-size: 14px; }
+.dk-hist-row .dk-hist-text { flex: 1 1 auto; min-width: 0; }
+.dk-hist-row .dk-hist-count { color: var(--muted); white-space: nowrap; flex: none; }
+.dk-code { font-family: 'Source Code Pro', ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: #137a3a; background: var(--field); padding: 1px 6px; border-radius: 4px; flex: none; }
+.dk-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 22px; }
+.dk-fact { padding: 9px 0; border-top: 1px solid var(--line-soft); font-size: 14px; }
+.dk-fact-set { padding: 4px 0; border-top: 1px solid var(--line-soft); font-size: 13px; word-break: break-word; }
+.dk-link { padding: 0; background: none; border: none; font: inherit; font-size: 14px; color: var(--slate); text-decoration: underline; cursor: pointer; }
+.dk-sc-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 10px; padding: 8px 8px; border-top: 1px solid var(--line-soft); }
+.dk-sc-row.fresh { background: var(--red-tint); }
+.dk-tag { margin-left: 6px; padding: 1px 8px; border-radius: 4px; background: var(--refused); font-size: 13px; }
+
+/* Teams: 4 cards in 2 columns, the dashed note, and the page of one team. */
+.dk-teams { padding: 4px 0 0; }
+.dk-teams-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.dk-teams-head { font-size: 16px; font-weight: 600; }
+.dk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dk-card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; background: var(--white); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dk-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.dk-teamname { font-size: 16px; font-weight: 700; }
+.dk-card-count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.dk-card-line { font-size: 14px; color: var(--slate); }
+.dk-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.dk-tiles { display: flex; align-items: center; }
+.dk-tiles > * + * { margin-left: -4px; }
+.dk-tiles .dk-you { font-size: 12.5px; color: var(--muted); margin-left: 10px; }
+.dk-teams-note { margin-top: 16px; border: 1px dashed var(--muted); border-radius: 10px; padding: 12px 16px; font-size: 14px; }
+.dk-open { height: 36px; min-width: 76px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--button-border); background: var(--white); font-size: 14px; cursor: pointer; }
+.dk-detail { display: flex; gap: 28px; align-items: flex-start; }
+.dk-detail-main { flex: 1 1 auto; min-width: 0; }
+.dk-detail-side { flex: 0 0 280px; min-width: 0; }
+.dk-back { margin-bottom: 12px; }
+.dk-people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 14px; margin-top: 10px; }
+.dk-person { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0; }
+.dk-person .dk-pname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-sq-mark { width: 10px; height: 10px; border: 1px solid var(--empty); flex: none; }
+.dk-sq-mark.signed { background: var(--ink); border-color: var(--ink); }
+.dk-teams-top .btn, .dk-back .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; white-space: nowrap; font-size: 14px; }
+.dk-prop { padding: 10px 0; border-top: 1px solid var(--line-soft); font-size: 14px; }
+
+/* Community */
+.dk-net { display: flex; gap: 32px; align-items: flex-start; }
+.dk-net-main { flex: 1 1 auto; min-width: 0; max-width: 760px; }
+.dk-net-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+.dk-net-tile { min-height: 84px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--button-border); }
+.dk-net-side { flex: 0 0 340px; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+/* The towns and the teams of a network, 4 cards on a row (board FlagTeams) */
+.dk-netgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dk-ncard { padding: 14px 14px; gap: 6px; }
+.dk-ncard .dk-teamname { font-size: 15px; }
+.dk-ncard .dk-card-line { font-size: 13px; min-height: 36px; }
+.dk-teamname.mine { color: var(--red); }
+.dk-town-net { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin: 10px 0 6px; }
+.dk-link { border: none; background: none; padding: 0; color: var(--slate); text-decoration: underline; font-size: 14px; cursor: pointer; }

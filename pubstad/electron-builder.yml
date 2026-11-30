@@ -1,0 +1,56 @@
+# Packages of Pubstad. Signing waits for Yheu-Shen (see docs/RELEASE-CHECKLIST.md).
+#
+# Mac signing reads its values from the environment, never from this file:
+#   CSC_LINK and CSC_KEY_PASSWORD   the Developer ID Application certificate (.p12) and its password
+#   CSC_NAME                        or the name of a certificate already in the key chain of the build Mac
+# Mac notarization runs after signing when 1 of these sets is in the environment:
+#   APPLE_API_KEY, APPLE_API_KEY_ID, APPLE_API_ISSUER        an App Store Connect API key (preferred)
+#   APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID     an Apple ID with an app-specific password
+#   APPLE_KEYCHAIN_PROFILE (and APPLE_KEYCHAIN)              a profile saved with notarytool
+# scripts/build-mac.mjs turns off the search of the key chain when CSC_LINK and CSC_NAME are both
+# missing, so the build stays unsigned and never picks some other certificate of this Mac.
+#
+# Windows signing reads WIN_CSC_LINK and WIN_CSC_KEY_PASSWORD from the environment. When they are
+# missing, the installer is built unsigned. See .github/workflows/windows-build.yml.
+appId: app.pubstad.desktop
+productName: Pubstad
+copyright: Pubstad
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+# The bundles in out/ hold all code; every package is a dev dependency, so no node_modules go into the app.
+npmRebuild: false
+nodeGypRebuild: false
+asar: true
+# No electronDist: the universal Mac app needs Electron for both Apple silicon (arm64) and Intel (x64), so
+# electron-builder downloads both and merges them into 1 app.
+mac:
+  target:
+    # 1 universal app that runs on Apple silicon and on Intel Macs.
+    - target: dir
+      arch:
+        - universal
+  category: public.app-category.social-networking
+  # The icon is made by scripts/make-icon.mjs (pnpm --filter pubstad make-icon). electron-builder turns the PNG into an .icns file.
+  icon: build/icon.png
+  # Hardened runtime is required for notarization. It only applies when the app is signed.
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  # electron-builder turns the PNG into an .ico file.
+  icon: build/icon.png
+  artifactName: Pubstad-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
