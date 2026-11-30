@@ -1,9 +1,11 @@
 // Check 15. The 2 logos, the Yahoo dates and the town blocks of the 2 sites.
 // - Decision 1: each case shows the logo of its platform in colour. On pubstad.com, laptop, the logo takes the place of the
 //   name in the head of the card (Reddit 26px tall, Yahoo 22px followed by "Groups" in the site's own type, 19px and bold),
-//   with the dates at the right. On pubstad.com, phone, and in part 1 of protocol0.org, the logo stands before the name and
-//   the dates, about 20px tall. Each logo loads from the site's own files (the bytes of the files in
-//   sites/checks/logos, so the colours are unchanged), has its alt text, and does not spill or overlap.
+//   with the dates at the right. On pubstad.com, phone, and in part 1 of protocol0.org, the logo stands before the dates,
+//   about 20px tall. Since the decision of 1 December 2026 (run 9, fix 3) it takes the place of the name there too, as on
+//   the laptop: the Reddit logo alone, the Yahoo logo followed by "Groups", then the dates. Each logo loads from the
+//   site's own files (the bytes of the files in sites/checks/logos, so the colours are unchanged), has its alt text, and
+//   does not spill or overlap.
 // - Decision 2: the Yahoo case shows "October 2019 to January 2020" and its 2 new sentences on both sites.
 // - Decision 3: every town block (data-town with data-signatures) on both sites keeps the canvas rule: the rows before the
 //   last row are equal, and the last row is never longer and never 1 square alone. The rule is the app's own function,
@@ -143,16 +145,14 @@ for (const { site, url } of SITES_HOME) {
         expect(word.family, '"Groups" is in the site\'s own type').toBe(yahoo.head!.bodyFamily);
         expect(word.box.right, '"Groups" stays left of the dates').toBeLessThan(yahoo.head!.when.left);
       } else {
-        // Phone and protocol0.org: the logo stands before the name and the dates, in the same order, and every word stays.
-        const lines = site === 'pubstad.com'
-          ? ['Reddit, June to July 2023', 'Yahoo Groups, October 2019 to January 2020']
-          : ['Reddit June to July 2023', 'Yahoo Groups October 2019 to January 2020'];
+        // Phone and protocol0.org: the logo stands for the name before the dates (run 9, fix 3), and the dates stay.
+        const lines = ['June to July 2023', 'Groups October 2019 to January 2020'];
         for (const [k, l] of logos.entries()) {
           expect(l.after, `${l.alt}: the words after the logo`).toBe(lines[k]);
           const first = l.texts[0].rects[0];
           // The first word starts right of the logo on the same line.
-          expect(first.left, `${l.alt}: the name starts after the logo`).toBeGreaterThanOrEqual(l.box.right - 0.5);
-          expect(first.top < l.box.bottom && first.bottom > l.box.top, `${l.alt}: the name sits on the line of the logo`).toBe(true);
+          expect(first.left, `${l.alt}: the first word starts after the logo`).toBeGreaterThanOrEqual(l.box.right - 0.5);
+          expect(first.top < l.box.bottom && first.bottom > l.box.top, `${l.alt}: the first word sits on the line of the logo`).toBe(true);
         }
       }
     });

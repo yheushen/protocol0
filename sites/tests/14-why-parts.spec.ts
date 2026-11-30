@@ -53,8 +53,8 @@ for (const width of [1440, 390]) {
         // The words of each visible title, without the p0 mark that stands before "On protocol0".
         titles: [...why.querySelectorAll('h3')].filter((h) => h.checkVisibility()).map((h) => [...h.childNodes].filter((n) => n.nodeName.toLowerCase() !== 'svg').map((n) => n.textContent).join('').replace(/\s+/g, ' ').trim()),
         images: [...why.querySelectorAll('img, picture, object, iframe')].map((e) => ({ tag: e.tagName.toLowerCase(), src: e.getAttribute('src'), alt: e.getAttribute('alt'), shown: e.checkVisibility() })),
-        // The visible text, where a logo that shows reads as its alt text: "Yahoo Groups" reads on a laptop as the
-        // Yahoo logo and the word Groups, and on a phone as the logo before the words "Yahoo Groups".
+        // The visible text, where a logo that shows reads as its alt text: "Yahoo Groups" reads as the Yahoo logo and
+        // the word Groups, on a laptop and, since run 9 (fix 3), on a phone too.
         named: (() => {
           const out: string[] = [];
           const walk = (n: Node) => {
@@ -86,8 +86,9 @@ for (const width of [1440, 390]) {
     for (const name of ['June to July 2023', 'October 2019 to January 2020', 'Where it stands.', '5 members still hold full copies']) {
       expect(part!.text, `the part shows "${name}"`).toContain(name);
     }
-    // The name of each platform reads at both widths, with its logo standing for the word it replaces.
-    for (const name of ['Reddit June to July 2023', 'Yahoo Groups October 2019 to January 2020'].map((n) => (width === 390 ? n.replace(/ (?=[JO])/, ', ') : n))) {
+    // The name of each platform reads at both widths, with its logo standing for the word it replaces. Since run 9
+    // (fix 3) the phone shows no comma after the name, as the laptop.
+    for (const name of ['Reddit June to July 2023', 'Yahoo Groups October 2019 to January 2020']) {
       expect(part!.named, `the part reads "${name}"`).toContain(name);
     }
     expect(part!.text).not.toMatch(OLD_DATES);

@@ -36,7 +36,7 @@ export const layout = {
   skip: 'Skip to the content',
   versionLabel: 'Version',
   footerLine1: 'Yheu-Shen makes protocol0 and Pubstad as a research project.',
-  footerLine2: 'Once the code is published, copies of the code and the text will sit in 4 places so that no single site can remove them.',
+  footerLine2: 'Copies of the published code and text will sit in 4 places so that no single site can remove them.',
   footerSecurity: 'Report a security problem',
   footerThreat: 'Threat model',
   footerWrite: 'Write to Yheu-Shen',
@@ -90,14 +90,14 @@ export const spec = {
   // The last line of `pnpm attack`, with the number of attack files that exist when the page is built.
   attacksDone: (n: number) => `${n} of ${n} attacks were refused as the rules say.`,
 
-  // 1 Why it matters (WhyProtocol0.html). The logo of each platform stands before its name
-  // and its dates.
+  // 1 Why it matters (WhyProtocol0.html). The logo of each platform stands for its name, as on the laptop version of
+  // pubstad.com: the Reddit logo alone, the Yahoo logo followed by the word "Groups", then the dates.
   whyLead: 'Large platforms have overruled the communities they host. protocol0 exists so that the members of a community hold it themselves.',
   whyItems: [
     {
       n: '1.1',
       name: 'Reddit',
-      logo: { file: 'reddit-logo.png', alt: 'Reddit', width: 343, height: 96 },
+      logo: { file: 'reddit-logo.png', alt: 'Reddit', width: 343, height: 96, word: '' },
       when: 'June to July 2023',
       text: 'Reddit took over communities that had closed in protest and replaced their volunteer moderators with people it chose.',
       link: 'Read the report in Engadget',
@@ -106,7 +106,7 @@ export const spec = {
     {
       n: '1.2',
       name: 'Yahoo Groups',
-      logo: { file: 'yahoo-logo.png', alt: 'Yahoo', width: 344, height: 96 },
+      logo: { file: 'yahoo-logo.png', alt: 'Yahoo', width: 344, height: 96, word: 'Groups' },
       when: 'October 2019 to January 2020',
       text: 'Yahoo hid every message that its members had posted over nearly 20 years. It hid them on 14 December 2019 and deleted them after 31 January 2020.',
       link: 'Read the report in Engadget',
@@ -243,7 +243,7 @@ export const spec = {
   ctaTitle: 'Start building on protocol0',
   ctaText: 'The code is open and every app on protocol0 gives its communities the same rights.',
   ctaCommand: 'npm install protocol0',
-  ctaNote: 'The package goes on npm when the first version is published.',
+  ctaNote: 'Version 0.1.0 of the package is on npm.',
 };
 
 export const tests = {
@@ -465,7 +465,7 @@ export const pages: Record<DocId, DocWords> = {
 
 export const quickstart = {
   steps: [
-    { title: 'Install the package', text: 'Your app gets protocol0 from npm like any other package.', note: 'The package goes on npm when the first version is published.' },
+    { title: 'Install the package', text: 'Your app gets protocol0 from npm like any other package.', note: 'Version 0.1.0 of the package is on npm.' },
     { title: 'Start a community', text: 'Ann starts Flood Relief Network on her computer and names Bob and Cat as the other first members.' },
     { title: 'Propose a change', text: 'Ann proposes to send $40,000 to Hill End and that changes the Relief fund page. Her proposal counts as her signature so it starts at 1 of 3.' },
     { title: 'Send it to the other copies', text: "Ann's computer sends the new entries to the relay. Bob and Cat collect them when their computers come online." },

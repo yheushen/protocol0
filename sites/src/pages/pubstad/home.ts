@@ -101,7 +101,7 @@ function why(): string {
 <div class="case-art">${caseArt(i, c.art)}</div>
 <div class="case-body">
 <h3 class="case-title">${esc(c.title)}</h3>
-<p class="case-meta">${caseLogo(c.logo, 'case-logo-meta')}${esc(c.name)}, <span class="case-meta-when">${esc(c.when)}</span></p>
+<p class="case-meta">${caseLogo(c.logo, 'case-logo-meta')}${c.logo.word ? `<span class="case-meta-word">${esc(c.logo.word)}</span> ` : ''}<span class="case-meta-when">${esc(c.when)}</span></p>
 <p class="case-text">${esc(c.text)}</p>
 <p class="case-link"><a href="${esc(c.href)}" data-source="${esc(c.name)}">${esc(c.link)}${icon('external-link', { size: 14, color: '#31333f', stroke: 1.8 })}</a></p>
 </div>

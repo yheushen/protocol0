@@ -79,8 +79,10 @@
   .case-body { padding: 18px 0 0; }
   .case-title { font-size: 19px; }
   .case-meta { display: block; margin-top: 2px; font-size: 14.5px; color: var(--grey); }
-  /* On a phone the logo stands before the name and the dates, about 20px tall */
+  /* On a phone the logo stands for the name before the dates, about 20px tall: the Reddit logo alone, and the Yahoo
+     logo followed by the word "Groups" in the colour and weight of a name, as on the laptop. */
   .case-logo-meta { display: inline-block; height: 20px; margin-right: 8px; vertical-align: -5px; }
+  .case-meta-word { color: var(--text); font-weight: 600; }
   .case-meta-when { white-space: nowrap; }
   .case-text { margin-top: 8px; font-size: 16px; }
   .case-link { margin-top: 10px; }

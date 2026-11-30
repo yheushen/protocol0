@@ -770,8 +770,11 @@
   .hero .hero-lead { margin-top: 14px; font-size: 16px; }
   .hero .btn-pair { grid-template-columns: 1fr; gap: 10px; margin-top: 22px; max-width: none; }
 
-  /* the film shows 1 still frame and its caption: the decision card */
-  .film-screen { aspect-ratio: 388 / 437; }
+  /* the film shows 1 still frame and its caption: the decision card. The box is cropped to the card with the same
+     padding above and below it (21px of the stage, so 554 by 21 + 130 + 21), and the veil that fades the rest of the
+     scene in the film is hidden, so no faded area shows. */
+  .film-screen { aspect-ratio: 554 / 172; }
+  .film-veil { display: none; }
   .film-stage { transform: scale(0.7) translate(-466px, -49px); transform: scale(calc(100cqw / 554px)) translate(-466px, -49px); }
   .film-cam { transform: none; }
   .film-bar { height: auto; display: flex; align-items: center; gap: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.35; }

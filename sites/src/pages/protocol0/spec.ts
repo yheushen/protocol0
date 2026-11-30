@@ -95,7 +95,7 @@ function whySection(): string {
   const list = W.whyItems
     .map(
       (i) =>
-        `<li><span class="chip wide">${esc(i.n)}</span><h3>${i.logo ? `<img class="why-logo" data-case-logo="${esc(i.logo.alt)}" src="/assets/logos/${esc(i.logo.file)}" alt="${esc(i.logo.alt)}" width="${i.logo.width}" height="${i.logo.height}">` : ''}${esc(i.name)}${i.when ? ` <span class="when">${esc(i.when)}</span>` : ''}</h3><p>${esc(i.text)}</p>${i.href ? ext(i.href, i.link, i.name) : ''}</li>`,
+        `<li><span class="chip wide">${esc(i.n)}</span><h3>${i.logo ? `<img class="why-logo" data-case-logo="${esc(i.logo.alt)}" src="/assets/logos/${esc(i.logo.file)}" alt="${esc(i.logo.alt)}" width="${i.logo.width}" height="${i.logo.height}">${esc(i.logo.word)}` : esc(i.name)}${i.when ? `${!i.logo || i.logo.word ? ' ' : ''}<span class="when">${esc(i.when)}</span>` : ''}</h3><p>${esc(i.text)}</p>${i.href ? ext(i.href, i.link, i.name) : ''}</li>`,
     )
     .join('');
   return `<section class="band b-2" id="why">

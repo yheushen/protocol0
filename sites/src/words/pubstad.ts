@@ -70,8 +70,8 @@ export const home = {
   },
 
   // The part of WhyPubstad.html and WhyPubstadPhone.html. Each case shows the logo of its platform
-  // in colour. On a laptop the logo takes the place of the name in the head of the card
-  // (Yahoo with the word "Groups" after it); on a phone it stands before the name and the dates.
+  // in colour. The logo takes the place of the name (Yahoo with the word "Groups" after it): on a laptop in the head
+  // of the card with the dates at the right, on a phone in the line under the title before the dates.
   why: {
     title: 'A platform can take a community away from its members',
     lead: '2 real cases show what happens when the company behind a platform overrules the members of a community.',
@@ -210,7 +210,7 @@ export const download = {
   title: 'Download Pubstad',
   description: 'Download Pubstad 0.1 for Mac or Windows, open it past the first-time warning and check that nobody changed the file.',
   h1: 'Download Pubstad',
-  lead: 'Version 0.1 is free for Mac and Windows. Your communities and your key stay on your own computer.',
+  lead: 'Version 0.1 is free for Mac and the Windows version comes soon. Your communities and your key stay on your own computer.',
   mac: {
     name: 'Mac',
     text: 'The file holds version 0.1 of Pubstad for Mac.',
@@ -225,7 +225,7 @@ export const download = {
   },
   fileName: 'File name',
   fileCode: 'Code of the file',
-  codeLater: 'Comes with the first release',
+  codeLater: 'Comes when this file is released',
   phoneNote: 'Pubstad runs on a Mac or a Windows computer and not on a phone. Copy the link and open it on your computer to download Pubstad there.',
   copyLink: 'Copy the link',
   copied: 'Copied',
@@ -252,7 +252,7 @@ export const download = {
   check: {
     h2: 'Check your download',
     lead: 'Each file has a code that the commands on this page calculate on your own computer. When the result matches the code of the file on this page, nobody changed the file on the way.',
-    later: 'The codes of the files come with the first release so the cards above show none yet.',
+    later: 'Each card shows the code of its file once that file is released.',
     macCaption: 'On a Mac',
     winCaption: 'On Windows',
   },
