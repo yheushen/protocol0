@@ -544,9 +544,12 @@ function TalkScreen(p: GroupScreenProps) {
 
   // ---------------------------------------------------------------- the posts
 
-  const draft = edited[open.id] ?? (riders ? (team ? W.draftsRiders.team : (W.draftsRiders[open.id] ?? W.draftOther)) : forum ? W.draftOther : (W.draftsThreads[open.id] ?? W.draftOther));
+  // A real group (no example) starts the post box empty; the example groups keep their drafts.
+  const real = !data.example;
+  const draft = edited[open.id] ?? (real ? '' : riders ? (team ? W.draftsRiders.team : (W.draftsRiders[open.id] ?? W.draftOther)) : forum ? W.draftOther : (W.draftsThreads[open.id] ?? W.draftOther));
   const paused = v.pauses.some((x) => x.member === me && x.until > now);
-  const canPost = iAmMember && v.canWrite && !paused && !posted[open.id];
+  // In a real group the box stays after a post, empty again, so the next post can follow.
+  const canPost = iAmMember && v.canWrite && !paused && (real || !posted[open.id]);
   const submit = async () => {
     if (!draft.trim()) return;
     const to = reply && reply.sub === open.id ? reply.code : undefined;
@@ -554,6 +557,7 @@ function TalkScreen(p: GroupScreenProps) {
     if (r.ok) {
       setPosted({ ...posted, [open.id]: true });
       setReply(null);
+      if (real) setEdited({ ...edited, [open.id]: '' });
     }
   };
   /** "Answer": the next post carries this post's code, and the field comes back if it was closed. */

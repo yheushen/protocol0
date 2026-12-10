@@ -36,7 +36,7 @@
     "build:mac": "node scripts/build.mjs && node scripts/build-mac.mjs",
     "build:win": "node scripts/build.mjs && electron-builder --win --config electron-builder.yml --publish never",
     "smoke:mac": "node scripts/playwright.mjs smoke.spec.ts",
-    "e2e": "node scripts/build.mjs && node scripts/playwright.mjs shell.spec.ts examples.spec.ts story.spec.ts a-screens.spec.ts b-screens.spec.ts c-screens.spec.ts d-screens.spec.ts e-screens.spec.ts",
+    "e2e": "node scripts/build.mjs && node scripts/playwright.mjs shell.spec.ts examples.spec.ts story.spec.ts a-screens.spec.ts b-screens.spec.ts c-screens.spec.ts d-screens.spec.ts e-screens.spec.ts real-group.spec.ts",
     "e2e:two": "node scripts/build.mjs && node scripts/playwright.mjs two.spec.ts",
     "e2e:fresh": "node scripts/build.mjs && node scripts/playwright.mjs fresh.spec.ts",
     "check:quiet": "node scripts/build.mjs && node scripts/playwright.mjs quiet.spec.ts",

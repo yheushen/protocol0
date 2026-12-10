@@ -167,7 +167,8 @@ export function Decide({ data, route, act, nav }: Props) {
   const iObjected = !!me && objections.some((o) => o.author === me);
   // A decision that passed can still be undone by an objection that the group (or each town) signs.
   const canObjectDecided = decided && !isObj && UNDOABLE.has(c.type) && !iObjected && (net ? !!myTown : v.me.role === 'member');
-  const objDefault = (data.example && (cur.body.type === 'group' || net) ? D.decide.myObjection[data.example]?.[cur.no] : undefined) ?? D.decide.myObjectionOther;
+  // A real group (no example) starts the field of an objection empty; the example groups keep their text.
+  const objDefault = data.example ? ((cur.body.type === 'group' || net ? D.decide.myObjection[data.example]?.[cur.no] : undefined) ?? D.decide.myObjectionOther) : '';
 
   let pickedLine = '';
   if (square !== null && cells[square]?.title) {
@@ -295,7 +296,7 @@ export function Decide({ data, route, act, nav }: Props) {
           {objOpen && !iObjected && !isObj && (
             <div className="note b-form" data-testid="d.objForm">
               <div style={{ fontWeight: 600 }}>{W.yourObjection}</div>
-              <textarea className="field" value={objText} onChange={(e) => setObjText(e.target.value)} data-testid="d.myObj" />
+              <textarea className="field" value={objText} placeholder={W.yourObjection} onChange={(e) => setObjText(e.target.value)} data-testid="d.myObj" />
               <div className="small" style={{ marginBottom: 8 }}>{W.objectionNote(people.body)}</div>
               <Button
                 testId="d.file"
