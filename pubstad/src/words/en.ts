@@ -157,6 +157,9 @@ export const words = {
       welcome: L('Welcome to Pubstad'),
       intro: 'Your key lives on this computer and no server holds an account for you. These 3 steps take about 2 minutes.',
       name: L('Your name'),
+      // the grey hint in the empty name field, and the refusal when no name is typed
+      namePlaceholder: L('Type your name'),
+      needName: 'Type your name first, so the members of your groups know who you are.',
       note: 'The members of your groups see this name next to your key.',
       step1: L('Make your key'),
       step1Text: 'Pubstad makes a key on this computer and shows it to you as 24 words.',

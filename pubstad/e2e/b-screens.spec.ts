@@ -95,6 +95,7 @@ const bridge = (page: Page, name: string, ...args: unknown[]) =>
   page.evaluate(([n, a]) => (window as unknown as { pubstad: { invoke: (n: string, ...a: unknown[]) => Promise<any> } }).pubstad.invoke(n as string, ...(a as unknown[])), [name, args] as const);
 
 async function openExamples(page: Page) {
+  await T(page, 'start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
   await T(page, 'make-key').click();
   await T(page, 'open-examples').click();
   await T(page, 'side.group.flood').waitFor({ timeout: 120_000 });

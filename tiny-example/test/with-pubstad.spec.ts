@@ -20,6 +20,7 @@ test('Pubstad shows the post of tiny-example and refuses its cheat', async () =>
   const page = await app.firstWindow();
   const t = (id: string) => page.getByTestId(id).first();
   try {
+    await t('start-name').fill('Tiny tester'); // run 13: the name starts empty, so the test types it
     await t('make-key').click();
     await t('start.community').click(); // the first start now stays on its screen; step 3 opens Start a group
     // Start a group has no kit step: every new group starts with the sub chats General and Newcomers and a page

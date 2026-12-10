@@ -76,12 +76,15 @@ test('First start shows 3 steps, the words stay hidden until asked, and the exam
     await expect(page.getByTestId('start.join')).toBeDisabled();
     await expect(page.getByTestId('title')).toHaveText('Start on this computer');
     // The first start asks for a name only: the key is made from it, and the app keeps no email.
-    await expect(page.getByTestId('start-name')).toHaveValue('Yheu-Shen');
+    // run 13: the name field starts empty with a grey hint, and no key is made before a name is typed
+    await expect(page.getByTestId('start-name')).toHaveValue('');
+    await expect(page.getByTestId('start-name')).toHaveAttribute('placeholder', 'Type your name');
     await expect(page.getByTestId('start-email')).toHaveCount(0);
     await expect(start.locator('input')).toHaveCount(1);
     await looksClean(page);
 
     // The key is made and the screen stays: step 2 shows the words only after a click.
+    await page.getByTestId('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
     await page.getByTestId('make-key').click();
     await expect(page.getByTestId('start.made')).toBeVisible();
     await expect(page.getByTestId('start.step2')).toHaveAttribute('data-off', 'no');
@@ -204,6 +207,7 @@ test('Your groups counts its lines from the records and passes the look checks',
 test('Start a group with 2 of every 3 and no kit to pick gives a card in Other groups, and its relays go into the constitution', async () => {
   const { app, page } = await launch();
   try {
+    await page.getByTestId('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
     await page.getByTestId('make-key').click();
     await page.getByTestId('start.community').click();
     await expect(page.getByTestId('screen-start-group')).toBeVisible();
@@ -253,6 +257,7 @@ test('Start a group with 2 of every 3 and no kit to pick gives a card in Other g
 test('Join shows the error of a wrong code and of a text with no code, and the panel for guests', async () => {
   const { app, page } = await launch();
   try {
+    await page.getByTestId('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
     await page.getByTestId('make-key').click();
     await page.getByTestId('start.join').click();
     await expect(page.getByTestId('screen-join')).toContainText('What a guest can do');
@@ -412,6 +417,7 @@ test('Run 10 item 2: the example groups sit apart from your own groups, and the 
 test('Run 10 item 3: a code pasted without the relay line under it gets its own message', async () => {
   const { app, page } = await launch();
   try {
+    await page.getByTestId('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
     await page.getByTestId('make-key').click();
     await page.getByTestId('start.join').click();
     // a code of the right form that no group answers to, with no relay address
@@ -428,6 +434,7 @@ test('Run 10 item 4: Start a group has no kit step, and the new group opens with
   const { app, page } = await launch();
   const t = (id: string) => page.getByTestId(id);
   try {
+    await t('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
     await t('make-key').click();
     await t('start.community').click();
     await expect(t('screen-start-group')).toBeVisible();

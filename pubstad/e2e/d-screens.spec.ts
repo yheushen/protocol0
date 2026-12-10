@@ -281,6 +281,7 @@ test('real-use controls in a group you start alone', async () => {
   const { app, page } = await launch();
   const t = (id: string) => page.getByTestId(id);
   try {
+    await t('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
     await t('make-key').click();
     // The first start stays on its screen after the key is made; Your groups opens from the sidebar.
     await t('nav.groups').click();
@@ -407,6 +408,7 @@ test('Run 10 item 5: a member objects to a decision that passed, and the objecti
   const { app, page } = await launch();
   const t = (id: string) => page.getByTestId(id);
   try {
+    await t('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
     await t('make-key').click();
     const id = await page.evaluate(async () => {
       const r = await (window as unknown as { pubstad: { invoke: (n: string, ...a: unknown[]) => Promise<{ id: string }> } }).pubstad.invoke('startGroup', {

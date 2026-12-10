@@ -31,7 +31,8 @@ const Row = (p: { label: string; children: React.ReactNode }) => (
 export function Start(p: Props) {
   const w = W.start;
   const hasKey = p.status.hasKey;
-  const [name, setName] = useState('Yheu-Shen');
+  // the name starts empty: each person types their own before a key is made
+  const [name, setName] = useState('');
   const [error, setError] = useState('');
   const [recovery, setRecovery] = useState<string[] | null>(null);
   const [busy, setBusy] = useState(false);
@@ -64,7 +65,7 @@ export function Start(p: Props) {
             <>
               <div className="o-step-text">{w.step1Text}</div>
               <div className="o-step-fields">
-                <Field label={w.name} value={name} onChange={setName} testId="start-name" />
+                <Field label={w.name} value={name} onChange={setName} placeholder={w.namePlaceholder} testId="start-name" />
               </div>
               <div className="o-step-row">
                 <Btn
@@ -72,9 +73,11 @@ export function Start(p: Props) {
                   size="big"
                   icon={KeyRound}
                   testId="make-key"
+                  disabled={!name.trim()}
                   onClick={async () => {
+                    if (!name.trim()) return setError(w.needName);
                     try {
-                      p.setStatus(await api.invoke('makeKey', name));
+                      p.setStatus(await api.invoke('makeKey', name.trim()));
                     } catch (e) {
                       setError(reason(e));
                     }

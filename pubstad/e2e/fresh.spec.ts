@@ -20,6 +20,7 @@ test('a fresh start: key, 24 words, a group alone, a post, a rule decided 1 of 1
     expect(existsSync(join(dirs.data, 'examples'))).toBe(false);
 
     // Step 1 and step 2: the key is made and the 24 words show only on a click.
+    await t('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
     await t('make-key').click();
     await expect(t('start.made')).toBeVisible();
     await expect(t('start.wordsShown')).toHaveCount(0);

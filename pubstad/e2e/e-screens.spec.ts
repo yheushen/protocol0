@@ -143,6 +143,7 @@ test('Run 10 item 6: Record marks a refused entry with its reason, in the table 
   const { app, page, dirs } = await launch();
   const t = (id: string) => page.getByTestId(id);
   try {
+    await t('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
     await t('make-key').click();
     // Mo and Nia start a group in the shared folder of this computer, and invite the user
     await ready();

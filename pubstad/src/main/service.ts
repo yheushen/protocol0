@@ -272,6 +272,8 @@ export class Service {
 
   makeKey(name: string): AppStatus {
     if (this.key) throw new Error('this computer already has a key');
+    // no key without a name typed by the person
+    if (!name.trim()) throw new ProtocolError(words.outside.start.needName);
     const seed = randomKey();
     const key = keyPairFromSeed(seed);
     this.keys.put('me', key);

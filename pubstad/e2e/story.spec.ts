@@ -54,6 +54,7 @@ test('the story of the click-through plays in the real window', async () => {
   try {
     // Step 1. Make your key.
     await expect(t('title')).toHaveText('Start on this computer');
+    await t('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
     await t('make-key').click();
     // D1: the first start stays on its screen and offers the 24 words, then start or join, and the examples on request.
     await expect(t('start.words')).toBeVisible();

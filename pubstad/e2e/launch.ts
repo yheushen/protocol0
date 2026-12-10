@@ -32,6 +32,7 @@ export async function launch(o: { executablePath?: string; dirs?: { data: string
 
 /** Makes a key and opens the 6 example groups through the real window. */
 export async function withExamples(page: Page): Promise<void> {
+  await page.getByTestId('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
   await page.getByTestId('make-key').click();
   await page.getByTestId('open-examples').click();
   await page.getByTestId('nav.overview').waitFor({ timeout: 120_000 });

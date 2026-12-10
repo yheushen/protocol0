@@ -165,14 +165,14 @@ export function Code(p: { children: ReactNode }) {
   return <span className="code">{p.children}</span>;
 }
 
-export function Field(p: { value: string; onChange: (v: string) => void; label?: string; testId?: string; area?: boolean }) {
+export function Field(p: { value: string; onChange: (v: string) => void; label?: string; testId?: string; area?: boolean; placeholder?: string }) {
   return (
     <label className="col" style={{ gap: 4 }}>
       {p.label && <span className="small">{p.label}</span>}
       {p.area ? (
         <textarea className="field" value={p.value} onChange={(e) => p.onChange(e.target.value)} data-testid={p.testId} />
       ) : (
-        <input className="field" value={p.value} onChange={(e) => p.onChange(e.target.value)} data-testid={p.testId} />
+        <input className="field" value={p.value} placeholder={p.placeholder} onChange={(e) => p.onChange(e.target.value)} data-testid={p.testId} />
       )}
     </label>
   );

@@ -10,6 +10,7 @@ const bridge = <T,>(page: Page, name: string, ...args: unknown[]) =>
 /** Makes a key and starts a group alone through the real window, then opens it. Returns the id of the group. */
 async function startAlone(page: Page, name: string, threshold: 'half' | 'two' | 'all' = 'half'): Promise<string> {
   const t = (id: string) => page.getByTestId(id);
+  await t('start-name').fill('Yheu-Shen'); // run 13: the name starts empty, so the test types it
   await t('make-key').click();
   await t('start.community').click();
   await t(`sg.o.${threshold}`).click();
@@ -224,5 +225,33 @@ test('Run 13 fix 5: an open hide decision shows its post and opens it in Talk; a
     await expect(t2('screen-decide')).not.toContainText('A post with an address in it.');
   } finally {
     await second.app.close();
+  }
+});
+
+test('Run 13 fix 6: the first name starts empty with a hint, and no key is made until a name is typed', async () => {
+  const { app, page } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    await expect(t('start-name')).toHaveValue('');
+    await expect(t('start-name')).toHaveAttribute('placeholder', 'Type your name');
+    await expect(t('make-key')).toBeDisabled();
+    await t('start-name').fill('   ');
+    await expect(t('make-key')).toBeDisabled();
+    // The bridge refuses a key without a name too.
+    const refused = await page.evaluate(() =>
+      (window as unknown as { pubstad: { invoke: (n: string, ...a: unknown[]) => Promise<unknown> } }).pubstad.invoke('makeKey', '   ').then(() => 'made', (e: Error) => e.message),
+    );
+    expect(refused).toContain('Type your name first');
+    expect((await bridge<AppStatus>(page, 'status')).hasKey).toBe(false);
+
+    // A typed name, trimmed, makes the key.
+    await t('start-name').fill('  Ana  ');
+    await t('make-key').click();
+    await expect(t('start.made')).toBeVisible();
+    const status = await bridge<AppStatus>(page, 'status');
+    expect(status.hasKey).toBe(true);
+    expect(status.me?.name).toBe('Ana');
+  } finally {
+    await app.close();
   }
 });
