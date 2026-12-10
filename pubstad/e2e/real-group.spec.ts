@@ -1,8 +1,8 @@
 // Run 13: a real group (not an example group) in the real window. Its boxes start empty.
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import type { ActResult, AppStatus } from '../src/shared/api';
-import { launch } from './launch';
+import type { ActResult, AppStatus, GroupData } from '../src/shared/api';
+import { launch, withExamples } from './launch';
 
 const bridge = <T,>(page: Page, name: string, ...args: unknown[]) =>
   page.evaluate(([n, a]) => (window as unknown as { pubstad: { invoke: (n: string, ...a: unknown[]) => Promise<unknown> } }).pubstad.invoke(n as string, ...(a as unknown[])), [name, args] as const) as Promise<T>;
@@ -172,6 +172,56 @@ test('Run 13 fix 4: in a real group the constitution text names the numbers the 
       'Article 2. Decisions. A rule or a page needs at least 2 of every 3 members. A change to the member list needs every member. Hiding a post or pausing a member needs more than half of the members. A proposal ends after 14 days.',
     );
     await expect(t2('screen-keep')).toContainText('Article 3. Changes to this constitution. A change needs at least 2 of every 3 members.');
+  } finally {
+    await second.app.close();
+  }
+});
+
+test('Run 13 fix 5: an open hide decision shows its post and opens it in Talk; a decided one shows where and who, not the words', async () => {
+  // An open hide decision, in the example group Renters Forum (fix 5 holds in every group).
+  const first = await launch();
+  const page = first.page;
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    await withExamples(page);
+    const renters = (await bridge<AppStatus>(page, 'status')).groups.find((g) => g.example === 'renters')!;
+    const data = await bridge<GroupData>(page, 'group', renters.id);
+    const open = data.view.proposals.find((x) => x.status === 'open' && x.change.type === 'hide')!;
+    const post = data.view.posts.find((x) => open.change.type === 'hide' && x.code === open.change.post)!;
+    const sub = data.view.subchats.find((x) => x.id === post.subchat)!;
+    expect(post.text).toBeTruthy();
+    await t('side.group.renters').click();
+    await t('tab-decide').click();
+    await t('dl.item').filter({ hasText: open.title }).click();
+    await expect(t('d.changes')).toHaveText('It hides 1 post. Its words are gone from every copy.');
+    await expect(t('d.hidePost.where')).toContainText(`The post is in ${sub.name}.`);
+    await expect(t('d.hidePost.words')).toHaveText(post.text!);
+    await t('d.hidePost.open').click();
+    await expect(t('screen-talk')).toContainText(post.text!);
+  } finally {
+    await first.app.close();
+  }
+
+  // A decided hide decision, in a real group alone: 1 of 1 decides it at once.
+  const second = await launch();
+  const p2 = second.page;
+  const t2 = (id: string) => p2.getByTestId(id);
+  try {
+    await startAlone(p2, 'Field test');
+    await t2('tab-talk').click();
+    await t2('ft.general').click();
+    await t2('fo.draft').fill('A post with an address in it.');
+    await t2('fo.post').click();
+    await p2.getByTestId('fo.posts-item').filter({ hasText: 'A post with an address in it.' }).getByTestId('p.proposeHide').click();
+    await expect(p2.getByTestId('fo.posts-item').filter({ hasText: 'A post with an address in it.' })).toHaveCount(0);
+    await t2('tab-decide').click();
+    await t2('dl.decided').click();
+    await t2('dl.item').filter({ hasText: 'Hide a post in General' }).click();
+    await expect(t2('d.hidePost.where')).toContainText('The post is in General.');
+    await expect(t2('d.hidePost.gone')).toHaveText('The post is hidden, so its words show nowhere.');
+    await expect(t2('d.hidePost.words')).toHaveCount(0);
+    await expect(t2('d.hidePost.open')).toHaveCount(0);
+    await expect(t2('screen-decide')).not.toContainText('A post with an address in it.');
   } finally {
     await second.app.close();
   }

@@ -510,6 +510,14 @@ export const words = {
               : `It stopped network decision ${n(o.no)} because ${n(o.needed)} towns signed it.`
             : `It stops or undoes network decision ${n(o.no)} when ${n(o.needed)} towns sign it.`,
       },
+      // the post that a hide decision hides: where, who and when, and its words while the decision is open
+      hidePost: {
+        where: (o: { sub: string; who: string; day: string; time: string }) => `The post is in ${o.sub}. ${o.who} wrote it on ${o.day} at ${o.time}.`,
+        wordsHead: L('The words of the post'),
+        gone: 'The post is hidden, so its words show nowhere.',
+        open: L((sub: string) => `Open the post in ${sub}`),
+        missing: 'This copy does not hold the post.',
+      },
       // what a page or constitution change would change, shown before anyone signs
       what: {
         proposed: L('Proposed text'),

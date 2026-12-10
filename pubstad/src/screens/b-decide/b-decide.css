@@ -170,3 +170,7 @@
 /* the detail scrolls when a change shows its text, and a thin bar keeps the 2 buttons side by side at the same width */
 .b-detail::-webkit-scrollbar { width: 6px; }
 .b-detail::-webkit-scrollbar-thumb { background: var(--line-soft); border-radius: 3px; }
+
+/* run 13: the post of a hide decision */
+.b-hidepost { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.b-hidepost .b-text { width: 100%; }

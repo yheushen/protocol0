@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
 import type { ProposalView } from 'protocol0';
-import { Button, Pill } from '../../parts';
+import { Button, Pill, fmt } from '../../parts';
 import { Icon } from '../../shell/icons';
 import { MemberTile } from '../../shell/Mark';
 import { words } from '../../words/en';
@@ -154,6 +154,10 @@ export function Decide({ data, route, act, nav }: Props) {
                   : c.type === 'team.create' || c.type === 'team.members'
                     ? W.changes.team
                     : W.changes.other(c.type);
+  // A hide decision shows its post: the sub chat, the writer and the time, and the words only while it is not decided.
+  const hidden = c.type === 'hide' ? v.posts.find((x) => x.code === c.post) : undefined;
+  const hiddenSub = hidden ? v.subchats.find((x) => x.id === hidden.subchat) : undefined;
+  const hiddenWords = hidden && cur.status !== 'decided' && !hidden.hidden ? hidden.text : null;
   // what the change would change: the text of a page or of the constitution, and each setting before and after
   const proposedText = c.type === 'page' ? c.content : c.type === 'constitution' && c.text !== undefined ? c.text : null;
   const beforeText = c.type === 'page' ? pageBefore(v, cur) : c.type === 'constitution' ? constitutionBefore(v, cur) : null;
@@ -344,6 +348,32 @@ export function Decide({ data, route, act, nav }: Props) {
           <div className="b-block">
             <div className="b-block-head">{W.changesHead}</div>
             <div data-testid="d.changes">{changes}</div>
+            {c.type === 'hide' && (
+              <div className="b-hidepost" data-testid="d.hidePost">
+                {hidden ? (
+                  <>
+                    <div data-testid="d.hidePost.where">
+                      {W.hidePost.where({ sub: hiddenSub?.name ?? hidden.subchat, who: nameOf(data, hidden.author), day: fmt.day(hidden.time), time: fmt.time(hidden.time) })}
+                    </div>
+                    {hiddenWords !== null ? (
+                      <div className="b-text">
+                        <div className="b-text-head">{W.hidePost.wordsHead}</div>
+                        <div className="b-text-box" data-testid="d.hidePost.words">{hiddenWords}</div>
+                      </div>
+                    ) : (
+                      cur.status === 'decided' && <div className="small" data-testid="d.hidePost.gone">{W.hidePost.gone}</div>
+                    )}
+                    {hiddenWords !== null && hiddenSub && (
+                      <button className="btn second b-btn" data-testid="d.hidePost.open" onClick={() => nav({ screen: 'group', id: v.id, tab: 'talk', select: hiddenSub.id })}>
+                        {W.hidePost.open(hiddenSub.name)}
+                      </button>
+                    )}
+                  </>
+                ) : (
+                  <div className="small">{W.hidePost.missing}</div>
+                )}
+              </div>
+            )}
             {settingRows.length > 0 && (
               <ul className="b-settings" data-testid="d.settings">
                 {settingRows.map((x) => (
