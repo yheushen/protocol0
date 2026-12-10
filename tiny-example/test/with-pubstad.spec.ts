@@ -22,7 +22,7 @@ test('Pubstad shows the post of tiny-example and refuses its cheat', async () =>
   try {
     await t('make-key').click();
     await t('start.community').click(); // the first start now stays on its screen; step 3 opens Start a group
-    await t('sg.o.talk').click();
+    // Start a group has no kit step: every new group starts with the sub chats General and Newcomers and a page
     await page.getByTestId('sg.name').fill('Recipe club');
     await t('sg.start').click();
     await t('nav.apps').click();

@@ -146,7 +146,8 @@ function TalkScreen(p: GroupScreenProps) {
   const v = data.view;
   const me = data.myId;
   const now = Date.now();
-  const forum = data.kit === 'talk';
+  // a group started since run 10 has the talk of the Talk kit
+  const forum = data.kit === 'talk' || data.kit === 'none';
   const riders = data.example === 'riders';
   const pfx = riders ? 'rf' : 'fo';
   const tp = riders ? 'rft' : 'ft';

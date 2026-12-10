@@ -418,13 +418,12 @@ test('the story of the click-through plays in the real window', async () => {
     // Start a group.
     await t('nav.groups').click();
     await t('tab-startGroup').click();
-    await t('sg.o.talk').click();
     await t('sg.o.two').click();
     await t('sg.o.inside').click();
     await t('sg.start').click();
     await expect(t('title')).toHaveText('Your groups');
     await expect(items('g.extra')).toHaveCount(1);
-    await expect(items('g.extra').first()).toContainText('1 member. Talk kit. 2 of every 3. You are the only member.');
+    await expect(items('g.extra').first()).toContainText('1 member. 2 of every 3. You are the only member.');
 
     // Join with a code from a real group on this computer.
     const mk = await makers(dirs.home);

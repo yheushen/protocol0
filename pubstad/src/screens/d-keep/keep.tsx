@@ -45,7 +45,8 @@ function orderPages(v: GroupView, kit: string, me: string | null): PageView[] {
     const known = KNOWN.map((id) => shown.find((p) => p.id === id)).filter((p): p is PageView => !!p);
     return [...known, ...shown.filter((p) => !KNOWN.includes(p.id))];
   }
-  if (kit === 'keep') {
+  // a group started since run 10 has the page of the Keep kit first, as the Keep kit did
+  if (kit === 'keep' || kit === 'none') {
     const system = ['constitution', 'rules'];
     return [...v.pages.filter((p) => !system.includes(p.id)), ...v.pages.filter((p) => system.includes(p.id))];
   }

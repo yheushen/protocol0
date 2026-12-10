@@ -44,9 +44,8 @@ test('2 copies of the app agree through a relay, and through a second relay when
     await makeKey(A, 'Alma');
     await makeKey(B, 'Bruno');
 
-    // A starts a group alone with the Talk kit and lists both relays in its constitution.
+    // A starts a group alone (every new group starts with talk and a page) and lists both relays in its constitution.
     await t(A, 'tab-startGroup').click();
-    await t(A, 'sg.o.talk').click();
     await t(A, 'sg.o.half').click();
     await t(A, 'sg.o.alone').click();
     await A.getByTestId('sg.name').fill('Two copies');

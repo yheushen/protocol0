@@ -29,7 +29,7 @@ test('a fresh start: key, 24 words, a group alone, a post, a rule decided 1 of 1
 
     // Step 3: start a community alone. No example group is made.
     await t('start.community').click();
-    await t('sg.o.talk').click();
+    // there is no kit step: every new group starts with talk and a page
     await t('sg.o.half').click();
     await t('sg.o.alone').click();
     await t('sg.name').fill('My first group');

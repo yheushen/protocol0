@@ -34,7 +34,8 @@ export interface GroupCard {
   myGroup?: { id: string; name: string; members: number };
 }
 
-export type Kit = 'talk' | 'decide' | 'keep' | 'empty';
+/** The kit of a group made before run 10. 'none' is a group that starts with talk and a page, and shows no kit. */
+export type Kit = 'talk' | 'decide' | 'keep' | 'empty' | 'none';
 
 export interface AppStatus {
   hasKey: boolean;
@@ -96,7 +97,6 @@ export interface ActResult {
 
 export interface StartGroupInput {
   name: string;
-  kit: Kit;
   threshold: 'half' | 'two' | 'all';
   inside: boolean;
   /** The relay addresses for the constitution. Only http or https; a bare host name gets https://. */

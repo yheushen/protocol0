@@ -233,23 +233,15 @@ export const words = {
       waitRiders: L((name: string) => `Sign the pause for ${name}`),
       otherHeading: L('Other groups'),
       examplesHeading: L('Examples'),
-      otherKind: L((o: { members: number; kit: string; setting: string; role: string }) =>
+      otherKind: L((o: { members: number; kit: string | null; setting: string; role: string }) =>
         o.role === 'guest'
           ? `${o.members === 1 ? '1 member' : `${n(o.members)} members`}. You are a guest with no vote.`
-          : `${o.members === 1 ? '1 member' : `${n(o.members)} members`}. ${o.kit}. ${o.setting}.${o.members === 1 ? ' You are the only member.' : ''}`),
+          : `${o.members === 1 ? '1 member' : `${n(o.members)} members`}.${o.kit ? ` ${o.kit}.` : ''} ${o.setting}.${o.members === 1 ? ' You are the only member.' : ''}`),
       settings: { 'more than half': L('More than half'), everyone: L('Everyone'), '2 of every 3': L('2 of every 3') } as Record<string, string>,
     },
     // Start a group
     startGroup: {
-      h1: L('1. What it is mostly for'),
-      h1note: 'Every kit has talk, decide and keep. The kit sets what opens first.',
-      kits: [
-        [L('talk'), L('Talk'), 'A forum with threads and a live chat.'],
-        [L('decide'), L('Decide'), 'A council that votes on proposals.'],
-        [L('keep'), L('Keep'), 'Shared pages, such as a list or a guide.'],
-        [L('empty'), L('Empty'), 'No kit. The group adds parts later by a decision.'],
-      ] as ['talk' | 'decide' | 'keep' | 'empty', string, string][],
-      h2: L('2. Its constitution'),
+      h2: L('1. Its constitution'),
       h2note: 'This is how many members sign a change. protocol0 accepts no number at or below half.',
       rules: [
         [L('half'), L('More than half')],
@@ -257,7 +249,7 @@ export const words = {
         [L('all'), L('Everyone')],
       ] as ['half' | 'two' | 'all', string][],
       rule: (members: number, signatures: number) => `With ${n(members)} members a change needs ${n(signatures)} signatures.`,
-      h3: L('3. Who is in it'),
+      h3: L('2. Who is in it'),
       h3note: 'You can start alone and invite people later with a code.',
       who: [
         [L('alone'), L('You alone for now'), 'From the second member on, you have 1 signature like everyone.'],
@@ -269,7 +261,7 @@ export const words = {
       relaysPlaceholder: L('relay.protocol0.org'),
       relaysNote: 'A relay passes entries between computers. Write 1 address on each line, or leave this empty to start without one.',
       start: L('Start this group'),
-      note: 'The first entry of the record is signed with your key, and no server takes part.',
+      note: 'The group starts with the sub chats General and Newcomers and the page Our list. The first entry is signed with your key.',
     },
     // The text of an invite: this sentence, then the code, then the relay addresses
     invite: {

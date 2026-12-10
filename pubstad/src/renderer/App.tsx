@@ -43,7 +43,7 @@ const GROUP: Record<GroupTab, (p: B.Props) => React.ReactNode> = {
 };
 
 export function firstTab(kit: string): GroupTab {
-  return kit === 'talk' ? 'talk' : kit === 'keep' ? 'keep' : 'overview';
+  return kit === 'talk' || kit === 'none' ? 'talk' : kit === 'keep' ? 'keep' : 'overview';
 }
 
 export function App() {
@@ -174,7 +174,7 @@ export function App() {
             <h1 className="title" data-testid="title">
               {v.name}
             </h1>
-            <Pill kind={data.kit}>{W.kits[data.kit]}</Pill>
+            {data.kit !== 'none' && <Pill kind={data.kit}>{W.kits[data.kit]}</Pill>}
           </div>
           <p className="caption" data-testid="caption">
             {captionOf(data, members, route.tab)}

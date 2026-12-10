@@ -1,7 +1,7 @@
 // Your groups (board FlagHome): the 6 example cards with lines counted from each record, what waits, other groups.
 import { useEffect, useState } from 'react';
 import type { ProposalView, GroupView } from 'protocol0';
-import type { GroupData } from '../../shared/api';
+import type { GroupData, Kit } from '../../shared/api';
 import type { GroupTab, ScreenProps } from '../../renderer/types';
 import { api } from '../../renderer/api';
 import { words } from '../../words/en';
@@ -14,7 +14,7 @@ import './outside.css';
 const W = words.outside.groups;
 const KITS = words.shell.kits;
 
-const firstTab = (kit: string): GroupTab => (kit === 'talk' ? 'talk' : kit === 'keep' ? 'keep' : 'overview');
+const firstTab = (kit: string): GroupTab => (kit === 'talk' || kit === 'none' ? 'talk' : kit === 'keep' ? 'keep' : 'overview');
 const active = (v: GroupView) => v.members.filter((m) => m.status === 'member' && !m.helper);
 const groupDecisions = (v: GroupView) => v.proposals.filter((p) => p.body.type === 'group' && p.change.type !== 'object');
 const latest = (list: ProposalView[]) => [...list].sort((a, b) => b.time - a.time)[0];
@@ -69,7 +69,7 @@ function GroupCard(p: {
   /** The example name of the seed, for the fixed mark of the boards. */
   example: string;
   name: string;
-  kit: keyof typeof KITS;
+  kit: Kit;
   caption: string;
   openTestId: string;
   onOpen: () => void;
@@ -83,7 +83,7 @@ function GroupCard(p: {
         <div className="o-gcard-text">
           <div className="o-gcard-head">
             <span className="o-gcard-name">{p.name}</span>
-            <Pill kind={p.kit}>{KITS[p.kit]}</Pill>
+            {p.kit !== 'none' && <Pill kind={p.kit}>{KITS[p.kit]}</Pill>}
           </div>
           <div className="small">{p.caption}</div>
           <div className="o-gcard-line">{p.lines}</div>
@@ -366,7 +366,7 @@ export function Groups(p: ScreenProps) {
                   <div data-testid={`open-group-${g.id}`} className="text" style={{ fontWeight: 600 }}>
                     {g.name}
                   </div>
-                  <div className="small">{W.otherKind({ members: g.memberCount, kit: KITS[g.kit], setting: W.settings[g.setting] ?? g.setting, role: g.role })}</div>
+                  <div className="small">{W.otherKind({ members: g.memberCount, kit: g.kit === 'none' ? null : KITS[g.kit], setting: W.settings[g.setting] ?? g.setting, role: g.role })}</div>
                 </div>
               </button>
             ))}

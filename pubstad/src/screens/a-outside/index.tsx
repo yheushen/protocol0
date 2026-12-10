@@ -184,7 +184,6 @@ function Choice(p: { id: string; label: string; text: string; on: boolean; onPic
 
 export function StartGroup(p: Props) {
   const w = W.startGroup;
-  const [kit, setKit] = useState<Kit>('keep');
   const [threshold, setThreshold] = useState<StartGroupInput['threshold']>('half');
   const [inside, setInside] = useState(false);
   const [name, setName] = useState<string>(w.nameDefault);
@@ -193,15 +192,6 @@ export function StartGroup(p: Props) {
   return (
     <div data-testid="screen-start-group" className="col o-scope" style={{ gap: 12 }}>
       <div className="row" style={{ flexWrap: 'wrap', alignItems: 'flex-start', gap: '20px 32px' }}>
-        <section className="col grow" style={{ gap: 8, flex: '1 1 280px' }}>
-          <h2 className="heading" style={{ margin: 0 }}>
-            {w.h1}
-          </h2>
-          <div className="small">{w.h1note}</div>
-          {w.kits.map(([id, label, text]) => (
-            <Choice key={id} id={id} label={label} text={text} on={kit === id} onPick={() => setKit(id)} />
-          ))}
-        </section>
         <section className="col grow" style={{ gap: 8, flex: '1 1 280px' }}>
           <h2 className="heading" style={{ margin: 0 }}>
             {w.h2}
@@ -233,7 +223,7 @@ export function StartGroup(p: Props) {
           testId="sg.start"
           onClick={async () => {
             try {
-              const r = await api.invoke('startGroup', { name, kit, threshold, inside, relays: relays.split(/[\s,]+/).filter(Boolean) });
+              const r = await api.invoke('startGroup', { name, threshold, inside, relays: relays.split(/[\s,]+/).filter(Boolean) });
               p.setStatus(r.status);
               p.nav({ screen: 'groups' });
             } catch (e) {
@@ -331,7 +321,7 @@ export function Join(p: Props) {
                   <span style={{ fontSize: 18, fontWeight: 600 }} data-testid="j.title">
                     {w.doneTitle(done.name)}
                   </span>
-                  <Pill kind={done.kit}>{KITS[done.kit]}</Pill>
+                  {done.kit !== 'none' && <Pill kind={done.kit}>{KITS[done.kit]}</Pill>}
                 </div>
               </div>
             </div>
@@ -549,7 +539,7 @@ export function Apps(p: Props) {
               <div key={g.id} data-testid="ap.groups-item" className="o-app-group">
                 <GroupMark code={g.id} example={g.example} size={24} />
                 <div style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>{g.name}</div>
-                <Pill kind={g.kit}>{KITS[g.kit]}</Pill>
+                {g.kit !== 'none' && <Pill kind={g.kit}>{KITS[g.kit]}</Pill>}
                 <div className="small" style={{ whiteSpace: 'nowrap' }}>
                   {w.groupRecord(g.memberCount)}
                 </div>

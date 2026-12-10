@@ -201,7 +201,7 @@ test('Your groups counts its lines from the records and passes the look checks',
   }
 });
 
-test('Start a group with Talk kit and 2 of every 3 gives a card in Other groups, and its relays go into the constitution', async () => {
+test('Start a group with 2 of every 3 and no kit to pick gives a card in Other groups, and its relays go into the constitution', async () => {
   const { app, page } = await launch();
   try {
     await page.getByTestId('make-key').click();
@@ -212,9 +212,9 @@ test('Start a group with Talk kit and 2 of every 3 gives a card in Other groups,
     await expect(page.getByTestId('sg.o.half')).toContainText('With 5 members a change needs 3 signatures.');
     await expect(page.getByTestId('sg.o.two')).toContainText('With 5 members a change needs 4 signatures.');
     await expect(page.getByTestId('sg.o.all')).toContainText('With 5 members a change needs 5 signatures.');
-    await page.getByTestId('sg.o.talk').click();
+    // Run 10: there is no kit to pick, every new group starts with talk and a page
+    await expect(page.locator('[data-testid="sg.o.talk"], [data-testid="sg.o.decide"], [data-testid="sg.o.keep"], [data-testid="sg.o.empty"]')).toHaveCount(0);
     await page.getByTestId('sg.o.two').click();
-    await expect(page.getByTestId('sg.o.talk')).toHaveAttribute('data-on', 'yes');
     await expect(page.getByTestId('sg.o.two')).toHaveAttribute('data-on', 'yes');
 
     // The relay addresses: relay.protocol0.org shows as a placeholder, not as a value.
@@ -235,7 +235,7 @@ test('Start a group with Talk kit and 2 of every 3 gives a card in Other groups,
     const item = page.getByTestId('g.extra-item');
     await expect(item).toHaveCount(1);
     await expect(item).toContainText('New group');
-    await expect(item).toContainText('1 member. Talk kit. 2 of every 3. You are the only member.');
+    await expect(item).toHaveText(/1 member\. 2 of every 3\. You are the only member\.$/);
     await expect(page.getByTestId('g.wait1')).toHaveText('Nothing waits for you.');
     const status = await bridge<{ groups: { id: string }[] }>(page, 'status');
     const data = await bridge<{ view: { settings: { relays: string[] } } }>(page, 'group', status.groups[0]!.id);
@@ -419,6 +419,31 @@ test('Run 10 item 3: a code pasted without the relay line under it gets its own 
     await page.getByTestId('j.join').click();
     await expect(page.getByTestId('j.error')).toHaveText('This text has the code but no relay address. Paste the whole invite, with the address on the line under the code.', { timeout: 30_000 });
     await shot(page, '3.png');
+  } finally {
+    await app.close();
+  }
+});
+
+test('Run 10 item 4: Start a group has no kit step, and the new group opens with talk and a page and no kit badge', async () => {
+  const { app, page } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    await t('make-key').click();
+    await t('start.community').click();
+    await expect(t('screen-start-group')).toBeVisible();
+    await expect(t('screen-start-group')).not.toContainText('What it is mostly for');
+    await expect(t('screen-start-group')).toContainText('The group starts with the sub chats General and Newcomers and the page Our list.');
+    await shot(page, '4.png');
+    await t('sg.name').fill('Book club');
+    await t('sg.start').click();
+    await t('g.extra-item').click();
+    await expect(t('title')).toHaveText('Book club');
+    await expect(page.locator('.main-head .pill')).toHaveCount(0);
+    await t('tab-talk').click();
+    await expect(t('screen-talk')).toContainText('General');
+    await expect(t('screen-talk')).toContainText('Newcomers');
+    await t('tab-keep').click();
+    await expect(t('screen-keep')).toContainText('Our list');
   } finally {
     await app.close();
   }

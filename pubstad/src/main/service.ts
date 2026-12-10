@@ -33,7 +33,7 @@ import { SafeKeyStore } from './keystore';
 import { seedExamples, exampleReact, EXAMPLE_KEY_FILE, EXAMPLE_ORDER } from './seed';
 import { runAttack, helperTrySign } from './attacks';
 import { answer } from './brain';
-import { kitSetup } from './kits';
+import { startSetup } from './kits';
 import { inviteText, normalizeRelay, normalizeRelays, parseInvite } from '../screens/a-outside/invite-text';
 import { words } from '../words/en';
 import { Notifier, loadSettings, saveSettings } from './notify';
@@ -253,7 +253,7 @@ export class Service {
     return {
       id: v.id,
       name: v.name,
-      kit: (v.meta.kit as Kit) ?? 'empty',
+      kit: (v.meta.kit as Kit) ?? 'none',
       example: this.isExample(c) ? ((v.meta.example as string) ?? null) : null,
       role: v.me.role,
       memberCount: members.length,
@@ -353,7 +353,7 @@ export class Service {
     const example = this.isExample(c) ? ((view.meta.example as string) ?? null) : null;
     return {
       view,
-      kit: (view.meta.kit as Kit) ?? 'empty',
+      kit: (view.meta.kit as Kit) ?? 'none',
       example,
       exampleMembers: !!example,
       myId: view.me.id,
@@ -452,7 +452,7 @@ export class Service {
   startGroup(input: StartGroupInput): { id: string; status: AppStatus } {
     if (!this.key || !this.me) throw new Error('make a key first');
     const t: Threshold = input.threshold === 'half' ? MORE_THAN_HALF : input.threshold === 'two' ? TWO_OF_THREE : EVERYONE;
-    const kit = kitSetup(input.kit);
+    const kit = startSetup();
     // The relay addresses go into the constitution of the group.
     const relays = normalizeRelays(input.relays ?? []);
     const copy = Copy.start({
@@ -465,7 +465,8 @@ export class Service {
       pages: kit.pages,
       constitutionText: kit.constitution,
       rulesText: kit.rules,
-      meta: { kit: input.kit, inside: input.inside },
+      // no kit is written: the group shows no kit badge
+      meta: { inside: input.inside },
     });
     this.addCopy(copy);
     this.save(copy);

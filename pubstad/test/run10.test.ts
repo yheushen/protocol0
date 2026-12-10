@@ -29,7 +29,7 @@ async function freshService(name: string) {
 }
 
 const start = (svc: Awaited<ReturnType<typeof freshService>>, name: string) =>
-  svc.startGroup({ name, kit: 'keep', threshold: 'half', inside: false } as StartGroupInput).id;
+  svc.startGroup({ name, threshold: 'half', inside: false } as StartGroupInput).id;
 
 it('Run 10 item 1: a constitution change lists each setting before and after, and a page change gives the text before', async () => {
   const svc = await freshService('item1');
@@ -60,6 +60,20 @@ it('Run 10 item 3: a code pasted without its relay address gets a message that a
   // with a relay line the message stays as it was
   await expect(svc.join(`${code}\nhttp://127.0.0.1:9`)).rejects.toThrow('no group answers to this code');
 }, 60_000);
+
+it('Run 10 item 4: a new group starts with the sub chats General and Newcomers, the page Our list, and no kit', async () => {
+  const svc = await freshService('item4');
+  const id = start(svc, 'Garden');
+  const d = svc.group(id);
+  expect(d.view.subchats.map((x) => [x.id, x.name, x.guests])).toEqual([
+    ['general', 'General', false],
+    ['newcomers', 'Newcomers', true],
+  ]);
+  expect(d.view.pages.map((x) => x.name)).toContain('Our list');
+  expect(d.view.meta.kit).toBeUndefined();
+  expect(d.kit).toBe('none');
+  expect(svc.status().groups.find((g) => g.id === id)!.kit).toBe('none');
+});
 
 it('Run 10 item 5: a decided objection says it stopped an open decision, or undid one that had passed', () => {
   const W = words.decide.decide.changes;
