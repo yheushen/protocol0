@@ -402,3 +402,46 @@ test('Run 10 item 1: a decision shows the text and the settings it changes, befo
     await app.close();
   }
 });
+
+test('Run 10 item 5: a member objects to a decision that passed, and the objection undoes it', async () => {
+  const { app, page } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    await t('make-key').click();
+    const id = await page.evaluate(async () => {
+      const r = await (window as unknown as { pubstad: { invoke: (n: string, ...a: unknown[]) => Promise<{ id: string }> } }).pubstad.invoke('startGroup', {
+        name: 'Solo',
+        kit: 'decide',
+        threshold: 'half',
+        inside: false,
+      });
+      return r.id;
+    });
+    await t('nav.groups').click();
+    await t(`open-group-${id}`).click();
+    // 1 of 1: a new rule book passes at once
+    await t('tab-keep').click();
+    await t('kp.rules').click();
+    await t('pg.edit').click();
+    await t('pg.content').fill('| No. | Text | By |\n| 1 | Be kind to each other. | Set by decision 1 |');
+    await t('pg.propose').click();
+    await expect(t('rules.caption')).toContainText('This is version 2.');
+    await t('tab-decide').click();
+    await t('dl.decided').click();
+    await expect(t('d.state')).toHaveText('Decided');
+    // the decision passed, and the Object button is there
+    await expect(t('d.object')).toBeVisible();
+    await shot(page, '5.png');
+    await t('d.object').click();
+    await t('d.myObj').fill('The old rule book was better.');
+    await t('d.file').click();
+    // the objection needs 1 of 1, so it passes and undoes the decision
+    await expect(t('d.state')).toHaveText('Undone');
+    await expect(t('d.object')).toHaveCount(0);
+    await t('dl.objections').click();
+    await t('dl.item').first().click();
+    await expect(t('d.changes')).toHaveText(/^It undid decision \d+ because 1 signatures were reached\.$/);
+  } finally {
+    await app.close();
+  }
+});

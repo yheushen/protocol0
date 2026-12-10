@@ -60,3 +60,11 @@ it('Run 10 item 3: a code pasted without its relay address gets a message that a
   // with a relay line the message stays as it was
   await expect(svc.join(`${code}\nhttp://127.0.0.1:9`)).rejects.toThrow('no group answers to this code');
 }, 60_000);
+
+it('Run 10 item 5: a decided objection says it stopped an open decision, or undid one that had passed', () => {
+  const W = words.decide.decide.changes;
+  expect(W.objection({ no: 4, needed: 3, done: true, undid: false })).toBe('It stopped decision 4 because 3 signatures were reached.');
+  expect(W.objection({ no: 4, needed: 3, done: true, undid: true })).toBe('It undid decision 4 because 3 signatures were reached.');
+  expect(W.objectionNet({ no: 9, needed: 4, done: true, undid: false })).toBe('It stopped network decision 9 because 4 towns signed it.');
+  expect(W.objectionNet({ no: 9, needed: 4, done: true, undid: true })).toBe('It undid network decision 9 because 4 towns signed it.');
+});

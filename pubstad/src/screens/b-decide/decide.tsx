@@ -21,6 +21,11 @@ import './b-decide.css';
 const W = words.decide.decide;
 const D = words.decide;
 const FILTERS: Filter[] = ['open', 'decided', 'closed', 'objections'];
+/**
+ * The change types that protocol0 can undo after they passed (applyChange in protocol0/src/state.ts returns a way
+ * back for each). An objection itself is left out: its undo does nothing, and protocol0 refuses an objection to it.
+ */
+export const UNDOABLE = new Set(['member.add', 'member.remove', 'member.key', 'helper.add', 'page', 'constitution', 'team.create', 'team.members', 'subchat', 'hide', 'pause', 'group.add']);
 
 export function Decide({ data, route, act, nav }: Props) {
   const v = data.view;
@@ -132,8 +137,8 @@ export function Decide({ data, route, act, nav }: Props) {
   const changes =
     c.type === 'object'
       ? net
-        ? W.changes.objectionNet({ no: target?.no ?? cur.no, needed: cur.needed, done: decided })
-        : W.changes.objection({ no: target?.no ?? cur.no, needed: cur.needed, done: decided })
+        ? W.changes.objectionNet({ no: target?.no ?? cur.no, needed: cur.needed, done: decided, undid: target?.status === 'undone' })
+        : W.changes.objection({ no: target?.no ?? cur.no, needed: cur.needed, done: decided, undid: target?.status === 'undone' })
       : c.type === 'page'
         ? W.changes.page(pageNameOf(v, c.page))
         : c.type === 'constitution'
@@ -160,6 +165,8 @@ export function Decide({ data, route, act, nav }: Props) {
 
   const objections = isObj ? [] : v.proposals.filter((o) => isObjection(o) && o.change.type === 'object' && o.change.target === cur.code).sort((a, b) => a.time - b.time);
   const iObjected = !!me && objections.some((o) => o.author === me);
+  // A decision that passed can still be undone by an objection that the group (or each town) signs.
+  const canObjectDecided = decided && !isObj && UNDOABLE.has(c.type) && !iObjected && (net ? !!myTown : v.me.role === 'member');
   const objDefault = (data.example && (cur.body.type === 'group' || net) ? D.decide.myObjection[data.example]?.[cur.no] : undefined) ?? D.decide.myObjectionOther;
 
   let pickedLine = '';
@@ -305,10 +312,22 @@ export function Decide({ data, route, act, nav }: Props) {
             </div>
           )}
           {decided && (
-            <div style={{ marginTop: 14 }} data-testid="d.passed">
+            <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }} data-testid="d.passed">
               {pageId && (
                 <button className="btn second b-btn" data-testid="d.openPage" onClick={() => nav({ screen: 'group', id: v.id, tab: 'keep', select: pageId })}>
                   {W.openPage(pageName)}
+                </button>
+              )}
+              {canObjectDecided && (
+                <button
+                  className="btn second b-btn"
+                  data-testid="d.object"
+                  onClick={() => {
+                    setObjText(objDefault);
+                    setObjOpen(true);
+                  }}
+                >
+                  {W.object}
                 </button>
               )}
             </div>

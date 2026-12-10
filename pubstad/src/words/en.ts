@@ -504,12 +504,19 @@ export const words = {
         pause: (name: string, days: number) => `It pauses ${name} for ${n(days)} days.`,
         team: 'It changes the teams of the group.',
         other: (type: string) => `It makes a change of the kind "${type}".`,
-        objection: (o: { no: number; needed: number; done: boolean }) =>
+        // undid: the decision had passed before the objection reached its signatures, so it was undone, not stopped
+        objection: (o: { no: number; needed: number; done: boolean; undid: boolean }) =>
           o.done
-            ? `It undoes decision ${n(o.no)} because ${n(o.needed)} signatures were reached.`
+            ? o.undid
+              ? `It undid decision ${n(o.no)} because ${n(o.needed)} signatures were reached.`
+              : `It stopped decision ${n(o.no)} because ${n(o.needed)} signatures were reached.`
             : `It stops or undoes decision ${n(o.no)} when it reaches ${n(o.needed)} signatures.`,
-        objectionNet: (o: { no: number; needed: number; done: boolean }) =>
-          o.done ? `It undoes network decision ${n(o.no)} because ${n(o.needed)} towns signed it.` : `It stops or undoes network decision ${n(o.no)} when ${n(o.needed)} towns sign it.`,
+        objectionNet: (o: { no: number; needed: number; done: boolean; undid: boolean }) =>
+          o.done
+            ? o.undid
+              ? `It undid network decision ${n(o.no)} because ${n(o.needed)} towns signed it.`
+              : `It stopped network decision ${n(o.no)} because ${n(o.needed)} towns signed it.`
+            : `It stops or undoes network decision ${n(o.no)} when ${n(o.needed)} towns sign it.`,
       },
       // what a page or constitution change would change, shown before anyone signs
       what: {
