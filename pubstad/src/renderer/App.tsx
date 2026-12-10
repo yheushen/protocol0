@@ -145,7 +145,9 @@ export function App() {
 
   if (!status) return <div className="app" />;
 
-  const line = route.screen === 'start' && !status.hasKey ? null : storyLine(status, flags, facts, W.story);
+  // The story line belongs to the example groups: it shows only on an example group or on the board that holds their cards.
+  const onExamples = (route.screen === 'group' && !!data?.example && data.view.id === route.id) || (route.screen === 'groups' && status.examplesOpen);
+  const line = !onExamples ? null : storyLine(status, flags, facts, W.story);
   const resetStory = async () => {
     const s = await api.invoke('resetExamples');
     setFlags(NO_FLAGS);
@@ -239,6 +241,15 @@ export function App() {
         </aside>
       )}
       <main className="main">
+        {route.screen === 'group' && data?.example && data.view.id === route.id && (
+          <div className="example-band" data-testid="example.band">
+            <span className="side-tag">{W.side.madeUp}</span>
+            <span data-testid="example.text">{W.exampleBand.text}</span>
+            <button className="btn second small" data-testid="example.back" onClick={() => void nav({ screen: 'groups' })}>
+              {W.exampleBand.back}
+            </button>
+          </div>
+        )}
         {head}
         {line && (
           <div className="storyline" data-testid="story">

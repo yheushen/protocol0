@@ -48,6 +48,14 @@ export const words = {
       keyWhere: L((mac: boolean) => (mac ? 'on this Mac' : 'on this computer')),
       waiting: L((k: number) => `${n(k)} waiting for your signature`),
       openDecisions: L((k: number) => `${n(k)} open decisions`),
+      // the example groups sit in their own part of the sidebar
+      examples: L('Examples'),
+      madeUp: L('Made up'),
+    },
+    // the band at the top of an example group
+    exampleBand: {
+      text: 'This is a made-up example group and its members are not real people.',
+      back: L('Back to your groups'),
     },
     search: {
       placeholder: L('Search groups, decisions, members and sub chats'),
@@ -224,6 +232,7 @@ export const words = {
       waitNet: L((no: number) => `Sign network decision ${n(no)}`),
       waitRiders: L((name: string) => `Sign the pause for ${name}`),
       otherHeading: L('Other groups'),
+      examplesHeading: L('Examples'),
       otherKind: L((o: { members: number; kit: string; setting: string; role: string }) =>
         o.role === 'guest'
           ? `${o.members === 1 ? '1 member' : `${n(o.members)} members`}. You are a guest with no vote.`

@@ -32,6 +32,35 @@ export function Sidebar(p: {
   const openId = route.screen === 'group' ? route.id : null;
   const here = route.screen === 'group' ? null : route.screen;
   const me = status.me;
+  const group = (g: AppStatus['groups'][number]) => {
+    const open = g.id === openId;
+    return (
+      <div key={g.id}>
+        <button
+          className={'side-group' + (open ? ' on' : '')}
+          data-testid={`side.group.${g.example ?? g.id.slice(0, 8)}`}
+          data-name={g.name}
+          onClick={() => p.openGroup(g.id)}
+        >
+          <GroupMark code={g.id} example={g.example} size={24} testId={`side.mark.${g.example ?? g.id.slice(0, 8)}`} />
+          <span className="side-name">{g.name}</span>
+          {g.example && <span className="side-tag" data-testid={`side.madeUp.${g.example}`}>{W.side.madeUp}</span>}
+          <Badge n={g.waiting} red title={W.side.waiting(g.waiting)} testId={`side.waiting.${g.example ?? g.id.slice(0, 8)}`} />
+        </button>
+        {open && route.screen === 'group' && (
+          <div className="side-sections">
+            {[...SECTIONS, ...(p.data?.view.community && p.data.kit !== 'decide' ? (['community'] as GroupTab[]) : [])].map((t) => (
+              <button key={t} className={'side-section' + (route.tab === t ? ' on' : '')} data-testid={`tab-${t}`} onClick={() => p.nav({ screen: 'group', id: g.id, tab: t })}>
+                <SectionIcon tab={t} />
+                <span>{W.tabs[t]}</span>
+                {t === 'decide' && <Badge n={g.openDecisions} title={W.side.openDecisions(g.openDecisions)} />}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
   return (
     <aside className="side" data-testid="sidebar">
       <div className="side-top">
@@ -55,34 +84,13 @@ export function Sidebar(p: {
         </button>
       </div>
       <div className="side-scroll">
-        {status.groups.map((g) => {
-          const open = g.id === openId;
-          return (
-            <div key={g.id}>
-              <button
-                className={'side-group' + (open ? ' on' : '')}
-                data-testid={`side.group.${g.example ?? g.id.slice(0, 8)}`}
-                data-name={g.name}
-                onClick={() => p.openGroup(g.id)}
-              >
-                <GroupMark code={g.id} example={g.example} size={24} testId={`side.mark.${g.example ?? g.id.slice(0, 8)}`} />
-                <span className="side-name">{g.name}</span>
-                <Badge n={g.waiting} red title={W.side.waiting(g.waiting)} testId={`side.waiting.${g.example ?? g.id.slice(0, 8)}`} />
-              </button>
-              {open && route.screen === 'group' && (
-                <div className="side-sections">
-                  {[...SECTIONS, ...(p.data?.view.community && p.data.kit !== 'decide' ? (['community'] as GroupTab[]) : [])].map((t) => (
-                    <button key={t} className={'side-section' + (route.tab === t ? ' on' : '')} data-testid={`tab-${t}`} onClick={() => p.nav({ screen: 'group', id: g.id, tab: t })}>
-                      <SectionIcon tab={t} />
-                      <span>{W.tabs[t]}</span>
-                      {t === 'decide' && <Badge n={g.openDecisions} title={W.side.openDecisions(g.openDecisions)} />}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {status.groups.filter((g) => !g.example).map((g) => group(g))}
+        {status.groups.some((g) => g.example) && (
+          <div data-testid="side.examples">
+            <div className="side-label">{W.side.examples}</div>
+            {status.groups.filter((g) => g.example).map((g) => group(g))}
+          </div>
+        )}
       </div>
       <div className="side-bottom">
         <button className={'side-section' + (here === 'apps' ? ' on' : '')} data-testid="nav.apps" onClick={() => p.nav({ screen: 'apps' })}>

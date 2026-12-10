@@ -362,3 +362,49 @@ test('with the example groups open, Start a group and Join with a code pass the 
     await app.close();
   }
 });
+
+/** Run 10: a screenshot for the report, saved only when RUN10_SHOTS is set. */
+async function shot(page: Page, name: string) {
+  if (process.env.RUN10_SHOTS) await page.screenshot({ path: resolve(__dirname, '..', '..', 'docs', 'build-run-10', 'screens', name) });
+}
+
+test('Run 10 item 2: the example groups sit apart from your own groups, and the story line stays with them', async () => {
+  test.setTimeout(240_000);
+  const { app, page } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    await withExamples(page);
+    const { id } = await bridge<{ id: string }>(page, 'startGroup', { name: 'Book club', kit: 'talk', threshold: 'half', inside: false });
+    await t('nav.groups').click();
+    const real = `side.group.${id.slice(0, 8)}`;
+    // the sidebar: your groups on top, the 6 examples under their own heading, each marked as made up
+    await expect(t('side.examples').locator('.side-label')).toHaveText('Examples');
+    await expect(t('side.examples').locator('[data-testid^="side.group."]')).toHaveCount(6);
+    await expect(t('side.examples').locator('[data-testid^="side.madeUp."]')).toHaveCount(6);
+    await expect(t('side.madeUp.flood')).toHaveText('Made up');
+    await expect(t('side.examples').getByTestId(real)).toHaveCount(0);
+    await expect(t(real)).toBeVisible();
+    // the board: the example cards sit under their own heading, apart from your groups on the side
+    await expect(t('g.examplesHead')).toHaveText('Examples');
+    await expect(t('g.extra').getByTestId(`open-group-${id}`)).toBeVisible();
+    await expect(t('story')).toBeVisible();
+    // a real group: no band and no story line
+    await t(real).click();
+    await expect(t('title')).toHaveText('Book club');
+    await expect(t('example.band')).toHaveCount(0);
+    await expect(t('story')).toHaveCount(0);
+    // an example group: the band and the story line
+    await t('side.group.flood').click();
+    await expect(t('title')).toHaveText('Flood Relief Network');
+    await expect(t('example.band')).toContainText('This is a made-up example group');
+    await expect(t('story')).toBeVisible();
+    await shot(page, '2.png');
+    await t('example.back').click();
+    await expect(t('title')).toHaveText('Your groups');
+    // You and Apps are not the examples, so the story line is not there
+    await t('nav.you').click();
+    await expect(t('story')).toHaveCount(0);
+  } finally {
+    await app.close();
+  }
+});

@@ -190,6 +190,12 @@ export function Groups(p: ScreenProps) {
           </div>
         )}
 
+        {p.status.examplesOpen && (
+          <h2 className="heading o-examples-head" data-testid="g.examplesHead">
+            {W.examplesHeading}
+          </h2>
+        )}
+
         {flood && fv && cardOf('flood') && (
           <GroupCard
             id={fv.id}
