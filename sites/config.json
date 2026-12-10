@@ -5,10 +5,10 @@
   },
   "contact": "x@yheushen.com",
   "releases": {
-    "mac": "https://github.com/yheushen/protocol0/releases/download/v0.1.1/Pubstad-0.1.1-mac.zip",
-    "windows": "https://github.com/yheushen/protocol0/releases/download/v0.1.1/Pubstad-Setup-0.1.1.exe",
-    "macSha256": "937d6c0e51849e394085120b720d616c99fa4680d4c1c82ddede2ea4e053d1f3",
-    "windowsSha256": "3ffac71d8640c1cf5f6d1635bb41e9eebebe81f570f4562bdf6868ff3a03ea33"
+    "mac": "https://github.com/yheushen/protocol0/releases/download/v0.1.2/Pubstad-0.1.2-mac.zip",
+    "windows": "https://github.com/yheushen/protocol0/releases/download/v0.1.2/Pubstad-Setup-0.1.2.exe",
+    "macSha256": "ee85492e89acc5d36712bd1225eee3393fcdca96ab87320e1030108b0f3766c5",
+    "windowsSha256": "3ca67c348eacd3c401a934375ccad3d4e003f484a3bd2cf481fd6d742a170d73"
   },
   "github": "https://github.com/yheushen/protocol0",
   "npm": "https://www.npmjs.com/package/protocol0",

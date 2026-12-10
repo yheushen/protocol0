@@ -4,6 +4,7 @@
 // - Fix 2: the download page of pubstad.com says that version 0.1 is free for Mac and that the Windows version comes soon.
 //   Run 11 (11 December 2026): Pubstad 0.1.1 is released for Mac and Windows, so the page now says that version 0.1 is
 //   free for Mac and Windows, both cards show the code of their file, and no page says that Windows comes soon.
+//   Run 13 (11 December 2026): Pubstad 0.1.2 is released for Mac and Windows, so both cards link to the files of v0.1.2.
 // - Fix 3: at 390 and 320 on pubstad.com, and in part 1 of protocol0.org, the Reddit logo stands alone for its name and
 //   the Yahoo logo is followed by the word "Groups", then the dates. No "Reddit," stands next to the Reddit logo.
 // - Fix 4: at 390 and 320 the still picture at the top of pubstad.com shows the decision card in full with no faded area:
@@ -19,8 +20,8 @@ const P0 = `http://127.0.0.1:${PORTS['protocol0.org']}`;
 const PS = `http://127.0.0.1:${PORTS['pubstad.com']}`;
 const NPM = 'Version 0.1.0 of the package is on npm.';
 const DOWNLOAD = 'Version 0.1 is free for Mac and Windows. Your communities and your key stay on your own computer.';
-const MAC = 'https://github.com/yheushen/protocol0/releases/download/v0.1.1/Pubstad-0.1.1-mac.zip';
-const WINDOWS = 'https://github.com/yheushen/protocol0/releases/download/v0.1.1/Pubstad-Setup-0.1.1.exe';
+const MAC = 'https://github.com/yheushen/protocol0/releases/download/v0.1.2/Pubstad-0.1.2-mac.zip';
+const WINDOWS = 'https://github.com/yheushen/protocol0/releases/download/v0.1.2/Pubstad-Setup-0.1.2.exe';
 // Sentences that the launch made false. No page of either site may show them.
 const GONE = [
   'goes on npm when',
