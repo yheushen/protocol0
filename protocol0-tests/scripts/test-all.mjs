@@ -11,7 +11,12 @@ for (const pkg of order) {
   const file = join(root, pkg, 'package.json');
   if (!existsSync(file) || !JSON.parse(readFileSync(file, 'utf8')).scripts?.test) continue;
   console.log(`\n=== ${pkg} ===`);
-  const r = spawnSync('pnpm', ['--filter', pkg, 'run', 'test'], { cwd: root, stdio: 'inherit' });
+  const r = spawnSync('pnpm', ['--filter', pkg, 'run', 'test'], {
+    cwd: root,
+    stdio: 'inherit',
+    shell: process.platform === 'win32',
+  });
+  if (r.error) console.log(`could not start: ${r.error.message}`);
   results.push([pkg, r.status === 0]);
 }
 console.log('\n=== Summary ===');
