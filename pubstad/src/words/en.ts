@@ -631,6 +631,11 @@ export const words = {
     noSubchats: 'This group has no sub chats yet.',
     movingName: L('Moving out'),
     movingOpen: 'The sub chat Moving out is open. Nobody signed anything.',
+    // New sub chat in a real group: a name field and a button
+    newSubName: L('Name of the sub chat'),
+    newSubMake: L('Open the sub chat'),
+    newSubCancel: L('Cancel'),
+    newSubOpened: (name: string) => `The sub chat ${name} is open. Nobody signed anything.`,
     // The head of a sub chat
     kickerOf: L((group: string) => `Sub chat of the ${group}`),
     kickerInside: L((parent: string) => `Sub chat inside ${parent}`),

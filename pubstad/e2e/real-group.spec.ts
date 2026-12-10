@@ -60,3 +60,44 @@ test('Run 13 fix 1: in a real group the post box, the answer box and the objecti
     await app.close();
   }
 });
+
+test('Run 13 fix 2: in a real group New sub chat asks for a name, and a member opens as many sub chats as wanted', async () => {
+  const { app, page } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  const subs = () => page.getByTestId('talk.subs');
+  try {
+    await startAlone(page, 'Field test');
+    await t('tab-talk').click();
+
+    // New sub chat opens a form with a name field. The button waits for a name, and spaces alone are not a name.
+    await t('fo.openSub').click();
+    await expect(t('fo.subForm')).toBeVisible();
+    await expect(t('fo.subName')).toHaveValue('');
+    await expect(t('fo.subMake')).toBeDisabled();
+    await t('fo.subName').fill('   ');
+    await expect(t('fo.subMake')).toBeDisabled();
+
+    // The name is trimmed, the new sub chat opens, and nobody signs.
+    await t('fo.subName').fill('  Trips  ');
+    await t('fo.subMake').click();
+    await expect(t('fo.subForm')).toHaveCount(0);
+    await expect(subs().locator('.tk-sub-name', { hasText: /^Trips$/ })).toHaveCount(1);
+    await expect(t('fo.title')).toHaveText('Trips');
+    await expect(t('fo.subOpened')).toHaveText('The sub chat Trips is open. Nobody signed anything.');
+    await expect(subs()).not.toContainText('Moving out');
+
+    // The button stays, so a second and a third sub chat follow, each with its own name.
+    for (const name of ['Books', 'Repairs']) {
+      await t('fo.openSub').click();
+      await t('fo.subName').fill(name);
+      await t('fo.subMake').click();
+      await expect(t('fo.title')).toHaveText(name);
+    }
+    for (const name of ['General', 'Newcomers', 'Trips', 'Books', 'Repairs']) {
+      await expect(subs().locator('.tk-sub-name', { hasText: new RegExp(`^${name}$`) })).toHaveCount(1);
+    }
+    await expect(t('fo.openSub')).toBeVisible();
+  } finally {
+    await app.close();
+  }
+});

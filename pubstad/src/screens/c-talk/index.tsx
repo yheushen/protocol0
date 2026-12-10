@@ -149,6 +149,8 @@ function TalkScreen(p: GroupScreenProps) {
   // a group started since run 10 has the talk of the Talk kit
   const forum = data.kit === 'talk' || data.kit === 'none';
   const riders = data.example === 'riders';
+  // a real group is one that is not an example group
+  const real = !data.example;
   const pfx = riders ? 'rf' : 'fo';
   const tp = riders ? 'rft' : 'ft';
   const { run, show } = useRun(act);
@@ -171,6 +173,10 @@ function TalkScreen(p: GroupScreenProps) {
   const [reply, setReply] = useState<{ sub: string; code: string } | null>(null);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [earlier, setEarlier] = useState<Record<string, boolean>>({});
+  // New sub chat in a real group: the form is open, the name typed so far, and the name of the sub chat just opened
+  const [naming, setNaming] = useState(false);
+  const [subName, setSubName] = useState('');
+  const [opened, setOpened] = useState<string | null>(null);
   const postsRef = useRef<HTMLDivElement>(null);
 
   // A search result or a click on a notification asks for 1 sub chat.
@@ -248,7 +254,21 @@ function TalkScreen(p: GroupScreenProps) {
   const roots = openSubs.filter((s) => !forum || !s.parent || !openSubs.some((c) => c.id === s.parent));
 
   const moving = v.subchats.find((s) => s.name === W.movingName && !s.team);
-  const canOpenSub = forum && !riders && !moving && v.settings.subchats === 'any-member' && iAmMember && v.canWrite;
+  // A real group opens as many named sub chats as the constitution allows; an example group opens Moving out once.
+  const canOpenSub = forum && !riders && (real || !moving) && v.settings.subchats === 'any-member' && iAmMember && v.canWrite;
+  const openNamed = async () => {
+    const name = subName.trim();
+    if (!name) return;
+    const r = await run({ type: 'openSubchat', name });
+    if (r.ok) {
+      const made = r.data.view.subchats.find((s) => s.id === r.code) ?? [...r.data.view.subchats].reverse().find((s) => s.name === name && !s.team);
+      if (made) setOn(made.id);
+      setMode('threads');
+      setNaming(false);
+      setSubName('');
+      setOpened(name);
+    }
+  };
   const openSub = async () => {
     const r = await run({ type: 'openSubchat', name: W.movingName });
     if (r.ok) {
@@ -273,13 +293,36 @@ function TalkScreen(p: GroupScreenProps) {
           {closedSubs.map((s, i) => subButton(s, i, false))}
         </>
       )}
-      {canOpenSub && (
-        <button type="button" className="tk-sub tk-new" data-testid="fo.openSub" onClick={() => void openSub()}>
+      {canOpenSub && real && naming && (
+        <div className="tk-newform" data-testid="fo.subForm">
+          <input
+            className="field"
+            aria-label={W.newSubName}
+            placeholder={W.newSubName}
+            value={subName}
+            autoFocus
+            onChange={(e) => setSubName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') void openNamed();
+            }}
+            data-testid="fo.subName"
+          />
+          <div className="tk-newform-row">
+            <Button small testId="fo.subMake" disabled={!subName.trim()} onClick={() => void openNamed()}>{W.newSubMake}</Button>
+            <button type="button" className="tk-link" data-testid="fo.subCancel" onClick={() => { setNaming(false); setSubName(''); }}>{W.newSubCancel}</button>
+          </div>
+        </div>
+      )}
+      {canOpenSub && !(real && naming) && (
+        <button type="button" className="tk-sub tk-new" data-testid="fo.openSub" onClick={() => (real ? (setNaming(true), setOpened(null)) : void openSub())}>
           <Icon icon={Plus} size={14} />
           <span className="tk-sub-name">{W.newSub}</span>
         </button>
       )}
-      {moving && forum && !riders && (
+      {real && opened && !naming && (
+        <div className="tk-colnote" data-testid="fo.subOpened">{W.newSubOpened(opened)}</div>
+      )}
+      {!real && moving && forum && !riders && (
         <div className="tk-colnote" data-testid="fo.hasMoving">{W.movingOpen}</div>
       )}
     </nav>
@@ -545,7 +588,6 @@ function TalkScreen(p: GroupScreenProps) {
   // ---------------------------------------------------------------- the posts
 
   // A real group (no example) starts the post box empty; the example groups keep their drafts.
-  const real = !data.example;
   const draft = edited[open.id] ?? (real ? '' : riders ? (team ? W.draftsRiders.team : (W.draftsRiders[open.id] ?? W.draftOther)) : forum ? W.draftOther : (W.draftsThreads[open.id] ?? W.draftOther));
   const paused = v.pauses.some((x) => x.member === me && x.until > now);
   // In a real group the box stays after a post, empty again, so the next post can follow.
