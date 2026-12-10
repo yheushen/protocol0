@@ -8,10 +8,11 @@ const bridge = <T,>(page: Page, name: string, ...args: unknown[]) =>
   page.evaluate(([n, a]) => (window as unknown as { pubstad: { invoke: (n: string, ...a: unknown[]) => Promise<unknown> } }).pubstad.invoke(n as string, ...(a as unknown[])), [name, args] as const) as Promise<T>;
 
 /** Makes a key and starts a group alone through the real window, then opens it. Returns the id of the group. */
-async function startAlone(page: Page, name: string): Promise<string> {
+async function startAlone(page: Page, name: string, threshold: 'half' | 'two' | 'all' = 'half'): Promise<string> {
   const t = (id: string) => page.getByTestId(id);
   await t('make-key').click();
   await t('start.community').click();
+  await t(`sg.o.${threshold}`).click();
   await t('sg.o.alone').click();
   await t('sg.name').fill(name);
   await t('sg.start').click();
@@ -132,5 +133,46 @@ test('Run 13 fix 3: in a real group Our list shows every plain line in order, an
     await expect(t('sc.rows-item')).toContainText('Tent');
   } finally {
     await app.close();
+  }
+});
+
+test('Run 13 fix 4: in a real group the constitution text names the numbers the group uses, at the start and after a change', async () => {
+  const { app, page } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    // A group that starts with 2 of every 3 says so in Article 2 and Article 3.
+    await startAlone(page, 'Field test', 'two');
+    await t('tab-keep').click();
+    await t('kp.constitution').click();
+    await expect(t('screen-keep')).toContainText('Article 2. Decisions. A rule or a page needs at least 2 of every 3 members. A proposal ends after 14 days.');
+    await expect(t('screen-keep')).toContainText('Article 3. Changes to this constitution. A change needs at least 2 of every 3 members.');
+    await expect(t('screen-keep')).not.toContainText('more than half of the members');
+  } finally {
+    await app.close();
+  }
+
+  const second = await launch();
+  const p2 = second.page;
+  const t2 = (id: string) => p2.getByTestId(id);
+  try {
+    // A group that starts with more than half changes its numbers. The text follows, with 1 sentence each
+    // for the member list and for hiding, because they now have a number of their own.
+    await startAlone(p2, 'Second test');
+    await t2('tab-keep').click();
+    await t2('kp.constitution').click();
+    await expect(t2('screen-keep')).toContainText('A rule or a page needs more than half of the members.');
+    await t2('con.edit').click();
+    await t2('con.rulePage').selectOption('two');
+    await t2('con.constitution').selectOption('two');
+    await t2('con.memberList').selectOption('all');
+    await t2('con.propose').click();
+    await expect(t2('con.form')).toHaveCount(0);
+    await t2('kp.constitution').click();
+    await expect(t2('screen-keep')).toContainText(
+      'Article 2. Decisions. A rule or a page needs at least 2 of every 3 members. A change to the member list needs every member. Hiding a post or pausing a member needs more than half of the members. A proposal ends after 14 days.',
+    );
+    await expect(t2('screen-keep')).toContainText('Article 3. Changes to this constitution. A change needs at least 2 of every 3 members.');
+  } finally {
+    await second.app.close();
   }
 });

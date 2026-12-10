@@ -1270,9 +1270,31 @@ export const words = {
     keepPage: L('Our list'),
     keepPageText: 'Nothing is on the list yet.',
     rules: 'No rules yet. A rule is added by a decision.',
-    constitution: (choice: string) =>
-      `Article 1. Members. Every member has 1 signature.\nArticle 2. Decisions. A change needs ${choice}. A proposal ends after 14 days.\nArticle 3. Changes to this constitution. A change needs ${choice}. protocol0 accepts no number at or below half.`,
+    // a number of the constitution, in the words of its text
+    constitutionNumber: (kind: string, num: number, den: number) =>
+      kind === 'more-than' && 2 * num === den
+        ? 'more than half of the members'
+        : kind === 'at-least' && num === den
+          ? 'every member'
+          : kind === 'at-least'
+            ? `at least ${n(num)} of every ${n(den)} members`
+            : `more than ${n(num)} of every ${n(den)} members`,
+    // the constitution of a real group, written with the numbers it uses. Article 2 names the number of a rule or a page,
+    // and 1 short sentence each for the member list and for hiding when they have a number of their own.
+    // Article 3 names the number of the constitution.
+    constitution: (o: { rule: string; change: string; member: string; hide: string; days: number }) => {
+      const member = o.member === o.rule ? '' : ` A change to the member list needs ${o.member}.`;
+      const hide = o.hide === o.rule ? '' : ` Hiding a post or pausing a member needs ${o.hide}.`;
+      return `Article 1. Members. Every member has 1 signature.\nArticle 2. Decisions. A rule or a page needs ${o.rule}.${member}${hide} A proposal ends after ${n(o.days)} days.\nArticle 3. Changes to this constitution. A change needs ${o.change}. protocol0 accepts no number at or below half.`;
+    },
   },
 };
 
 export type Words = typeof words;
+
+type KitNumber = { kind: string; num: number; den: number };
+/** The constitution text of a real group, with the 4 numbers and the lifetime it uses. */
+export function constitutionText(o: { rulePage: KitNumber; constitution: KitNumber; memberList: KitNumber; hidePost: KitNumber; days: number }): string {
+  const say = (t: KitNumber) => words.kits.constitutionNumber(t.kind, t.num, t.den);
+  return words.kits.constitution({ rule: say(o.rulePage), change: say(o.constitution), member: say(o.memberList), hide: say(o.hidePost), days: o.days });
+}

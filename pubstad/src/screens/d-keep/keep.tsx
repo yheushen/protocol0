@@ -152,7 +152,7 @@ export function Keep(p: GroupScreenProps) {
             }}
           />
         ) : mode === 'con' && page.id === 'constitution' ? (
-          <ConstitutionForm act={p.act} v={v} onCancel={() => setMode('view')} onDone={() => setMode('view')} />
+          <ConstitutionForm act={p.act} v={v} real={!p.data.example} onCancel={() => setMode('view')} onDone={() => setMode('view')} />
         ) : page.id === 'list' ? (
           <ListPage {...p} page={page} setErr={setErr} onEdit={body ? () => setMode('edit') : undefined} />
         ) : (

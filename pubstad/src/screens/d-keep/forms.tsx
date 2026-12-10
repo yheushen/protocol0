@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import type { BodyRef, GroupView, PageView, Settings, Threshold } from 'protocol0';
 import type { Action, ActResult } from '../../shared/api';
-import { words } from '../../words/en';
+import { constitutionText, words } from '../../words/en';
 import { Button } from '../../parts';
 import { MORE_THAN_HALF, activeMembers, groupSize, myGroupId, needed } from './util';
 
@@ -171,7 +171,7 @@ export function settingsRows(v: GroupView): [string, string][] {
   ];
 }
 
-export function ConstitutionForm(p: { act: Act; v: GroupView; onDone: () => void; onCancel: () => void }) {
+export function ConstitutionForm(p: { act: Act; v: GroupView; real: boolean; onDone: () => void; onCancel: () => void }) {
   const W = words.keep.con;
   const s = p.v.settings;
   const [picks, setPicks] = useState<Record<string, Choice>>(() => Object.fromEntries(NUMBER_KEYS.map((k) => [k, choiceOf(s[k])])));
@@ -189,7 +189,14 @@ export function ConstitutionForm(p: { act: Act; v: GroupView; onDone: () => void
     if (list.join(',') !== s.relays.join(',')) settings.relays = list;
     if (version.trim() !== s.protocol.version || code.trim() !== s.protocol.code) settings.protocol = { version: version.trim(), code: code.trim() };
     if (Object.keys(settings).length === 0) return setErr(W.nothing);
-    void run({ type: 'propose', change: { type: 'constitution', settings }, title: W.title, body: p.v.community ? { type: 'community' } : { type: 'group', id: p.v.groups[0]?.id } });
+    // In a real group a change of a number also sends the text, rewritten with the new numbers. Example groups keep their text.
+    const numberChanged = NUMBER_KEYS.some((k) => k in settings);
+    const n = { ...s, ...settings };
+    const text =
+      p.real && !p.v.community && numberChanged
+        ? constitutionText({ rulePage: n.rulePage, constitution: n.constitution, memberList: n.memberList, hidePost: n.hidePost, days: n.proposalDays })
+        : undefined;
+    void run({ type: 'propose', change: { type: 'constitution', settings, ...(text ? { text } : {}) }, title: W.title, body: p.v.community ? { type: 'community' } : { type: 'group', id: p.v.groups[0]?.id } });
   };
 
   return (

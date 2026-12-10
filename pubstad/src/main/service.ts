@@ -452,7 +452,7 @@ export class Service {
   startGroup(input: StartGroupInput): { id: string; status: AppStatus } {
     if (!this.key || !this.me) throw new Error('make a key first');
     const t: Threshold = input.threshold === 'half' ? MORE_THAN_HALF : input.threshold === 'two' ? TWO_OF_THREE : EVERYONE;
-    const kit = startSetup();
+    const kit = startSetup(t);
     // The relay addresses go into the constitution of the group.
     const relays = normalizeRelays(input.relays ?? []);
     const copy = Copy.start({

@@ -2,15 +2,16 @@
 // Since run 10 there is no kit to pick: every new group starts with what the Talk kit and the Keep kit gave
 // together, the sub chats General and Newcomers (open to guests) and the page Our list.
 // Groups made before keep the kit written in their first entry.
-import { words } from '../words/en';
+import type { Threshold } from 'protocol0';
+import { constitutionText, words } from '../words/en';
 
-export function startSetup() {
+/** The first constitution names the number the group starts with, for every kind of change. */
+export function startSetup(t: Threshold, days = 14) {
   const w = words.kits;
-  const choice = 'more than half of the members';
   return {
     subchats: [{ id: 'general', name: w.general }, { id: 'newcomers', name: w.newcomers, guests: true }],
     pages: [{ id: 'list', name: w.keepPage, content: w.keepPageText }],
-    constitution: w.constitution(choice),
+    constitution: constitutionText({ rulePage: t, constitution: t, memberList: t, hidePost: t, days }),
     rules: w.rules,
   };
 }
