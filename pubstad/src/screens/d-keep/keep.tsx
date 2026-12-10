@@ -499,6 +499,8 @@ function ListPage(p: GroupScreenProps & { page: PageView; setErr: (e: string | n
   };
 
   const plain = parsePage(page.content).find((b) => b.type === 'text');
+  // A real group (no example) shows every plain line of the page in order, above the rows of its table.
+  const lines = parsePage(page.content).flatMap((b) => (b.type === 'text' ? [b.text] : []));
   return (
     <div data-testid="pg.list">
       <div className="dk-caption">
@@ -507,7 +509,14 @@ function ListPage(p: GroupScreenProps & { page: PageView; setErr: (e: string | n
       </div>
       <div className="dk-title">{W.list.heading}</div>
       <div className="dk-box" style={{ padding: '6px 12px' }}>
-        {rows.length === 0 && <div className="dk-line">{plain && plain.type === 'text' ? plain.text : W.list.none}</div>}
+        {data.example && rows.length === 0 && <div className="dk-line">{plain && plain.type === 'text' ? plain.text : W.list.none}</div>}
+        {!data.example && lines.length === 0 && rows.length === 0 && <div className="dk-line" data-testid="sc.none">{W.list.none}</div>}
+        {!data.example &&
+          lines.map((line, i) => (
+            <div key={i} className="dk-line" data-testid="sc.lines-item">
+              {line}
+            </div>
+          ))}
         {rows.map((r) => {
           const meta = r[2] ?? '';
           const off = /^taken off/i.test(meta);

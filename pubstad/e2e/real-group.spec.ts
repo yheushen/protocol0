@@ -101,3 +101,36 @@ test('Run 13 fix 2: in a real group New sub chat asks for a name, and a member o
     await app.close();
   }
 });
+
+test('Run 13 fix 3: in a real group Our list shows every plain line in order, and the rows of its table', async () => {
+  const { app, page } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    const id = await startAlone(page, 'Field test');
+
+    // A version with 2 plain lines, decided 1 of 1, shows both lines in order.
+    const two = await bridge<ActResult>(page, 'act', id, { type: 'propose', change: { type: 'page', page: 'list', content: 'test line 1\ntest line 2' }, title: 'Two lines on the list' });
+    expect(two.ok).toBe(true);
+    await t('tab-keep').click();
+    await t('kp.list').click();
+    await expect(t('pg.list')).toBeVisible();
+    await expect(t('sc.lines-item')).toHaveText(['test line 1', 'test line 2']);
+    await expect(t('pg.list')).not.toContainText('Nothing is on the list yet.');
+
+    // A version with plain lines and a table shows the lines and the rows.
+    const both = await bridge<ActResult>(page, 'act', id, {
+      type: 'propose',
+      change: { type: 'page', page: 'list', content: 'First line\n| Item | Who | Note |\n| Tent | Ana | needs a pole |\nLast line' },
+      title: 'Lines and a table on the list',
+    });
+    expect(both.ok).toBe(true);
+    await t('tab-talk').click();
+    await t('tab-keep').click();
+    await t('kp.list').click();
+    await expect(t('sc.lines-item')).toHaveText(['First line', 'Last line']);
+    await expect(t('sc.rows-item')).toHaveCount(1);
+    await expect(t('sc.rows-item')).toContainText('Tent');
+  } finally {
+    await app.close();
+  }
+});
