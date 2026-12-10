@@ -2,7 +2,8 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
+import { ready, Copy, FolderStore, newKeyPair, publicOf } from 'protocol0';
 import { launch, withExamples } from './launch';
 
 const CHECKS = resolve(__dirname, 'checks');
@@ -133,6 +134,43 @@ test('Flood Relief Network Record shows 7 entries, the 4 tests refuse, and the H
     await page.getByTestId('hp.trySign').click();
     await expect(page.getByTestId('hp.refused')).toContainText(/Refused by (\d+) of \1 copies\. The helper has no signature/, { timeout: 60_000 });
     await looks(page, 'helper refused');
+  } finally {
+    await app.close();
+  }
+});
+
+test('Run 10 item 6: Record marks a refused entry with its reason, in the table and in the chain', async () => {
+  const { app, page, dirs } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    await t('make-key').click();
+    // Mo and Nia start a group in the shared folder of this computer, and invite the user
+    await ready();
+    const clock = { now: () => Date.now() };
+    const mo = newKeyPair();
+    const founder = Copy.start({ key: mo, me: { name: 'Mo' }, name: 'Garden', clock, founders: [{ name: 'Nia', key: publicOf(newKeyPair()) }], subchats: [{ id: 'general', name: 'General' }] });
+    const { code } = founder.invite();
+    const folder = new FolderStore(join(dirs.home, 'records'));
+    folder.save(founder);
+    await t('start.join').click();
+    await t('j.code').fill(code);
+    await t('j.join').click();
+    await expect(t('j.done')).toBeVisible({ timeout: 30_000 });
+    founder.receive((await folder.pull(founder.id, 0)).items);
+    // a key that is on no member list writes an entry: every copy refuses it
+    founder.forceWrite({ kind: 'post', subchat: 'general' }, { key: newKeyPair(), text: 'I am not a member.' });
+    folder.save(founder);
+    await t('nav.groups').click();
+    await t('g.extra-item').click();
+    await t('tab-record').click();
+    await expect(t('entries-refused')).toHaveCount(1, { timeout: 30_000 });
+    await expect(t('entries-refused')).toHaveText('Refused');
+    await expect(t('entries-why')).toHaveText(/^This copy refused this entry because .+\.$/);
+    await expect(page.locator('[data-testid="entries-item"][data-refused="yes"]')).toHaveCount(1);
+    await expect(t('chain-refused')).toHaveCount(1);
+    await expect(t('chain-why')).toHaveText(/^This copy refused this entry because .+\.$/);
+    await expect(t('rv.checked')).toContainText('It refused 1 entry');
+    if (process.env.RUN10_SHOTS) await page.screenshot({ path: resolve(__dirname, '..', '..', 'docs', 'build-run-10', 'screens', '6.png') });
   } finally {
     await app.close();
   }

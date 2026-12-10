@@ -1098,6 +1098,9 @@ export const words = {
       'helper draft': L('Helper draft'),
       sealed: L('Sealed entry'),
     } as Record<string, string>,
+    // a refused entry in the table and the chain of the newest entries
+    refusedMark: L('Refused'),
+    refusedWhy: (reason: string) => `This copy refused this entry because ${reason.replace(/[.\s]+$/, '')}.`,
     checksHead: L('Every copy checks every entry'),
     checked: (checked: number, refused: number) =>
       `This copy checked ${n(checked)} entries. It refused ${n(refused)} ${refused === 1 ? 'entry' : 'entries'} and kept the rest.`,

@@ -97,12 +97,15 @@ interface Row {
   code: string;
   prev: string;
   mine: boolean;
+  /** The reason in plain words when this copy refused the entry. */
+  refused: string | null;
 }
 
 function newestRows(v: GroupView, myId: string | null, count: number): Row[] {
   const me = v.members.find((m) => m.id === myId)?.name;
   const effect = effectAt(v);
   const targets = signatureTargets(v);
+  const why = new Map(v.refused.map((r) => [r.code, r.reason]));
   return v.entries
     .slice(-count)
     .reverse()
@@ -116,6 +119,7 @@ function newestRows(v: GroupView, myId: string | null, count: number): Row[] {
         code: fmt.short(e.code),
         prev: e.prev[0] ? fmt.short(e.prev[0]) : '',
         mine,
+        refused: !e.accepted || why.has(e.code) ? w.refusedWhy(e.reason ?? why.get(e.code) ?? '') : null,
       };
     });
 }
@@ -176,8 +180,26 @@ function Newest(p: GroupScreenProps) {
   const refused = view.refused.length;
   // The tint of the user's rows sits in the cell, so it fills the row.
   const cell = (r: Row, x: React.ReactNode) => (
-    <div style={{ margin: '0 -10px', padding: '0 10px', height: 41, lineHeight: '41px', background: r.mine ? 'var(--red-tint)' : undefined }}>{x}</div>
+    <div
+      style={
+        r.refused
+          ? { margin: '0 -10px', padding: '6px 10px', minHeight: 41, lineHeight: '20px', background: 'var(--refused)' }
+          : { margin: '0 -10px', padding: '0 10px', height: 41, lineHeight: '41px', background: r.mine ? 'var(--red-tint)' : undefined }
+      }
+    >
+      {x}
+    </div>
   );
+  // A refused entry carries a mark and its reason under what it is.
+  const what = (r: Row) =>
+    r.refused ? (
+      <>
+        <span className="er-mark" data-testid="entries-refused">{w.refusedMark}</span> {r.what}
+        <div className="er-why" data-testid="entries-why">{r.refused}</div>
+      </>
+    ) : (
+      r.what
+    );
   return (
     <div className="col" style={{ gap: 14 }} data-testid="rv.newestBox">
       {rows.length === 0 ? (
@@ -187,9 +209,11 @@ function Newest(p: GroupScreenProps) {
           <div className="er-chain" data-testid="chain">
             {chain.map((c, i) => (
               <div key={c.e.code} className="er-chain-cell">
-                <div className={'er-chain-item' + (i === chain.length - 1 ? ' last' : '')} data-testid="chain-item">
+                <div className={'er-chain-item' + (i === chain.length - 1 ? ' last' : '') + (c.refused ? ' refused' : '')} data-testid="chain-item" data-refused={c.refused ? 'yes' : 'no'}>
+                  {c.refused && <span className="er-mark" data-testid="chain-refused">{w.refusedMark}</span>}
                   <div>{c.what}</div>
                   <div className="mono er-chain-code">{c.code}</div>
+                  {c.refused && <div className="er-why" data-testid="chain-why">{c.refused}</div>}
                 </div>
                 {i < chain.length - 1 && <div className="er-chain-link" />}
               </div>
@@ -199,7 +223,7 @@ function Newest(p: GroupScreenProps) {
             testId="entries"
             columns={[
               { head: w.columns.no, width: 80, cell: (r: Row) => cell(r, r.no) },
-              { head: w.columns.what, cell: (r: Row) => cell(r, r.what) },
+              { head: w.columns.what, cell: (r: Row) => cell(r, what(r)) },
               { head: w.columns.by, width: 160, cell: (r: Row) => cell(r, r.by) },
               { head: w.columns.code, width: 110, cell: (r: Row) => cell(r, <Code>{r.code}</Code>) },
               { head: w.columns.builds, width: 120, cell: (r: Row) => cell(r, <Code>{r.prev}</Code>) },
@@ -207,7 +231,7 @@ function Newest(p: GroupScreenProps) {
             rows={rows}
             rowKey={(r) => r.e.code}
             rowTestId="entries-item"
-            rowProps={(r) => ({ 'data-no': String(r.e.number), 'data-mine': r.mine ? 'yes' : 'no' })}
+            rowProps={(r) => ({ 'data-no': String(r.e.number), 'data-mine': r.mine ? 'yes' : 'no', 'data-refused': r.refused ? 'yes' : 'no' })}
           />
         </>
       )}
