@@ -9,12 +9,13 @@ import { ready, Copy, FolderStore, newKeyPair } from 'protocol0';
 
 const root = resolve(import.meta.dirname, '..', '..');
 const cli = resolve(import.meta.dirname, '..', 'src', 'cli.ts');
-const tsx = resolve(root, 'node_modules', '.bin', 'tsx');
+// tsx runs through Node itself, so it starts on Windows too (where .bin/tsx is a .cmd file).
+const tsx = resolve(root, 'node_modules', 'tsx', 'dist', 'cli.mjs');
 
 test('Pubstad shows the post of tiny-example and refuses its cheat', async () => {
   const base = mkdtempSync(join(tmpdir(), 'tiny-'));
   const env = { ...process.env, PUBSTAD_DATA: join(base, 'pubstad'), PROTOCOL0_HOME: join(base, 'protocol0'), PUBSTAD_KEYSTORE: join(base, 'pubstad', 'keys.json'), PUBSTAD_TEST_INACTIVE: '1', TINY_EXAMPLE_HOME: join(base, 'tiny') };
-  const tiny = (...args: string[]) => execFileSync(tsx, [cli, ...args], { env, encoding: 'utf8' }).trim();
+  const tiny = (...args: string[]) => execFileSync(process.execPath, [tsx, cli, ...args], { env, encoding: 'utf8' }).trim();
   const app = await electron.launch({ args: [resolve(root, 'pubstad', 'out', 'main', 'main.cjs')], env });
   const page = await app.firstWindow();
   const t = (id: string) => page.getByTestId(id).first();

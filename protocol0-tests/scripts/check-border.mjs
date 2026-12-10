@@ -2,7 +2,7 @@
 // Fails when protocol0 uses code from another folder, or when another folder
 // reaches into protocol0 past its package entry.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative, resolve, dirname } from 'node:path';
+import { join, relative, resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = process.argv[2] ? resolve(process.argv[2]) : resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -26,6 +26,9 @@ function files(dir) {
 const problems = [];
 let checked = 0;
 const p0 = join(root, 'protocol0');
+// Paths are compared with forward slashes, so the check is the same on Windows (backslashes) and elsewhere.
+const slash = (p) => p.split(sep).join('/');
+const p0s = slash(p0);
 const p0Pkg = JSON.parse(readFileSync(join(p0, 'package.json'), 'utf8'));
 const p0Deps = new Set(Object.keys({ ...(p0Pkg.dependencies ?? {}), ...(p0Pkg.devDependencies ?? {}) }));
 const workspacePkgs = new Set(['protocol0-tests', 'pubstad', 'tiny-example', 'relay', 'pubstad-workspace']);
@@ -47,8 +50,8 @@ for (const folder of FOLDERS) {
       const where = relative(root, file);
       if (folder === 'protocol0') {
         if (spec.startsWith('.')) {
-          const target = resolve(dirname(file), spec);
-          if (!target.startsWith(p0 + '/')) problems.push(`${where}: protocol0 uses code from outside its folder: ${spec}`);
+          const target = slash(resolve(dirname(file), spec));
+          if (!target.startsWith(p0s + '/')) problems.push(`${where}: protocol0 uses code from outside its folder: ${spec}`);
         } else if (!spec.startsWith('node:')) {
           const pkg = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0];
           if (workspacePkgs.has(pkg)) problems.push(`${where}: protocol0 uses another folder of this project: ${spec}`);
@@ -57,8 +60,8 @@ for (const folder of FOLDERS) {
       } else {
         if (spec.startsWith('protocol0/')) problems.push(`${where}: reaches into protocol0 past its entry: ${spec}`);
         if (spec.startsWith('.')) {
-          const target = resolve(dirname(file), spec);
-          if (target === p0 || target.startsWith(p0 + '/')) problems.push(`${where}: reaches into the protocol0 folder by path: ${spec}`);
+          const target = slash(resolve(dirname(file), spec));
+          if (target === p0s || target.startsWith(p0s + '/')) problems.push(`${where}: reaches into the protocol0 folder by path: ${spec}`);
         }
       }
     }
