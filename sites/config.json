@@ -7,8 +7,8 @@
   "releases": {
     "mac": "https://github.com/yheushen/protocol0/releases/download/v0.1.1/Pubstad-0.1.1-mac.zip",
     "windows": "https://github.com/yheushen/protocol0/releases/download/v0.1.1/Pubstad-Setup-0.1.1.exe",
-    "macSha256": "6c7b4c44131f3cf117c754124ba01415be3fd52730a1e15e5082bf16cb755ffb",
-    "windowsSha256": "a47312d04751d9ba7a1ff728066b93b0c7f04d9fa2b30102a8ad214dd67582ee"
+    "macSha256": "937d6c0e51849e394085120b720d616c99fa4680d4c1c82ddede2ea4e053d1f3",
+    "windowsSha256": "3ffac71d8640c1cf5f6d1635bb41e9eebebe81f570f4562bdf6868ff3a03ea33"
   },
   "github": "https://github.com/yheushen/protocol0",
   "npm": "https://www.npmjs.com/package/protocol0",
