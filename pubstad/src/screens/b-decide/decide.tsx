@@ -9,6 +9,7 @@ import { MemberTile } from '../../shell/Mark';
 import { words } from '../../words/en';
 import type { Props } from './index';
 import { BigSquares } from './squares';
+import { constitutionBefore, pageBefore, settingLines } from './changes';
 import { HeadAction, countOf, isNet, isNetwork, myTownOf, townCells, townCount, townsOf, TownSquares, TOWN_BLOCK } from './network';
 import { Plus } from 'lucide-react';
 import {
@@ -148,6 +149,10 @@ export function Decide({ data, route, act, nav }: Props) {
                   : c.type === 'team.create' || c.type === 'team.members'
                     ? W.changes.team
                     : W.changes.other(c.type);
+  // what the change would change: the text of a page or of the constitution, and each setting before and after
+  const proposedText = c.type === 'page' ? c.content : c.type === 'constitution' && c.text !== undefined ? c.text : null;
+  const beforeText = c.type === 'page' ? pageBefore(v, cur) : c.type === 'constitution' ? constitutionBefore(v, cur) : null;
+  const settingRows = settingLines(v, data.startSettings ?? null, cur);
   const rule = v.settings.rulePage;
   const ruleLine = !net && !team && !isObj && c.type === 'page' && rule.kind === 'at-least' && rule.num < rule.den ? ` ${W.whoRule({ num: rule.num, den: rule.den, people: people.people, body: people.body })}` : '';
   const whoText = net ? (isObj ? W.whoObjectionNet(cur.size) : W.whoNet(cur.size)) : isObj ? W.whoObjection({ size: cur.size, people: people.people }) : team ? W.whoTeam({ size: cur.size, team: team.name }) : W.whoGroup({ size: cur.size, people: people.people });
@@ -319,6 +324,27 @@ export function Decide({ data, route, act, nav }: Props) {
           <div className="b-block">
             <div className="b-block-head">{W.changesHead}</div>
             <div data-testid="d.changes">{changes}</div>
+            {settingRows.length > 0 && (
+              <ul className="b-settings" data-testid="d.settings">
+                {settingRows.map((x) => (
+                  <li key={x} data-testid="d.settings-item">{x}</li>
+                ))}
+              </ul>
+            )}
+            {proposedText !== null && (
+              <div className="b-texts">
+                {beforeText !== null && (
+                  <div className="b-text">
+                    <div className="b-text-head">{W.what.before}</div>
+                    <div className="b-text-box" data-testid="d.textBefore">{beforeText}</div>
+                  </div>
+                )}
+                <div className="b-text">
+                  <div className="b-text-head">{beforeText !== null ? W.what.after : W.what.proposed}</div>
+                  <div className="b-text-box" data-testid="d.textAfter">{proposedText || W.what.empty}</div>
+                </div>
+              </div>
+            )}
           </div>
           {reason && (
             <div className="b-block">

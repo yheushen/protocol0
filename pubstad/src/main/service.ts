@@ -22,6 +22,7 @@ import {
   type Transport,
   type Threshold,
   type GroupView,
+  type Settings,
 } from 'protocol0';
 import { entropyToMnemonic, mnemonicToEntropy, validateMnemonic } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english.js';
@@ -356,7 +357,26 @@ export class Service {
       example,
       exampleMembers: !!example,
       myId: view.me.id,
+      startSettings: this.startSettings(c, view),
     };
+  }
+
+  /** The settings written in the first entry of a group, read once. Null when this copy cannot open it. */
+  private startCache = new Map<string, Settings>();
+  private startSettings(c: Copy, view: GroupView): Settings | null {
+    const known = this.startCache.get(c.id);
+    if (known) return known;
+    const first = view.entries.find((e) => e.prev.length === 0);
+    const text = first ? c.read(first.code) : null;
+    if (!text) return null;
+    try {
+      const s = (JSON.parse(text) as { settings?: Settings }).settings;
+      if (!s) return null;
+      this.startCache.set(c.id, s);
+      return s;
+    } catch {
+      return null;
+    }
   }
 
   act(id: string, action: Action): ActResult {

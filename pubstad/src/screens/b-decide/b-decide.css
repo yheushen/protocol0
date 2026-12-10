@@ -160,3 +160,13 @@
 .nw-legend { flex-direction: column; gap: 2px; margin-top: 10px; }
 .b-mrow-town { flex: 1 1 auto; min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .b-mrow-role { flex: 0 0 180px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* what a change would change: each setting before and after, and the text of a page before and after */
+.b-settings { margin: 8px 0 0; padding-left: 18px; }
+.b-settings li { margin: 2px 0; }
+.b-texts { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.b-text { flex: 1 1 0; min-width: 0; }
+.b-text-head { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.b-text-box { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 140px; overflow: auto; padding: 8px 10px; border: 1px solid var(--line-soft); border-radius: 6px; background: #fafafa; font-size: 13px; }
+/* the detail scrolls when a change shows its text, and a thin bar keeps the 2 buttons side by side at the same width */
+.b-detail::-webkit-scrollbar { width: 6px; }
+.b-detail::-webkit-scrollbar-thumb { background: var(--line-soft); border-radius: 3px; }

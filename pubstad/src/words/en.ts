@@ -500,6 +500,38 @@ export const words = {
         objectionNet: (o: { no: number; needed: number; done: boolean }) =>
           o.done ? `It undoes network decision ${n(o.no)} because ${n(o.needed)} towns signed it.` : `It stops or undoes network decision ${n(o.no)} when ${n(o.needed)} towns sign it.`,
       },
+      // what a page or constitution change would change, shown before anyone signs
+      what: {
+        proposed: L('Proposed text'),
+        before: L('Before'),
+        after: L('After'),
+        empty: 'The proposed text of this page is empty.',
+        // 1 line of a list, in the form of the example "A rule or a page. More than half before, 2 of every 3 after."
+        line: L((label: string, before: string | null, after: string) =>
+          before === null ? `${label}. It becomes ${after} after this decision.` : `${label}. ${before} before, ${after} after.`),
+        label: {
+          rulePage: L('A rule or a page'),
+          constitution: L('The constitution'),
+          memberList: L('The member list'),
+          hidePost: L('Hiding a post or pausing a member'),
+          subchats: L('Who opens a sub chat'),
+          proposalDays: L('A proposal lasts'),
+          guests: L('Guests'),
+          relays: L('Relays'),
+          protocol: L('Runs protocol0'),
+          helperPages: L('Pages open to the helper'),
+        } as Record<string, string>,
+        half: L('More than half'),
+        two: L('2 of every 3'),
+        all: L('Everyone'),
+        custom: L((num: number, den: number) => `${n(num)} of every ${n(den)}`),
+        days: L((d: number) => `${n(d)} days`),
+        none: L('none'),
+        runs: L((version: string, code: string) => `version ${version} with code ${code}`),
+        subchatsAny: L('any member'),
+        subchatsDecision: L('a decision'),
+        guestsValue: L((posts: number, open: boolean) => `${n(posts)} posts a day and ${open ? 'open sub chats only' : 'the whole group'}`),
+      },
       done: {
         page: (name: string) => `The page ${name} has changed in the record.`,
         constitution: 'The constitution of the group has changed.',

@@ -1,6 +1,6 @@
 // The typed bridge between the window and the main process.
 // The window never runs protocol0 itself; it asks the main process through these calls.
-import type { GroupView, Change, BodyRef } from 'protocol0';
+import type { GroupView, Change, BodyRef, Settings } from 'protocol0';
 
 export interface Computer {
   label: string;
@@ -54,6 +54,8 @@ export interface GroupData {
   exampleMembers: boolean;
   /** The member id of the user in this group. */
   myId: string | null;
+  /** The settings of the first entry, so a constitution change shows its values before and after. Null when not known. */
+  startSettings: Settings | null;
 }
 
 export interface AttackLine {

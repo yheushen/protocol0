@@ -341,3 +341,64 @@ test('real-use controls in a group you start alone', async () => {
     await app.close();
   }
 });
+
+/** Run 10: a screenshot for the report, saved only when RUN10_SHOTS is set. */
+async function shot(page: Page, name: string) {
+  if (process.env.RUN10_SHOTS) await page.screenshot({ path: resolve(__dirname, '..', '..', 'docs', 'build-run-10', 'screens', name) });
+}
+
+test('Run 10 item 1: a decision shows the text and the settings it changes, before and after', async () => {
+  test.setTimeout(240_000);
+  const { app, page } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    // an example group: network decision 9 is open and changes the page Relief fund
+    await withExamples(page);
+    await t('side.group.flood').click();
+    await t('tab-decide').click();
+    await expect(t('d.title')).toHaveText('Send the next $40,000 from the relief fund to Hill End where the river broke its bank');
+    await expect(t('d.changes')).toHaveText('It changes the page Relief fund. It changes no member.');
+    await expect(t('d.textBefore')).toContainText('| 3 October | 2 boats shared with Old Quay |');
+    await expect(t('d.textAfter')).toContainText('Hill End');
+    await expect(t('d.textAfter')).not.toBeEmpty();
+    await t('d.textAfter').scrollIntoViewIfNeeded();
+    // the new row sits at the end of the page, so both boxes show their end
+    await page.evaluate(() => document.querySelectorAll('.b-text-box').forEach((b) => (b.scrollTop = b.scrollHeight)));
+    await shot(page, '1.png');
+
+    // a group of your own, 1 of 1: a new rule book and a new number pass at once
+    const id = await page.evaluate(async () => {
+      const r = await (window as unknown as { pubstad: { invoke: (n: string, ...a: unknown[]) => Promise<{ id: string }> } }).pubstad.invoke('startGroup', {
+        name: 'Solo',
+        kit: 'decide',
+        threshold: 'half',
+        inside: false,
+      });
+      return r.id;
+    });
+    await t('nav.groups').click();
+    await t(`open-group-${id}`).click();
+    await t('tab-keep').click();
+    await t('kp.rules').click();
+    await t('pg.edit').click();
+    await t('pg.content').fill('| No. | Text | By |\n| 1 | Be kind to each other. | Set by decision 1 |');
+    await t('pg.propose').click();
+    await expect(t('rules.caption')).toContainText('This is version 2.');
+    await t('kp.constitution').click();
+    await t('con.edit').click();
+    await t('con.rulePage').selectOption('two');
+    await t('con.propose').click();
+    await expect(t('pg.constitution')).toContainText('2 of every 3 (1 of 1)');
+
+    await t('tab-decide').click();
+    await t('dl.decided').click();
+    await page.getByTestId('dl.item').filter({ hasText: 'Change the constitution' }).click();
+    await expect(t('d.settings-item')).toHaveText(['A rule or a page. More than half before, 2 of every 3 after.']);
+    await page.getByTestId('dl.item').filter({ hasNotText: 'Change the constitution' }).first().click();
+    await expect(t('d.textAfter')).toHaveText('| No. | Text | By |\n| 1 | Be kind to each other. | Set by decision 1 |');
+    await expect(t('d.textBefore')).toBeVisible();
+    await expect(t('d.textBefore')).not.toHaveText('| No. | Text | By |\n| 1 | Be kind to each other. | Set by decision 1 |');
+  } finally {
+    await app.close();
+  }
+});
