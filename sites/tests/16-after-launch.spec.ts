@@ -2,22 +2,31 @@
 // - Fix 1: protocol0.org says that version 0.1.0 of the package is on npm, in the part "Start building on protocol0" and
 //   in the quickstart. No page says any more that the package, the code or the first release comes later.
 // - Fix 2: the download page of pubstad.com says that version 0.1 is free for Mac and that the Windows version comes soon.
+//   Run 11 (11 December 2026): Pubstad 0.1.1 is released for Mac and Windows, so the page now says that version 0.1 is
+//   free for Mac and Windows, both cards show the code of their file, and no page says that Windows comes soon.
 // - Fix 3: at 390 and 320 on pubstad.com, and in part 1 of protocol0.org, the Reddit logo stands alone for its name and
 //   the Yahoo logo is followed by the word "Groups", then the dates. No "Reddit," stands next to the Reddit logo.
 // - Fix 4: at 390 and 320 the still picture at the top of pubstad.com shows the decision card in full with no faded area:
 //   no dimmed element is visible inside the still, and the still is no taller than its card plus 48px. The caption and
 //   the 2 buttons stay.
 import { test, expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { PORTS, sitePages } from './lib/pages.ts';
+
+const config = JSON.parse(readFileSync(new URL('../config.json', import.meta.url), 'utf8'));
 
 const P0 = `http://127.0.0.1:${PORTS['protocol0.org']}`;
 const PS = `http://127.0.0.1:${PORTS['pubstad.com']}`;
 const NPM = 'Version 0.1.0 of the package is on npm.';
-const DOWNLOAD = 'Version 0.1 is free for Mac and the Windows version comes soon. Your communities and your key stay on your own computer.';
+const DOWNLOAD = 'Version 0.1 is free for Mac and Windows. Your communities and your key stay on your own computer.';
+const MAC = 'https://github.com/yheushen/protocol0/releases/download/v0.1.1/Pubstad-0.1.1-mac.zip';
+const WINDOWS = 'https://github.com/yheushen/protocol0/releases/download/v0.1.1/Pubstad-Setup-0.1.1.exe';
 // Sentences that the launch made false. No page of either site may show them.
 const GONE = [
   'goes on npm when',
-  'free for Mac and Windows',
+  // run 11: true since Pubstad 0.1.1 is released for Windows, so it left this list, and "comes soon" joined it
+  'Windows comes soon',
+  'Windows version comes soon',
   'Once the code is published',
   'come with the first release',
   'Comes with the first release',
@@ -69,16 +78,17 @@ test('fixes 1 and 2: no page of either site shows a sentence that the launch mad
 
 // ----- Fix 2
 for (const width of [1440, 390, 320]) {
-  test(`fix 2: the download page of pubstad.com says that the Windows version comes soon at ${width}`, async ({ page }) => {
+  test(`fix 2: the download page of pubstad.com says that version 0.1 is free for Mac and Windows at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${PS}/download/`);
     const lead = page.locator('.dl-hero .lead');
     await expect(lead).toBeVisible();
     expect(await words(page, '.dl-hero .lead')).toBe(DOWNLOAD);
-    // The Mac card shows its code, and the Windows card says when its code comes.
-    const later = await page.locator('.dl-later').allInnerTexts();
-    expect(later.map((t) => t.replace(/\s+/g, ' ').trim())).toEqual(['Comes when this file is released']);
-    expect(await words(page, '.dl-check')).toContain('Each card shows the code of its file once that file is released.');
+    // Both cards link to their file of release 0.1.1 and show its code. No card says that its code comes later.
+    await expect(page.locator('.dl-later')).toHaveCount(0);
+    expect(await page.locator('.dl-sha').allInnerTexts()).toEqual([config.releases.macSha256, config.releases.windowsSha256]);
+    expect(await page.locator('.dl-card a.dl-btn').evaluateAll((a) => a.map((x) => x.getAttribute('href')))).toEqual([MAC, WINDOWS]);
+    expect(await words(page, '.dl-check')).not.toContain('Each card shows the code of its file once that file is released.');
   });
 }
 
@@ -223,7 +233,8 @@ for (const width of [390, 320]) {
     expect(still.bar.top, 'the caption sits under the still').toBeGreaterThanOrEqual(still.screen.bottom - 0.5);
     expect(still.bar.text).toContain('Nothing passes until enough members sign');
     expect(still.bar.text).toContain("7 of the 12 moderators signed so the team's own rule decides the pause.");
-    expect(still.buttons.map((b) => b.text)).toEqual(['Download for Mac', 'Windows comes soon']);
+    // run 11: Windows is released, so the second button downloads it in place of the quiet "Windows comes soon"
+    expect(still.buttons.map((b) => b.text)).toEqual(['Download for Mac', 'Download for Windows']);
     for (const b of still.buttons) expect(b.top, `${b.text} sits under the caption`).toBeGreaterThan(still.bar.bottom);
   });
 }
