@@ -283,6 +283,8 @@ export const words = {
       note: 'Each code works only once so a copied code cannot let in a second person.',
       ask: L('Ask to join'),
       cancel: L('Cancel'),
+      // the pasted text had the code but no relay address, and no group answered
+      noRelay: 'This text has the code but no relay address. Paste the whole invite, with the address on the line under the code.',
       doneTitle: (name: string) => `You are a guest of ${name}`,
       done1: 'You can read the group now. You can post after 1 member lets you in.',
       done2: (members: number) => `You cannot sign until more than half of the ${n(members)} members sign you in.`,

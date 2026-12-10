@@ -5,7 +5,9 @@ import { words } from '../../words/en';
 import './outside.css';
 
 /** The words of an error, without the prefix that the bridge adds. */
-export const reason = (e: unknown) => words.shell.error(String(e instanceof Error ? e.message : e).replace(/^Error invoking remote method '[^']*': (Error: )?/, ''));
+/** The message of an error from the main process, without the words that Electron puts in front. */
+export const message = (e: unknown) => String(e instanceof Error ? e.message : e).replace(/^Error invoking remote method '[^']*': (Error: )?/, '');
+export const reason = (e: unknown) => words.shell.error(message(e));
 
 /** A button of the boards: 36 px high, with an icon in front when it has one. */
 export function Btn(p: {

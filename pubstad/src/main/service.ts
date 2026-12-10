@@ -481,6 +481,17 @@ export class Service {
     if (!read) throw new ProtocolError('no code was found in this text');
     const { code, relays } = read;
     const ts: Transport[] = [this.folder, ...relays.map((r) => new HttpRelay(r, 2000))];
+    try {
+      return await this.joinWith(code, relays, ts, name);
+    } catch (e) {
+      // Only the code was pasted, without the relay line under it, and the shared folder holds no such group.
+      if (relays.length === 0 && e instanceof ProtocolError && e.message === 'no group answers to this code') throw new ProtocolError(words.outside.join.noRelay);
+      throw e;
+    }
+  }
+
+  private async joinWith(code: string, relays: string[], ts: Transport[], name?: string): Promise<{ id: string; name: string; status: AppStatus }> {
+    if (!this.key || !this.me) throw new Error('make a key first');
     const isLink = /^[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$/.test(code);
     if (isLink) {
       const copies = await Copy.acceptLink({ code, key: this.key, label: 'This computer', transport: ts, clock });

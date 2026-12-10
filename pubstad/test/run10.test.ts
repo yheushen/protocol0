@@ -3,7 +3,8 @@
 import { it, expect, vi, beforeAll, afterAll } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { ready, TWO_OF_THREE } from 'protocol0';
+import { ready, TWO_OF_THREE, Copy, newKeyPair } from 'protocol0';
+import { words } from '../src/words/en';
 import type { StartGroupInput } from '../src/shared/api';
 import { pageBefore, settingLines } from '../src/screens/b-decide/changes';
 
@@ -48,3 +49,14 @@ it('Run 10 item 1: a constitution change lists each setting before and after, an
   expect(pageBefore(d.view, page)).toBe(d.view.pages.find((x) => x.id === 'rules')!.versions[0]!.content);
   expect(pageBefore(d.view, page)).not.toBe('Be kind.');
 });
+
+it('Run 10 item 3: a code pasted without its relay address gets a message that asks for the whole invite', async () => {
+  const svc = await freshService('item3');
+  // a real invite code of a group that no relay and no shared folder of this test holds
+  const ann = Copy.start({ key: newKeyPair(), me: { name: 'Ann' }, name: 'Bike club', subchats: [{ id: 'general', name: 'General' }] });
+  const { code } = ann.invite();
+  await expect(svc.join(code)).rejects.toThrow(words.outside.join.noRelay);
+  expect(words.outside.join.noRelay).toBe('This text has the code but no relay address. Paste the whole invite, with the address on the line under the code.');
+  // with a relay line the message stays as it was
+  await expect(svc.join(`${code}\nhttp://127.0.0.1:9`)).rejects.toThrow('no group answers to this code');
+}, 60_000);

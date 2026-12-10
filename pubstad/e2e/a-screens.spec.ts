@@ -408,3 +408,18 @@ test('Run 10 item 2: the example groups sit apart from your own groups, and the 
     await app.close();
   }
 });
+
+test('Run 10 item 3: a code pasted without the relay line under it gets its own message', async () => {
+  const { app, page } = await launch();
+  try {
+    await page.getByTestId('make-key').click();
+    await page.getByTestId('start.join').click();
+    // a code of the right form that no group answers to, with no relay address
+    await page.getByTestId('j.code').fill('bikeclub-AB12-CD34-EF56-GH78-JK90-LM12-NP34');
+    await page.getByTestId('j.join').click();
+    await expect(page.getByTestId('j.error')).toHaveText('This text has the code but no relay address. Paste the whole invite, with the address on the line under the code.', { timeout: 30_000 });
+    await shot(page, '3.png');
+  } finally {
+    await app.close();
+  }
+});

@@ -10,7 +10,7 @@ import { GroupMark, MemberTile } from '../../shell/Mark';
 import { Icon } from '../../shell/icons';
 import { SettingsPanel } from '../settings';
 import { Groups } from './groups';
-import { Btn, WordsBox, reason } from './bits';
+import { Btn, WordsBox, message, reason } from './bits';
 import './outside.css';
 
 export type Props = ScreenProps;
@@ -294,7 +294,8 @@ export function Join(p: Props) {
                     const d = await api.invoke('group', r.id);
                     setDone({ id: r.id, name: r.name, kit: d.kit, members: d.view.members.filter((m) => m.status === 'member' && !m.helper).length });
                   } catch (e) {
-                    setError(reason(e));
+                    // a code without its relay address gets its own message, in place of "Every copy refused this"
+                    setError(message(e) === w.noRelay ? w.noRelay : reason(e));
                   }
                   setBusy(false);
                 }}
