@@ -22,10 +22,10 @@ import {
   type KeyPair,
 } from './crypto.js';
 import { EntryStore, signEntry, type Entry, type Share, type UnsignedEntry } from './record.js';
-import { apply, currentVersion, defaultSettings, emptyState, groupsSigned, proposalNumbers, LINK_MINUTES, type Ctx, type Member, type S } from './state.js';
+import { apply, currentVersion, defaultSettings, emptyState, groupsSigned, proposalNumbers, rules02, LINK_MINUTES, type Ctx, type Member, type S } from './state.js';
 import { systemClock } from './clock.js';
 import { memberId } from './ids.js';
-import { PROTOCOL } from './version.js';
+import { VERSIONS } from './version.js';
 import { isAllowedThreshold } from './threshold.js';
 import type {
   BodyRef,
@@ -87,6 +87,18 @@ function asList(t: Transport | Transport[]): Transport[] {
   return Array.isArray(t) ? t : [t];
 }
 
+/** The versions a copy runs, as a list. With none named, every version this protocol0 runs. */
+function versionList(r: ProtocolVersion | readonly ProtocolVersion[] | undefined): readonly ProtocolVersion[] {
+  if (!r) return VERSIONS;
+  const list = (Array.isArray(r) ? r : [r]) as readonly ProtocolVersion[];
+  return list.length ? list : VERSIONS;
+}
+
+/** In words: the versions a copy runs, such as "0.1 and 0.2". */
+function versionWords(r: readonly ProtocolVersion[]): string {
+  return r.map((v) => v.version).join(' and ');
+}
+
 function slug(name: string): string {
   return (name.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 12) || 'group');
 }
@@ -130,17 +142,21 @@ export class Copy {
   private constructor(
     private readonly key: KeyPair,
     private readonly clock: Clock,
-    private readonly runs: ProtocolVersion,
-  ) {}
+    private readonly runs: readonly ProtocolVersion[],
+  ) {
+    this.ctx.runs = runs;
+  }
 
   // ----- making copies
 
   /** Starts a new group. The first entry is signed with the founder's key. */
   static start(o: StartOptions): Copy {
-    const runs = o.runs ?? PROTOCOL;
+    const runs = versionList(o.runs);
+    // A new group starts on the newest version this copy runs.
+    const startOn = runs[runs.length - 1]!;
     const clock = o.clock ?? systemClock();
-    const base = defaultSettings(runs);
-    const settings = { ...base, ...(o.settings ?? {}), protocol: { ...runs }, guests: { ...base.guests, ...(o.settings?.guests ?? {}) } };
+    const base = defaultSettings(startOn);
+    const settings = { ...base, ...(o.settings ?? {}), protocol: { ...startOn }, guests: { ...base.guests, ...(o.settings?.guests ?? {}) } };
     for (const k of ['rulePage', 'constitution', 'memberList', 'hidePost'] as const) {
       if (!isAllowedThreshold(settings[k])) throw new ProtocolError('protocol0 refuses a number at or below half');
     }
@@ -202,7 +218,7 @@ export class Copy {
 
   /** Loads a copy from entries, for example from disk or from another copy. */
   static load(o: LoadOptions): Copy {
-    const c = new Copy(o.key, o.clock ?? systemClock(), o.runs ?? PROTOCOL);
+    const c = new Copy(o.key, o.clock ?? systemClock(), versionList(o.runs));
     c.receive(o.items);
     return c;
   }
@@ -248,7 +264,7 @@ export class Copy {
   }
 
   private static async fetch(key: KeyPair, clock: Clock | undefined, note: Note, ts: Transport[]): Promise<Copy> {
-    const c = new Copy(key, clock ?? systemClock(), PROTOCOL);
+    const c = new Copy(key, clock ?? systemClock(), VERSIONS);
     c.note = note;
     c.id = note.record;
     for (const t of ts) {
@@ -529,6 +545,36 @@ export class Copy {
     return this.propose({ change: { type: 'object', target: o.target, reason: o.reason, forGuest: o.forGuest }, title: o.title ?? `Objection to: ${t.title}`, body });
   }
 
+  /** Proposes a new name for the group (version 0.2). It needs the number for the constitution. Returns its code. */
+  rename(o: { name: string; title?: string }): string {
+    this.needWrite();
+    this.need02();
+    const name = typeof o.name === 'string' ? o.name.trim() : '';
+    const n = [...name].length;
+    if (n < 1 || n > 60) throw new ProtocolError('a name has 1 to 60 characters');
+    return this.propose({ change: { type: 'group.rename', name }, title: o.title ?? `Rename the group to ${name}`, body: this.groupBody() });
+  }
+
+  /**
+   * Proposes to close the group (version 0.2). It needs the number for the constitution. Once it takes effect,
+   * every copy refuses every new entry except an objection to it and its signatures. Returns its code.
+   */
+  close(o: { title?: string } = {}): string {
+    this.needWrite();
+    this.need02();
+    if (this.s.closedBy) throw new ProtocolError('the group is closed already');
+    return this.propose({ change: { type: 'group.close' }, title: o.title ?? 'Close the group', body: this.groupBody() });
+  }
+
+  /** The body that decides about the whole record: the community in a community, else the group. */
+  private groupBody(): BodyRef {
+    return this.s.groups.length > 1 ? { type: 'community' } : { type: 'group' };
+  }
+
+  private need02(): void {
+    if (!rules02(this.s, this.ctx)) throw new ProtocolError(`this group runs protocol0 ${this.s.settings.protocol.version}; renaming and closing need protocol0 0.2`);
+  }
+
   /** Writes an invite with the public half of a one-time code. Returns the code. */
   invite(): { code: string } {
     this.needWrite();
@@ -564,7 +610,8 @@ export class Copy {
     const s = this.s;
     if (!s.started || this.sharing) return null;
     const me = s.keyIndex.get(this.myKey);
-    if (!me || me.role !== 'member' || s.members.get(me.who)?.status !== 'member' || !this.canWriteNow()) return null;
+    // A closed group takes no keys entry (P14), so nothing is shared while it is closed.
+    if (!me || me.role !== 'member' || s.members.get(me.who)?.status !== 'member' || !this.canWriteNow() || s.closedBy) return null;
     const pageKeys = [...s.pages.values()].map((p) => p.keyId).filter(Boolean);
     const want: { to: string; key: string }[] = [];
     for (const m of s.members.values()) {
@@ -846,13 +893,13 @@ export class Copy {
 
   private canWriteNow(): boolean {
     const p = this.s.settings.protocol;
-    return p.version === this.runs.version && p.code === this.runs.code;
+    return this.runs.some((r) => p.version === r.version && p.code === r.code);
   }
 
   private needWrite(): void {
     this.ensureState();
     if (!this.s.started) throw new ProtocolError('this copy cannot read the group yet');
-    if (!this.canWriteNow()) throw new ProtocolError(`this group runs protocol0 ${this.s.settings.protocol.version}, and this app runs ${this.runs.version}`);
+    if (!this.canWriteNow()) throw new ProtocolError(`this group runs protocol0 ${this.s.settings.protocol.version}, and this app runs ${versionWords(this.runs)}`);
   }
 
   private noteFor(): Note {
@@ -945,7 +992,7 @@ export class Copy {
     o: { seal?: string; att?: { seal: string; data: string }; shares?: Share[]; prev?: string[]; t?: number; key?: KeyPair; check: boolean },
   ): string {
     this.ensureState();
-    if (this.s.needNewKey && body.kind !== 'rekey' && !o.seal && !o.key && !this.signer && this.activeMember()) this.rekey();
+    if (this.s.needNewKey && !this.s.closedBy && body.kind !== 'rekey' && !o.seal && !o.key && !this.signer && this.activeMember()) this.rekey();
     const prev = o.prev ?? this.store.heads();
     const key = o.key ?? this.signer ?? this.key;
     let t = o.t ?? this.clock.now();
@@ -991,7 +1038,7 @@ async function findNote(code: string, ts: Transport[]): Promise<Note | null> {
   return null;
 }
 
-function buildView(s: S, now: number, myKey: string, runs: ProtocolVersion, noteName?: string): GroupView {
+function buildView(s: S, now: number, myKey: string, runs: readonly ProtocolVersion[], noteName?: string): GroupView {
   const me = s.keyIndex.get(myKey);
   let role: GroupView['me']['role'] = 'none';
   if (me) {
@@ -1001,7 +1048,7 @@ function buildView(s: S, now: number, myKey: string, runs: ProtocolVersion, note
       role = m.status === 'removed' ? 'removed' : m.status === 'left' ? 'left' : me.role === 'helper' ? 'helper' : 'member';
     }
   }
-  const canWrite = s.settings.protocol.version === runs.version && s.settings.protocol.code === runs.code;
+  const canWrite = runs.some((r) => s.settings.protocol.version === r.version && s.settings.protocol.code === r.code);
   const nameOf = (key: string) => {
     const r = s.keyIndex.get(key);
     if (!r) return key.slice(0, 6);
@@ -1065,7 +1112,9 @@ function buildView(s: S, now: number, myKey: string, runs: ProtocolVersion, note
     community: s.groups.length > 1,
     me: { id: me?.who ?? null, role, key: myKey },
     canWrite,
-    why: canWrite ? undefined : `this group runs protocol0 ${s.settings.protocol.version}, and this app runs ${runs.version}`,
+    why: canWrite ? undefined : `this group runs protocol0 ${s.settings.protocol.version}, and this app runs ${versionWords(runs)}`,
+    closed: !!s.closedBy,
+    closedBy: s.closedBy,
   };
 }
 

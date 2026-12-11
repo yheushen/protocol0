@@ -7,5 +7,5 @@ export { TestClock, systemClock, DAY } from './clock.js';
 export { MemoryKeyStore, FileKeyStore, type KeyStore } from './keystore.js';
 export { MemoryHub, HttpRelay, FolderStore, sync, syncDirect } from './transport.js';
 export { needed, isAllowedThreshold, MORE_THAN_HALF, TWO_OF_THREE, EVERYONE } from './threshold.js';
-export { PROTOCOL, RULE_NAMES } from './version.js';
+export { PROTOCOL, PROTOCOL_0_1, PROTOCOL_0_2, VERSIONS, RULE_NAMES } from './version.js';
 export { memberId } from './ids.js';

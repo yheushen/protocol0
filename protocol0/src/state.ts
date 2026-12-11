@@ -7,7 +7,8 @@ import { memberId } from './ids.js';
 import { merge3 } from './merge.js';
 import type { Entry } from './record.js';
 import { isAllowedThreshold, needed, MORE_THAN_HALF } from './threshold.js';
-import type { BodyRef, Change, Proof, ProposalStatus, Refusal, TeamPower, Settings, Threshold } from './types.js';
+import type { BodyRef, Change, Proof, ProposalStatus, ProtocolVersion, Refusal, TeamPower, Settings, Threshold } from './types.js';
+import { PROTOCOL_0_2 } from './version.js';
 
 export const LINK_MINUTES = 10;
 
@@ -172,6 +173,8 @@ export interface S {
   guestKey: string;
   entries: EntryInfo[];
   refused: Refusal[];
+  /** Version 0.2: the decision that closed the group, while it holds. */
+  closedBy?: string;
 }
 
 /** What apply() needs from the copy: ways to open sealed parts. */
@@ -188,6 +191,15 @@ export interface Ctx {
   cuts?: Map<string, string>;
   /** From the last reading: for a link code that 2 keys used, the link entry that counts (or '' for neither). */
   linkWinners?: Map<string, string>;
+  /** The versions this copy runs. With none named, the copy runs every version. */
+  runs?: readonly ProtocolVersion[];
+}
+
+/** True when the group runs version 0.2 and this copy runs it too: then the rules of 0.2 apply (P18). */
+export function rules02(s: S, ctx: Ctx): boolean {
+  const p = s.settings.protocol;
+  const is02 = (v: ProtocolVersion) => v.version === PROTOCOL_0_2.version && v.code === PROTOCOL_0_2.code;
+  return is02(p) && (!ctx.runs || ctx.runs.some(is02));
 }
 
 export function emptyState(): S {
@@ -309,6 +321,8 @@ export function kindThreshold(s: S, change: Change): Threshold {
     case 'helper.add':
       return s.settings.memberList;
     case 'constitution':
+    case 'group.rename':
+    case 'group.close':
       return s.settings.constitution;
     case 'hide':
     case 'pause':
@@ -399,7 +413,7 @@ function checkSettings(x: unknown): string | null {
 }
 
 /** Checks the shape of a change and that the body may decide it. Returns the reason when not. */
-export function checkChange(s: S, change: unknown, body: BodyRef, author: string, teamOnlyPower?: boolean): string | null {
+export function checkChange(s: S, change: unknown, body: BodyRef, author: string, teamOnlyPower?: boolean, v02 = false): string | null {
   void teamOnlyPower;
   if (!change || typeof change !== 'object') return 'it names no change';
   const c = change as Change;
@@ -556,6 +570,18 @@ export function checkChange(s: S, change: unknown, body: BodyRef, author: string
       if (!c.group || !isStr(c.group.id) || !isStr(c.group.name) || s.groups.some((g) => g.id === c.group.id)) return 'the new group is not named well';
       if (!Array.isArray(c.people) || c.people.length === 0) return 'a new group needs members';
       for (const p of c.people) if (!p || !isStr(p.name) || 'email' in p || !isKey(p.key) || s.keyIndex.has(p.key.sign)) return 'a person of the new group is not named well';
+      return null;
+    }
+    case 'group.rename':
+    case 'group.close': {
+      // A group on version 0.1 refuses these 2 kinds, the same as a copy that runs only 0.1.
+      if (!v02) return 'it names a change that does not exist';
+      if (inTeam) return teamNo;
+      if (s.groups.length > 1 ? !isCommunity : isCommunity) return s.groups.length > 1 ? 'in a community, the community decides this' : communityNo;
+      if (c.type === 'group.close') return s.closedBy ? 'the group is closed already' : null;
+      if (!isStr(c.name)) return 'the new name is not named well';
+      const n = [...c.name.trim()].length;
+      if (n < 1 || n > 60) return 'a name has 1 to 60 characters';
       return null;
     }
     default:
@@ -728,6 +754,19 @@ function applyChange(s: S, p: Prop, e: Entry, code: string, ctx: Ctx): (by: stri
       }
       return () => {};
     }
+    case 'group.rename': {
+      const before = s.name;
+      s.name = c.name.trim();
+      return () => {
+        s.name = before;
+      };
+    }
+    case 'group.close': {
+      s.closedBy = p.code;
+      return () => {
+        if (s.closedBy === p.code) s.closedBy = undefined;
+      };
+    }
     case 'group.add': {
       s.groups.push({ id: c.group.id, name: c.group.name });
       const added: string[] = [];
@@ -889,6 +928,16 @@ export function apply(s: S, code: string, e: Entry, number: number, ctx: Ctx): A
   for (const k of Object.keys(body)) if (k !== 'kind' && !FIELDS[kind].includes(k)) return refuse(`it holds a field "${k}" that this kind of entry does not have`);
   if (rekeySeal && kind !== 'rekey') return refuse('it is not sealed with a key of this group');
 
+  // Version 0.2: a closed group takes no new entry except an objection to the closing and its signatures (P14).
+  if (s.closedBy) {
+    const closing = s.closedBy;
+    const isObjection = (c: unknown) => !!c && typeof c === 'object' && (c as Change).type === 'object' && (c as { target?: unknown }).target === closing;
+    const allowed =
+      (kind === 'propose' && isObjection(body.change)) ||
+      (kind === 'sign' && isStr(body.proposal) && isObjection(s.proposals.get(body.proposal)?.change));
+    if (!allowed) return refuse(`the group is closed by decision ${s.proposals.get(closing)?.no ?? ''}; only an objection to that decision and its signatures count`.replace(' ;', ';'));
+  }
+
   const role = s.keyIndex.get(e.by);
 
   // Entries from keys that are not on the list yet: joining with a code, or linking a new key.
@@ -952,7 +1001,7 @@ export function apply(s: S, code: string, e: Entry, number: number, ctx: Ctx): A
       return { accepted: true, readable: true };
     }
     case 'propose':
-      return doPropose(s, code, e, number, body, m, refuse, ctx);
+      return doPropose(s, code, e, number, body, m, refuse, ctx, rules02(s, ctx));
     case 'sign': {
       const p = s.proposals.get(body.proposal as string);
       if (!p) return refuse('it names a proposal that does not exist');
@@ -1103,7 +1152,7 @@ function doLinkJoin(s: S, code: string, e: Entry, b: Record<string, unknown>, re
   return { accepted: true, readable: true };
 }
 
-function doPropose(s: S, code: string, e: Entry, number: number, b: Record<string, unknown>, m: Member, refuse: Refuse, ctx: Ctx): ApplyResult {
+function doPropose(s: S, code: string, e: Entry, number: number, b: Record<string, unknown>, m: Member, refuse: Refuse, ctx: Ctx, v02: boolean): ApplyResult {
   if (!isStr(b.title)) return refuse('a proposal needs a title');
   if (b.from !== undefined && !isStr(b.from)) return refuse('it names a source that is not usable');
   const body = b.body as BodyRef;
@@ -1112,7 +1161,7 @@ function doPropose(s: S, code: string, e: Entry, number: number, b: Record<strin
   // A leave that this proposal does not build on has not happened yet for it (P6): that member still counts.
   const unseen = [...s.members.values()].filter((x) => x.status === 'left' && x.leftAt && ctx.isAncestor && !ctx.isAncestor(x.leftAt, code));
   for (const x of unseen) x.status = 'member';
-  const why = checkChange(s, change, body, m.id);
+  const why = checkChange(s, change, body, m.id, undefined, v02);
   const nums = proposalNumbers(s, change, body, m.id);
   for (const x of unseen) x.status = 'left';
   if (why) return refuse(why);

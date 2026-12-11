@@ -1,4 +1,4 @@
-// The version of protocol0 and the code of that version (rule P18).
+// The versions of protocol0 and the code of each version (rule P18).
 import { hashText } from './crypto.js';
 import type { ProtocolVersion } from './types.js';
 
@@ -10,5 +10,16 @@ export const RULE_NAMES: readonly string[] = [
 ];
 
 const RULES = `protocol0 0.1: ${RULE_NAMES.join(', ')}`;
+const RULES_0_2 = `protocol0 0.2: ${RULE_NAMES.join(', ')}`;
 
-export const PROTOCOL: ProtocolVersion = { version: '0.1', code: hashText(RULES).slice(0, 6) };
+/** Version 0.1, with the code it has had since the first group. */
+export const PROTOCOL_0_1: ProtocolVersion = { version: '0.1', code: hashText(RULES).slice(0, 6) };
+
+/** Version 0.2: a group can rename itself and close itself by a decision. */
+export const PROTOCOL_0_2: ProtocolVersion = { version: '0.2', code: hashText(RULES_0_2).slice(0, 6) };
+
+/** The version that new groups start on. */
+export const PROTOCOL: ProtocolVersion = PROTOCOL_0_2;
+
+/** Every version this protocol0 runs. In each group it writes and checks by the rules of that group's version. */
+export const VERSIONS: readonly ProtocolVersion[] = [PROTOCOL_0_1, PROTOCOL_0_2];

@@ -91,7 +91,11 @@ export type Change =
   | { type: 'hide'; post: string }
   | { type: 'pause'; member: string; days: number }
   | { type: 'object'; target: string; reason: string; forGuest?: string }
-  | { type: 'group.add'; group: { id: string; name: string } ; people: { name: string; key: PublicKey }[] };
+  | { type: 'group.add'; group: { id: string; name: string } ; people: { name: string; key: PublicKey }[] }
+  /** Version 0.2 only: a new name for the group, trimmed, 1 to 60 characters. */
+  | { type: 'group.rename'; name: string }
+  /** Version 0.2 only: the group takes no new entry except an objection to this decision and its signatures. */
+  | { type: 'group.close' };
 
 export type ProposalStatus = 'open' | 'decided' | 'closed' | 'stopped' | 'undone' | 'out-of-date' | 'replaced';
 
@@ -261,6 +265,10 @@ export interface GroupView {
   me: { id: string | null; role: 'member' | 'guest' | 'helper' | 'removed' | 'left' | 'none'; key: string };
   /** False when the group moved to a protocol0 version that this copy does not run. */
   canWrite: boolean;
+  /** True when a decision closed the group (version 0.2). */
+  closed: boolean;
+  /** The code of the decision that closed the group. */
+  closedBy?: string;
   why?: string;
 }
 
@@ -301,14 +309,16 @@ export interface StartOptions {
   teams?: TeamSeed[];
   /** App data that protocol0 keeps and does not read. */
   meta?: Record<string, unknown>;
-  runs?: ProtocolVersion;
+  /** The versions this copy runs. The group starts on the last one. */
+  runs?: ProtocolVersion | readonly ProtocolVersion[];
 }
 
 export interface LoadOptions {
   key: KeyPair;
   items: WireItem[];
   clock?: Clock;
-  runs?: ProtocolVersion;
+  /** The versions this copy runs. */
+  runs?: ProtocolVersion | readonly ProtocolVersion[];
 }
 
 export interface ForceOptions {

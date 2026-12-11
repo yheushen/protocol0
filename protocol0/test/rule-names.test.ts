@@ -13,6 +13,6 @@ describe('the 18 rules (P18)', () => {
   });
 
   it('the version code is the hash of the 18 names', () => {
-    expect(PROTOCOL.code).toBe(hashText(`protocol0 0.1: ${RULE_NAMES.join(', ')}`).slice(0, 6));
+    expect(PROTOCOL.code).toBe(hashText(`protocol0 0.2: ${RULE_NAMES.join(', ')}`).slice(0, 6));
   });
 });

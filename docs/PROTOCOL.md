@@ -70,7 +70,7 @@ is page 2. A page is text with simple tables.
 constitution, for a change of the member list and for hiding a post; who may open a sub chat; the
 lifetime of a proposal; the rules for guests; the relay addresses; the version of protocol0 with its
 code; and the pages opened to the helper. A new group picks "more than half", "2 of every 3" or
-"everyone".
+"everyone". The number for a change of the constitution also renames the group.
 
 **P13. Guests and joining.** A member writes an invite that holds only the public half of a one-time
 code. The code travels outside the app, for example by email. The newcomer's app proves the code and
@@ -82,7 +82,9 @@ member admits its second member with 1 signature, because 1 of 1 is more than ha
 **P14. Leaving and removal.** A member can leave and keep the full copy. A decision on the member
 list removes a member. After that, every copy refuses entries signed with that member's keys, and
 those keys cannot open anything written later. A member who lost every key gets a new key by a
-decision on the member list.
+decision on the member list. A decision at the number for the constitution closes the group. Then
+every copy refuses every new entry except an objection to that decision and its signatures, and the
+group opens again when that objection reaches its number. Nothing deletes a copy.
 
 **P15. The helper.** A helper is an AI with its own key, marked as a helper on the member list. Its
 signature never counts. It reads only the pages that a decision opened to it, because it holds keys
@@ -98,7 +100,8 @@ lists. A relay cannot change an entry without every copy seeing it, and cannot m
 relay is replaced by the next one on the list. Nothing depends on a server of the maker.
 
 **P18. Versions and apps.** The first entry names the version of protocol0 and its code. A group moves
-to another version only by a decision at the number for the constitution. Every app that runs
+to another version only by a decision at the number for the constitution. From version 0.2 a copy can
+run more than 1 version, and it writes in each group by the rules of that group's version. Every app that runs
 protocol0 checks every entry of every other app and refuses an entry that breaks a rule, whoever wrote
 it. On 1 computer, all protocol0 apps of a user read the records from 1 shared folder, and each app
 signs with its own key.
@@ -146,6 +149,8 @@ These are the exact choices in the code. Each line is short on purpose.
 ### Teams, community, talk and pages
 - A team is made by a group decision that names its members, pages and powers. A team inside a team is allowed, never deeper.
 - A team may change only the pages it keeps, hide a post and pause a member for at most 30 days, and only with those powers.
+- Renaming (version 0.2): a change "group.rename" names the new name, trimmed, of 1 to 60 characters. It needs the constitution number. When it takes effect every copy shows the new name, and an objection that reaches its number gives back the old name.
+- Closing (version 0.2): a change "group.close" needs the constitution number. When it takes effect every copy refuses every new entry of the group except an objection to the closing decision and the signatures on that objection. When that objection reaches its number the group is open again. Every member keeps the full record.
 - A community decision counts groups. Each group's members are fixed at the proposal.
 - A group admits members only to itself. A new group joins only by a community decision.
 - A guest's post is refused if the guest was not let in, or if it would be the 21st post by that guest within 24 hours.
@@ -190,4 +195,6 @@ These are the exact choices in the code. Each line is short on purpose.
 - A link code that 2 keys used before anyone else wrote counts for neither; the member makes a new code.
 - A relay sees the box names. An invite code holds 140 bits of chance (the short group name, then 7 groups of 4 letters from an alphabet of 32), so guessing it from the box name is out of reach. Anyone who reads the invite itself can still join first as a guest. That guest reads the member list and the sub chats open to guests, and no other words, until a member lets it in.
 - Anyone who knows the record id can fill a box on 1 relay with items shaped like entries. A group lists 2 or more relays, and copies move on to the next relay (P17).
+- A copy that runs only version 0.1 refuses a rename and a closing as kinds that do not exist, so it shows the old name or an open group until it updates.
+- Closing stops new entries in every copy that runs version 0.2. It deletes nothing: every member keeps a full copy of the record.
 - The pasted text of an invite is read only for the code and the addresses after it, on its line and on the lines right after it, up to the first empty line. An address placed right after the code in a forged text is still contacted, at its scheme, host and port only.
