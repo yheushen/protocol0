@@ -175,10 +175,20 @@ export function App() {
               {v.name}
             </h1>
             {data.kit !== 'none' && <Pill kind={data.kit}>{W.kits[data.kit]}</Pill>}
+            {v.closed && (
+              <span data-testid="head.closed">
+                <Pill kind="refused">{W.closed.tag}</Pill>
+              </span>
+            )}
           </div>
           <p className="caption" data-testid="caption">
             {captionOf(data, members, route.tab)}
           </p>
+          {v.closed && (
+            <p className="caption" data-testid="head.closedLine">
+              {W.closed.line(v.proposals.find((x) => x.code === v.closedBy)?.no ?? 0)}
+            </p>
+          )}
         </div>
         <div className="head-actions" id="head-actions" data-testid="head.actions" />
       </header>

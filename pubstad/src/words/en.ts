@@ -52,6 +52,11 @@ export const words = {
       examples: L('Examples'),
       madeUp: L('Made up'),
     },
+    // a group that a decision closed (run 15)
+    closed: {
+      tag: L('Closed'),
+      line: (no: number) => `Decision ${n(no)} closed this group. Members can still object to it in Decide.`,
+    },
     // the band at the top of an example group
     exampleBand: {
       text: 'This is a made-up example group and its members are not real people.',
@@ -322,6 +327,11 @@ export const words = {
     apps: {
       protocol: L((version: string) => `protocol0 ${version}`),
       itsCode: L('Its code is'),
+      // both versions that this app runs (run 15)
+      versions: L((list: string[]) => list.join(' and ')),
+      forVersion: L((version: string) => `for ${version}`),
+      and: L('and'),
+      bothText: 'Pubstad runs both versions, and each group follows the version that its constitution names.',
       protocolText: 'The rules as code. Every app below runs this code.',
       pubstad: L('Pubstad 0.1'),
       thisApp: L('This app'),
@@ -498,6 +508,9 @@ export const words = {
         hide: 'It hides 1 post. Its words are gone from every copy.',
         pause: (name: string, days: number) => `It pauses ${name} for ${n(days)} days.`,
         team: 'It changes the teams of the group.',
+        rename: (o: { needed: number; size: number }) => `It gives the group a new name, so it needs ${n(o.needed)} of ${n(o.size)} signatures.`,
+        close: (o: { needed: number; size: number }) =>
+          `It closes the group, so it needs ${n(o.needed)} of ${n(o.size)} signatures. Then the group takes no new entry except an objection to this decision.`,
         other: (type: string) => `It makes a change of the kind "${type}".`,
         // undid: the decision had passed before the objection reached its signatures, so it was undone, not stopped
         objection: (o: { no: number; needed: number; done: boolean; undid: boolean }) =>
@@ -1026,6 +1039,28 @@ export const words = {
       title: 'Change the constitution',
       nothing: 'Nothing is changed yet, so there is nothing to propose.',
       cancel: L('Cancel'),
+      // rename and close by decision, protocol0 0.2 (run 15)
+      rename: {
+        button: L('Propose a new name'),
+        head: L('A new name for the group'),
+        field: L('New name'),
+        hint: L('Up to 60 characters'),
+        send: L('Propose this name'),
+        title: L((name: string) => `Rename the group to ${name}`),
+        need: 'Type a new name of 1 to 60 characters first.',
+        same: 'The group already has this name, so there is nothing to propose.',
+      },
+      close: {
+        button: L('Propose to close the group'),
+        line: 'Once it passes nobody writes here except to object, and every member keeps the full record.',
+        confirm: L('Yes propose to close it'),
+        title: L('Close the group'),
+      },
+      move: {
+        line: 'This group runs protocol0 0.1, so it first moves to protocol0 0.2 before it can rename or close.',
+        button: L('Propose the move to protocol0 0.2'),
+        title: L('Move to protocol0 0.2'),
+      },
     },
     // make a team
     make: {

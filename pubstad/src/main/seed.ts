@@ -5,6 +5,7 @@ import { dirname } from 'node:path';
 import {
   Copy,
   MemoryHub,
+  PROTOCOL_0_1,
   TestClock,
   TWO_OF_THREE,
   memberId,
@@ -207,6 +208,8 @@ async function flood(me: Person, myKey: KeyPair, shift: number): Promise<Writer>
 
   w.at(w.t(2026, 1, 5, 9));
   w.copy = Copy.start({
+    // The example groups stay on protocol0 0.1, as they were before 0.2.
+    runs: PROTOCOL_0_1,
     key: ruth,
     me: { name: 'Ruth' },
     name: 'Flood Relief Network',
@@ -385,6 +388,8 @@ async function fishers(me: Person, myKey: KeyPair, shift: number): Promise<Write
   const rot = (r: number) => [...others.slice(r % others.length), ...others.slice(0, r % others.length)];
   w.at(w.t(2025, 6, 2, 9));
   w.copy = Copy.start({
+    // The example groups stay on protocol0 0.1, as they were before 0.2.
+    runs: PROTOCOL_0_1,
     key: k['Marta Costa'],
     me: { name: 'Marta Costa' },
     name: 'Bay Fishers Co-op',
@@ -468,6 +473,8 @@ async function land(me: Person, myKey: KeyPair, shift: number): Promise<Writer> 
   const rot = (r: number) => [...others.slice(r % others.length), ...others.slice(0, r % others.length)];
   w.at(w.t(2025, 3, 3, 9));
   w.copy = Copy.start({
+    // The example groups stay on protocol0 0.1, as they were before 0.2.
+    runs: PROTOCOL_0_1,
     key: k['Hana Park'],
     me: { name: 'Hana Park' },
     name: 'Greenfield Land Trust',
@@ -526,6 +533,8 @@ async function renters(me: Person, myKey: KeyPair, shift: number): Promise<Write
   const mia = w.keep(newKeyPair());
   w.at(w.t(2025, 9, 25, 9));
   w.copy = Copy.start({
+    // The example groups stay on protocol0 0.1, as they were before 0.2.
+    runs: PROTOCOL_0_1,
     key: k.Ivy,
     me: { name: 'Ivy' },
     name: 'Renters Forum',
@@ -613,6 +622,8 @@ async function scam(me: Person, myKey: KeyPair, shift: number): Promise<Writer> 
   w.at(w.t(2026, 3, 1, 9));
   const first = people[0];
   w.copy = Copy.start({
+    // The example groups stay on protocol0 0.1, as they were before 0.2.
+    runs: PROTOCOL_0_1,
     key: first.key,
     me: { name: first.name },
     name: 'Scam List Central',
@@ -668,6 +679,8 @@ async function riders(me: Person, myKey: KeyPair, shift: number): Promise<Writer
   const pick = (n: number, skip: string[] = []) => everyone.filter((x) => !skip.includes(x)).slice(0, n).map((x) => k[x]);
   w.at(w.t(2025, 9, 20, 9));
   w.copy = Copy.start({
+    // The example groups stay on protocol0 0.1, as they were before 0.2.
+    runs: PROTOCOL_0_1,
     key: k.Ruth,
     me: { name: 'Ruth' },
     name: 'Riders Forum',

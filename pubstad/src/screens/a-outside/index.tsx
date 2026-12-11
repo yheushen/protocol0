@@ -517,17 +517,26 @@ export function Apps(p: Props) {
   const [error, setError] = useState('');
   const groups = p.status.groups;
   const shown = groups.slice(0, MAX_GROUPS);
+  // every version of protocol0 that this app runs
+  const versions = p.status.protocols?.length ? p.status.protocols : [p.status.protocol];
   return (
     <div data-testid="screen-apps" className="o-apps o-scope">
       <main className="o-apps-main">
         <div className="o-app-card" data-testid="ap.protocol">
           <div className="o-app-row">
-            <div className="o-app-name">{w.protocol(p.status.protocol.version)}</div>
-            <div className="small">
-              {w.itsCode} <Code>{p.status.protocol.code}</Code>
+            <div className="o-app-name">{w.protocol(w.versions(versions.map((x) => x.version)))}</div>
+            <div className="small" data-testid="ap.codes">
+              {w.itsCode}{' '}
+              {versions.map((x, i) => (
+                <span key={x.version}>
+                  {i > 0 && ` ${w.and} `}
+                  <Code>{x.code}</Code> {w.forVersion(x.version)}
+                </span>
+              ))}
             </div>
           </div>
           <div className="text">{w.protocolText}</div>
+          <div className="text">{w.bothText}</div>
         </div>
         <div className="col" style={{ paddingLeft: 36, gap: 4 }}>
           <div className="o-app-card">

@@ -255,3 +255,87 @@ test('Run 13 fix 6: the first name starts empty with a hint, and no key is made 
     await app.close();
   }
 });
+
+// Run 15: rename and close, in a real group alone (1 of 1 decides at once).
+
+test('Run 15: a real group renames itself by decision, and the decision shows the name before and after', async () => {
+  const { app, page } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    const id = await startAlone(page, 'Field test');
+    await t('tab-keep').click();
+    await t('kp.constitution').click();
+    await t('con.rename').click();
+    await expect(t('con.renameForm')).toBeVisible();
+    // An empty name is not sent.
+    await t('con.renameSend').click();
+    await expect(t('con.renameError')).toContainText('Type a new name of 1 to 60 characters first.');
+    await t('con.renameName').fill('  Riverside Pantry  ');
+    await t('con.renameSend').click();
+    // The decision opens in Decide, with Before and After.
+    await expect(t('screen-decide')).toBeVisible();
+    await expect(t('d.title')).toHaveText('Rename the group to Riverside Pantry');
+    await expect(t('d.textBefore')).toHaveText('Field test');
+    await expect(t('d.textAfter')).toHaveText('Riverside Pantry');
+    await expect(t('d.state')).toContainText('Decided');
+    // The header and the sidebar show the new name.
+    await expect(t('title')).toHaveText('Riverside Pantry');
+    await expect(t(`side.group.${id.slice(0, 8)}`)).toHaveAttribute('data-name', 'Riverside Pantry');
+    await t('tab-talk').click();
+    await expect(t('title')).toHaveText('Riverside Pantry');
+    await t('nav.groups').click();
+    await expect(t('g.extra-item')).toContainText('Riverside Pantry');
+  } finally {
+    await app.close();
+  }
+});
+
+test('Run 15: a closed group reads only, and the objection to the closing opens it again', async () => {
+  const { app, page } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    const id = await startAlone(page, 'Field test');
+    await t('tab-keep').click();
+    await t('kp.constitution').click();
+    await t('con.close').click();
+    await expect(t('con.closeLine')).toHaveText('Once it passes nobody writes here except to object, and every member keeps the full record.');
+    await t('con.closeYes').click();
+    await expect(t('screen-decide')).toBeVisible();
+    await expect(t('d.title')).toHaveText('Close the group');
+    // Closed next to the name, in the header and the sidebar, and 1 line that names the decision.
+    await expect(t('head.closed')).toHaveText('Closed');
+    await expect(t(`side.closed.${id.slice(0, 8)}`)).toHaveText('Closed');
+    await expect(t('head.closedLine')).toHaveText('Decision 1 closed this group. Members can still object to it in Decide.');
+    // Every way to write is gone.
+    await t('tab-talk').click();
+    await t('ft.general').click();
+    await expect(t('fo.draft')).toHaveCount(0);
+    await expect(t('fo.openSub')).toHaveCount(0);
+    await t('tab-keep').click();
+    await expect(t('pg.add')).toHaveCount(0);
+    await t('kp.constitution').click();
+    await expect(t('con.edit')).toHaveCount(0);
+    await expect(t('con.moves')).toHaveCount(0);
+    await t('tab-members').click();
+    await expect(t('mem.makeCode')).toHaveCount(0);
+    await expect(t('mem.leave')).toHaveCount(0);
+    // The Object button stays on the closing decision.
+    await t('tab-decide').click();
+    await t('dl.decided').click();
+    await t('dl.item').filter({ hasText: 'Close the group' }).click();
+    await t('d.object').click();
+    await t('d.myObj').fill('We still need this group.');
+    await t('d.file').click();
+    // 1 of 1 signs the objection at once: the group is open again.
+    await expect(t('head.closed')).toHaveCount(0);
+    await expect(t('head.closedLine')).toHaveCount(0);
+    await expect(t(`side.closed.${id.slice(0, 8)}`)).toHaveCount(0);
+    await t('tab-talk').click();
+    await t('ft.general').click();
+    await t('fo.draft').fill('Open again.');
+    await t('fo.post').click();
+    await expect(page.getByTestId('fo.posts-item').filter({ hasText: 'Open again.' })).toHaveCount(1);
+  } finally {
+    await app.close();
+  }
+});

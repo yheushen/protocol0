@@ -9,7 +9,7 @@ import { MemberTile } from '../../shell/Mark';
 import { words } from '../../words/en';
 import type { Props } from './index';
 import { BigSquares } from './squares';
-import { constitutionBefore, pageBefore, settingLines } from './changes';
+import { constitutionBefore, nameBefore, pageBefore, settingLines } from './changes';
 import { HeadAction, countOf, isNet, isNetwork, myTownOf, townCells, townCount, townsOf, TownSquares, TOWN_BLOCK } from './network';
 import { Plus } from 'lucide-react';
 import {
@@ -25,7 +25,7 @@ const FILTERS: Filter[] = ['open', 'decided', 'closed', 'objections'];
  * The change types that protocol0 can undo after they passed (applyChange in protocol0/src/state.ts returns a way
  * back for each). An objection itself is left out: its undo does nothing, and protocol0 refuses an objection to it.
  */
-export const UNDOABLE = new Set(['member.add', 'member.remove', 'member.key', 'helper.add', 'page', 'constitution', 'team.create', 'team.members', 'subchat', 'hide', 'pause', 'group.add']);
+export const UNDOABLE = new Set(['member.add', 'member.remove', 'member.key', 'helper.add', 'page', 'constitution', 'team.create', 'team.members', 'subchat', 'hide', 'pause', 'group.add', 'group.rename', 'group.close']);
 
 export function Decide({ data, route, act, nav }: Props) {
   const v = data.view;
@@ -95,7 +95,10 @@ export function Decide({ data, route, act, nav }: Props) {
   const open = cur.status === 'open';
   const decided = cur.status === 'decided';
   const net = isNet(cur);
-  const inBody = net ? !!myTown : belongs(data, cur);
+  // A closed group takes only an objection to the closing decision and its signatures; a member who left reads only.
+  const closing = !!v.closed && (cur.code === v.closedBy || (isObj && target?.code === v.closedBy));
+  const readOnly = v.me.role === 'left' || v.me.role === 'removed' || (!!v.closed && !closing);
+  const inBody = (net ? !!myTown : belongs(data, cur)) && !readOnly;
   const signedByMe = mine(cur);
   const shownCount = countOf(cur).count;
   const missing = Math.max(0, cur.needed - shownCount);
@@ -153,14 +156,18 @@ export function Decide({ data, route, act, nav }: Props) {
                   ? W.changes.pause(nameOf(data, c.member), c.days)
                   : c.type === 'team.create' || c.type === 'team.members'
                     ? W.changes.team
-                    : W.changes.other(c.type);
+                    : c.type === 'group.rename'
+                      ? W.changes.rename({ needed: cur.needed, size: cur.size })
+                      : c.type === 'group.close'
+                        ? W.changes.close({ needed: cur.needed, size: cur.size })
+                        : W.changes.other(c.type);
   // A hide decision shows its post: the sub chat, the writer and the time, and the words only while it is not decided.
   const hidden = c.type === 'hide' ? v.posts.find((x) => x.code === c.post) : undefined;
   const hiddenSub = hidden ? v.subchats.find((x) => x.id === hidden.subchat) : undefined;
   const hiddenWords = hidden && cur.status !== 'decided' && !hidden.hidden ? hidden.text : null;
   // what the change would change: the text of a page or of the constitution, and each setting before and after
-  const proposedText = c.type === 'page' ? c.content : c.type === 'constitution' && c.text !== undefined ? c.text : null;
-  const beforeText = c.type === 'page' ? pageBefore(v, cur) : c.type === 'constitution' ? constitutionBefore(v, cur) : null;
+  const proposedText = c.type === 'page' ? c.content : c.type === 'constitution' && c.text !== undefined ? c.text : c.type === 'group.rename' ? c.name.trim() : null;
+  const beforeText = c.type === 'page' ? pageBefore(v, cur) : c.type === 'constitution' ? constitutionBefore(v, cur) : c.type === 'group.rename' ? nameBefore(v, data.startName ?? null, cur) : null;
   const settingRows = settingLines(v, data.startSettings ?? null, cur);
   const rule = v.settings.rulePage;
   const ruleLine = !net && !team && !isObj && c.type === 'page' && rule.kind === 'at-least' && rule.num < rule.den ? ` ${W.whoRule({ num: rule.num, den: rule.den, people: people.people, body: people.body })}` : '';
@@ -170,7 +177,7 @@ export function Decide({ data, route, act, nav }: Props) {
   const objections = isObj ? [] : v.proposals.filter((o) => isObjection(o) && o.change.type === 'object' && o.change.target === cur.code).sort((a, b) => a.time - b.time);
   const iObjected = !!me && objections.some((o) => o.author === me);
   // A decision that passed can still be undone by an objection that the group (or each town) signs.
-  const canObjectDecided = decided && !isObj && UNDOABLE.has(c.type) && !iObjected && (net ? !!myTown : v.me.role === 'member');
+  const canObjectDecided = decided && !isObj && UNDOABLE.has(c.type) && !iObjected && !readOnly && (net ? !!myTown : v.me.role === 'member');
   // A real group (no example) starts the field of an objection empty; the example groups keep their text.
   const objDefault = data.example ? ((cur.body.type === 'group' || net ? D.decide.myObjection[data.example]?.[cur.no] : undefined) ?? D.decide.myObjectionOther) : '';
 

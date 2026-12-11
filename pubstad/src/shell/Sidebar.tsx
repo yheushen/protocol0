@@ -45,6 +45,7 @@ export function Sidebar(p: {
           <GroupMark code={g.id} example={g.example} size={24} testId={`side.mark.${g.example ?? g.id.slice(0, 8)}`} />
           <span className="side-name">{g.name}</span>
           {g.example && <span className="side-tag" data-testid={`side.madeUp.${g.example}`}>{W.side.madeUp}</span>}
+          {g.closed && <span className="side-tag" data-testid={`side.closed.${g.id.slice(0, 8)}`}>{W.closed.tag}</span>}
           <Badge n={g.waiting} red title={W.side.waiting(g.waiting)} testId={`side.waiting.${g.example ?? g.id.slice(0, 8)}`} />
         </button>
         {open && route.screen === 'group' && (

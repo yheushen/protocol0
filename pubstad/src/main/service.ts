@@ -10,6 +10,7 @@ import {
   HttpRelay,
   ProtocolError,
   PROTOCOL,
+  VERSIONS,
   keyPairFromSeed,
   randomKey,
   shortCode,
@@ -239,6 +240,7 @@ export class Service {
       examplesOpen: groups.some((g) => g.example),
       dataFolder: this.home,
       protocol: { ...PROTOCOL },
+      protocols: VERSIONS.map((x) => ({ ...x })),
       apps: this.me?.apps ?? [],
     };
   }
@@ -261,6 +263,7 @@ export class Service {
       setting,
       waiting: waitingFor(v),
       myGroup: mine ? { id: mine.id, name: mine.name, members: members.filter((m) => m.group === mine.id).length } : undefined,
+      closed: v.closed,
       openDecisions: v.proposals.filter((p) => p.status === 'open' && p.change.type !== 'object' && (p.body.type !== 'team' || !!v.teams.find((t) => t.id === (p.body as { id: string }).id)?.members.includes(v.me.id ?? ''))).length,
     };
   }
@@ -351,7 +354,10 @@ export class Service {
 
   group(id: string): GroupData {
     const c = this.copy(id);
-    const view = c.view();
+    const read = c.view();
+    // A closed group, or one the user left, is read only: every way to write is hidden. Decide still shows the
+    // objection to the closing decision and its signatures, the only entries a closed group takes.
+    const view = read.closed || read.me.role === 'left' || read.me.role === 'removed' ? { ...read, canWrite: false } : read;
     const example = this.isExample(c) ? ((view.meta.example as string) ?? null) : null;
     return {
       view,
@@ -360,11 +366,13 @@ export class Service {
       exampleMembers: !!example,
       myId: view.me.id,
       startSettings: this.startSettings(c, view),
+      startName: this.startName.get(c.id) ?? null,
     };
   }
 
   /** The settings written in the first entry of a group, read once. Null when this copy cannot open it. */
   private startCache = new Map<string, Settings>();
+  private startName = new Map<string, string>();
   private startSettings(c: Copy, view: GroupView): Settings | null {
     const known = this.startCache.get(c.id);
     if (known) return known;
@@ -372,8 +380,10 @@ export class Service {
     const text = first ? c.read(first.code) : null;
     if (!text) return null;
     try {
-      const s = (JSON.parse(text) as { settings?: Settings }).settings;
+      const first = JSON.parse(text) as { settings?: Settings; name?: unknown };
+      const s = first.settings;
       if (!s) return null;
+      if (typeof first.name === 'string') this.startName.set(c.id, first.name);
       this.startCache.set(c.id, s);
       return s;
     } catch {
@@ -414,6 +424,12 @@ export class Service {
         }
         case 'leave':
           code = c.leave();
+          break;
+        case 'rename':
+          code = c.rename({ name: action.name, title: action.title });
+          break;
+        case 'close':
+          code = c.close({ title: action.title });
           break;
         case 'exampleSign':
           if (!this.isExample(c)) throw new ProtocolError('only example groups have made-up members');

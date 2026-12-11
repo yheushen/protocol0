@@ -1,6 +1,7 @@
 // pnpm e2e:two: 2 copies of the app, each with its own data folder, and relays on this Mac.
 // Copy A starts a group and invites. Copy B joins as a guest, is let in and becomes a member by decision.
 // Both post. B proposes a rule, both sign, and the rule shows in both copies.
+// Run 15: A proposes a new name, B signs, and the second copy shows the new name.
 // Then the relay stops, a second relay starts, and both copies still agree.
 import { test, expect, type Page } from '@playwright/test';
 import { startRelay, type RunningRelay } from 'relay';
@@ -132,6 +133,19 @@ test('2 copies of the app agree through a relay, and through a second relay when
       await t(P, 'kp.rules').click();
       await expect(t(P, 'pg.rules')).toContainText(rule, { timeout: 30_000 });
     }
+
+    // Run 15: A proposes a new name on the constitution page. It needs 2 of 2, so B signs too, and both copies show it.
+    await t(A, 'tab-keep').click();
+    await t(A, 'kp.constitution').click();
+    await t(A, 'con.rename').click();
+    await A.getByTestId('con.renameName').fill('Two copies renamed');
+    await t(A, 'con.renameSend').click();
+    await expect(t(A, 'd.title')).toHaveText('Rename the group to Two copies renamed');
+    await t(B, 'tab-decide').click();
+    await expect(t(B, 'd.title')).toHaveText('Rename the group to Two copies renamed', { timeout: 30_000 });
+    await t(B, 'd.sign').click();
+    for (const P of [A, B]) await expect(t(P, 'title')).toHaveText('Two copies renamed', { timeout: 30_000 });
+    await expect(B.locator('[data-testid^="side.group."][data-name="Two copies renamed"]')).toHaveCount(1);
 
     // The first relay stops, a second relay starts, and both copies still agree.
     await relay1.close();

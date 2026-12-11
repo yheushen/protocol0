@@ -7,7 +7,7 @@ import { words } from '../../words/en';
 import { Button } from '../../parts';
 import { Icon, ICON_COLOUR } from '../../shell/icons';
 import { Actions, LinkButton } from './bits';
-import { AddPageForm, ConstitutionForm, EditPageForm, bodyFor, settingsRows } from './forms';
+import { AddPageForm, ConstitutionForm, EditPageForm, GroupMoves, bodyFor, settingsRows } from './forms';
 import {
   MORE_THAN_HALF,
   activeMembers,
@@ -385,6 +385,15 @@ function PageBody(p: GroupScreenProps & { page: PageView; onEdit?: () => void; o
           </Button>
         </Actions>
       </div>
+
+      {isCon && p.onCon && !data.example && (
+        <GroupMoves
+          act={p.act}
+          v={v}
+          target={p.status.protocols?.find((x) => x.version === '0.2')}
+          onProposed={(code) => void nav({ screen: 'group', id: v.id, tab: 'decide', select: code })}
+        />
+      )}
 
       <History v={v} page={page} all={all} />
 

@@ -32,7 +32,10 @@ export interface GroupCard {
   openDecisions: number;
   /** In a community: the user's own group and its members with a signature. */
   myGroup?: { id: string; name: string; members: number };
+  /** True when a decision closed the group (protocol0 0.2). */
+  closed: boolean;
 }
+
 
 /** The kit of a group made before run 10. 'none' is a group that starts with talk and a page, and shows no kit. */
 export type Kit = 'talk' | 'decide' | 'keep' | 'empty' | 'none';
@@ -44,6 +47,8 @@ export interface AppStatus {
   examplesOpen: boolean;
   dataFolder: string;
   protocol: { version: string; code: string };
+  /** Every version of protocol0 that this app runs. */
+  protocols: { version: string; code: string }[];
   apps: { name: string; approvedAt: number }[];
 }
 
@@ -57,6 +62,8 @@ export interface GroupData {
   myId: string | null;
   /** The settings of the first entry, so a constitution change shows its values before and after. Null when not known. */
   startSettings: Settings | null;
+  /** The name in the first entry, so a rename shows the name before. Null when not known. */
+  startName: string | null;
 }
 
 export interface AttackLine {
@@ -84,6 +91,8 @@ export type Action =
   | { type: 'letIn'; guest: string }
   | { type: 'invite' }
   | { type: 'leave' }
+  | { type: 'rename'; name: string; title: string }
+  | { type: 'close'; title: string }
   | { type: 'exampleSign'; proposal: string; count?: number }
   | { type: 'exampleObject'; target: string; count: number }
   | { type: 'sync' };

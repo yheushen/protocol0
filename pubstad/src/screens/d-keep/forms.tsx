@@ -318,3 +318,106 @@ export function MakeTeamForm(p: { act: Act; v: GroupView; me: string | null; onD
     </div>
   );
 }
+
+// ----------------------------------------------------------------- rename and close by decision (protocol0 0.2)
+
+/**
+ * On the constitution page of a real group: propose a new name, or propose to close the group with a second
+ * button to confirm. A group on protocol0 0.1 shows 1 line and a button that proposes the move to 0.2 instead.
+ */
+export function GroupMoves(p: { act: Act; v: GroupView; target: { version: string; code: string } | undefined; onProposed: (code: string) => void }) {
+  const W = words.keep.con;
+  const v = p.v;
+  const [mode, setMode] = useState<'none' | 'rename' | 'close'>('none');
+  const [name, setName] = useState('');
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const run = async (a: Action) => {
+    setBusy(true);
+    try {
+      const res = await p.act(a);
+      if (res.ok && res.code) {
+        setMode('none');
+        setName('');
+        setErr(null);
+        p.onProposed(res.code);
+      } else setErr(res.error ?? 'refused');
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : 'refused');
+    } finally {
+      setBusy(false);
+    }
+  };
+  const body: BodyRef = v.community ? { type: 'community' } : { type: 'group', id: v.groups[0]?.id };
+
+  if (v.settings.protocol.version !== '0.2') {
+    return (
+      <div className="dk-note" data-testid="con.move">
+        <div data-testid="con.moveLine">{W.move.line}</div>
+        <ErrorBox err={err} testId="con.moveError" />
+        <div className="dk-actions" style={{ marginTop: 10 }}>
+          <Button
+            kind="second"
+            testId="con.moveButton"
+            disabled={busy || !p.target}
+            onClick={() => p.target && void run({ type: 'propose', change: { type: 'constitution', settings: { protocol: { ...p.target } } }, title: W.move.title, body })}
+          >
+            {W.move.button}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const sendName = () => {
+    const trimmed = name.trim();
+    const size = [...trimmed].length;
+    if (size < 1 || size > 60) return setErr(W.rename.need);
+    if (trimmed === v.name) return setErr(W.rename.same);
+    void run({ type: 'rename', name: trimmed, title: W.rename.title(trimmed) });
+  };
+
+  return (
+    <div data-testid="con.moves" style={{ marginTop: 12 }}>
+      {mode === 'rename' ? (
+        <div className="dk-note" data-testid="con.renameForm">
+          <label className="col" style={{ gap: 4, maxWidth: 420 }}>
+            <span className="small">{W.rename.head}</span>
+            <input className="field" value={name} placeholder={W.rename.hint} onChange={(e) => setName(e.target.value)} data-testid="con.renameName" aria-label={W.rename.field} />
+          </label>
+          <ErrorBox err={err} testId="con.renameError" />
+          <div className="dk-actions" style={{ marginTop: 10 }}>
+            <Button testId="con.renameSend" disabled={busy} onClick={sendName}>
+              {W.rename.send}
+            </Button>
+            <Button kind="second" testId="con.renameCancel" onClick={() => { setMode('none'); setErr(null); }}>
+              {W.cancel}
+            </Button>
+          </div>
+        </div>
+      ) : mode === 'close' ? (
+        <div className="dk-note" data-testid="con.closeConfirm">
+          <div data-testid="con.closeLine">{W.close.line}</div>
+          <ErrorBox err={err} testId="con.closeError" />
+          <div className="dk-actions" style={{ marginTop: 10 }}>
+            <Button testId="con.closeYes" disabled={busy} onClick={() => void run({ type: 'close', title: W.close.title })}>
+              {W.close.confirm}
+            </Button>
+            <Button kind="second" testId="con.closeCancel" onClick={() => { setMode('none'); setErr(null); }}>
+              {W.cancel}
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="dk-actions">
+          <Button kind="second" testId="con.rename" onClick={() => setMode('rename')}>
+            {W.rename.button}
+          </Button>
+          <Button kind="second" testId="con.close" onClick={() => setMode('close')}>
+            {W.close.button}
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}

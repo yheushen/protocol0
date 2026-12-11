@@ -128,3 +128,40 @@ export function constitutionBefore(v: GroupView, p: ProposalView): string | null
   const at = [...page.versions].reverse().find((x) => x.at <= p.time);
   return at ? at.content : null;
 }
+
+/**
+ * The name of the group before a rename (protocol0 0.2). An open rename is read against the name now. A rename that
+ * passed or closed is read against the name of its moment, counted from the name of the first entry and each rename
+ * that passed (and each one an objection undid).
+ */
+export function nameBefore(v: GroupView, start: string | null, p: ProposalView): string | null {
+  if (p.change.type !== 'group.rename') return null;
+  if (p.status === 'open') return v.name;
+  if (start === null) return null;
+  const no = new Map(v.entries.map((e) => [e.code, e.number]));
+  const until = p.decidedBy ? no.get(p.decidedBy) : no.get(p.code);
+  if (until === undefined) return null;
+  const events: { at: number; q: ProposalView; undo: boolean }[] = [];
+  for (const q of v.proposals) {
+    if (q.change.type !== 'group.rename' || !q.decidedBy) continue;
+    const at = no.get(q.decidedBy);
+    if (at !== undefined) events.push({ at, q, undo: false });
+    if (q.status === 'undone') {
+      const o = v.proposals.find((x) => x.change.type === 'object' && x.change.target === q.code && x.status === 'decided' && x.decidedBy);
+      const back = o?.decidedBy ? no.get(o.decidedBy) : undefined;
+      if (back !== undefined) events.push({ at: back, q, undo: true });
+    }
+  }
+  events.sort((a, b) => a.at - b.at);
+  let name = start;
+  const before = new Map<string, string>();
+  for (const e of events) {
+    if (p.decidedBy ? e.at >= until : e.at > until) break;
+    if (e.undo) name = before.get(e.q.code) ?? name;
+    else {
+      before.set(e.q.code, name);
+      name = (e.q.change as { name: string }).name.trim();
+    }
+  }
+  return name;
+}

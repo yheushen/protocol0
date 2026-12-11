@@ -26,6 +26,8 @@ export function Members({ data, route, act }: Props) {
   const [code, setCode] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // A member who left, or a closed group, reads only (canWrite comes false from the service then).
+  const canAct = v.canWrite && v.me.role === 'member';
   const selRef = useRef<HTMLDivElement | null>(null);
 
   // A link from search names 1 member: show the whole list and bring that row into view.
@@ -71,20 +73,24 @@ export function Members({ data, route, act }: Props) {
     <div className="b-screen b-mem" data-testid="screen-members">
       {network ? (
         <HeadAction>
-          <button className="btn second b-btn mid" data-testid="mem.makeCode" onClick={() => void makeCode()}>
-            <Icon icon={Link2} colour="#31333f" size={15} />
-            {W.invite}
-          </button>
+          {canAct && (
+            <button className="btn second b-btn mid" data-testid="mem.makeCode" onClick={() => void makeCode()}>
+              <Icon icon={Link2} colour="#31333f" size={15} />
+              {W.invite}
+            </button>
+          )}
         </HeadAction>
       ) : (
         <div className="b-mem-top">
           <div className="text" data-testid="mem.line">
             {W.countLine({ name: v.name, count: members.length, people: people.people, person: people.person })}
           </div>
-          <button className="btn second b-btn mid" data-testid="mem.makeCode" onClick={() => void makeCode()}>
-            <Icon icon={Link2} colour="#31333f" size={15} />
-            {W.invite}
-          </button>
+          {canAct && (
+            <button className="btn second b-btn mid" data-testid="mem.makeCode" onClick={() => void makeCode()}>
+              <Icon icon={Link2} colour="#31333f" size={15} />
+              {W.invite}
+            </button>
+          )}
         </div>
       )}
       <div className="b-mem-cols">
@@ -161,7 +167,7 @@ export function Members({ data, route, act }: Props) {
                     </div>
                   )}
                   {signed && <div className="b-card-text" data-testid="mem.signed">{W.guestYouSigned}</div>}
-                  {!!me && (
+                  {!!me && canAct && (
                     <div className="b-card-actions">
                       {p && !signed && (
                         <button className="btn b-btn mid wide" data-testid="mem.sign" onClick={() => void run({ type: 'sign', proposal: p.code })}>
