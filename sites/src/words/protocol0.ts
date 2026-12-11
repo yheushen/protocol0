@@ -123,7 +123,7 @@ export const spec = {
     },
   ],
   standsTitle: 'Where it stands',
-  standsText: 'protocol0 is at version 0.2 and nobody outside the project has reviewed it yet. Its first pilot will run with 5 to 10 people.',
+  standsText: 'protocol0 is at version 0.2 and nobody outside the project has reviewed it yet. A first group of 7 people used it together on 11 December 2026.',
   standsLink: 'Read what it cannot do yet',
 
   // 2 Quick start
@@ -235,7 +235,7 @@ export const spec = {
   limitItems: [
     { n: '9.1', title: 'It runs a fixed set of rules', text: 'protocol0 checks a fixed set of rule kinds. It cannot run rule code that a community writes for itself.' },
     { n: '9.2', title: 'It cannot erase an entry', text: 'A hidden post loses its words in every copy and its entry stays in the record. Nobody can remove the entry from all the copies.' },
-    { n: '9.3', title: 'It is new', text: 'No real community has used protocol0 so far. The first pilot with a small group comes after the next build.' },
+    { n: '9.3', title: 'It is new', text: 'One group of 7 people has used protocol0, through Pubstad, on 11 December 2026. No community has run on it day to day yet.' },
   ],
   limitsMore: 'Read the threat model',
 

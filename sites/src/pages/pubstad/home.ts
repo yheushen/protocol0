@@ -133,6 +133,26 @@ ${cases}
 </section>`;
 }
 
+/** The first group: 6 facts from its record, in the card pattern of the limits part. */
+function firstGroup(): string {
+  const g = W.firstGroup;
+  const items = g.items
+    .map(
+      (it) => `<article class="limit">
+<h3>${esc(it.title)}</h3>
+<p>${esc(it.text)}</p>
+</article>`,
+    )
+    .join('\n');
+  return `<section class="sec sec-white" id="first-group">
+<h2>${esc(g.title)}</h2>
+<p class="lead">${esc(g.lead)}</p>
+<div class="limits-grid">
+${items}
+</div>
+</section>`;
+}
+
 function rights(): string {
   const r = W.rights;
   const cards = r.items
@@ -271,5 +291,5 @@ export default {
   css: ['home.css', 'home-why.css'],
   footer: 'full',
   // Every town block takes the width of the app (sites/src/lib/towns.ts).
-  body: () => withTownCols([hero(), why(), rights(), apps(), kits(), pilot(), limits(), closing()].join('\n')),
+  body: () => withTownCols([hero(), why(), firstGroup(), rights(), apps(), kits(), pilot(), limits(), closing()].join('\n')),
 } satisfies Page;

@@ -74,7 +74,9 @@ for (const width of [1440, 390]) {
     });
     expect(part, 'the page has a part with the id why').not.toBeNull();
     expect(part!.afterHero, 'the part comes right after the first screen (the hero with the film)').toBe(true);
-    expect(part!.nextId, 'the 6 rights follow the part').toBe('rights');
+    // Run 16: the first group now comes right after the part, and the 6 rights follow it.
+    expect(part!.nextId, 'the first group follows the part').toBe('first-group');
+    expect(await page.evaluate(() => document.getElementById('first-group')?.nextElementSibling?.id), 'the 6 rights follow the first group').toBe('rights');
     expect(part!.h2).toBe('A platform can take a community away from its members');
     expect(part!.background, 'the grey band #f7f8fa').toBe('rgb(247, 248, 250)');
     expect(part!.links.map((l) => l.href), 'exactly the 2 sources, in this order').toEqual(SOURCES);
