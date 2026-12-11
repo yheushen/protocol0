@@ -313,8 +313,6 @@ Start a group</div>\
 <div class="r4">\
 <span class="r111 bal">\
 Flood Relief Network</span>\
-<span class="r112 bal">\
-Decide kit</span>\
 </div>\
 <div class="r113 bal">\
 A network of 6 town groups with 214 volunteers</div>\
@@ -805,8 +803,6 @@ Open</div>\
 <div class="r4">\
 <span class="r111 bal">\
 Bay Fishers Co-op</span>\
-<span class="r133 bal">\
-Talk kit</span>\
 </div>\
 <div class="r113 bal">\
 A co-op of 60 fishing families who share 1 bay</div>\
@@ -965,8 +961,6 @@ Open</div>\
 <div class="r4">\
 <span class="r111 bal">\
 Greenfield Land Trust</span>\
-<span class="r148 bal">\
-Keep kit</span>\
 </div>\
 <div class="r113 bal">\
 A trust of 150 households who own land together</div>\
@@ -1315,8 +1309,6 @@ Open</div>\
 <div class="r4">\
 <span class="r111 bal">\
 Riders Forum</span>\
-<span class="r133 bal">\
-Talk kit</span>\
 </div>\
 <div class="r113 bal">\
 An online group of 300 delivery riders in 1 city, with 12 moderators</div>\
@@ -1391,8 +1383,6 @@ Open</div>\
 <div class="r4">\
 <span class="r111 bal">\
 Renters Forum</span>\
-<span class="r133 bal">\
-Talk kit</span>\
 </div>\
 <div class="r113 bal">\
 An online group of 12 renters in 1 city</div>\
@@ -1453,8 +1443,6 @@ Open</div>\
 <div class="r4">\
 <span class="r111 bal">\
 Scam List Central</span>\
-<span class="r148 bal">\
-Keep kit</span>\
 </div>\
 <div class="r113 bal">\
 A group of 5 members inside a network of 5 groups</div>\
@@ -2013,8 +2001,6 @@ d12923</span>\
 <div class="r4">\
 <span class="r279 bal">\
 Flood Relief Network</span>\
-<span class="r112 bal">\
-Decide kit</span>\
 </div>\
 <div class="r113 bal">\
 A network of 6 towns that runs protocol0 0.1 with the code 5b8e21.</div>\
@@ -3455,7 +3441,6 @@ Greenfield Land Trust</span>\
 <div class="f22">\
 <div class="f37">\
 <span class="f59 bal">Riders Forum</span>\
-<span class="f39 bal">Talk kit</span>\
 </div>\
 <div class="f40">An online group of 300 delivery riders in 1 city, with 12 moderators. It opens on talk.</div>\
 </div>\
@@ -4380,7 +4365,6 @@ Greenfield Land Trust</span>\
 <div class="f22">\
 <div class="f37">\
 <span class="f59 bal">Riders Forum</span>\
-<span class="f39 bal">Talk kit</span>\
 </div>\
 <div class="f40">The record of 565 entries</div>\
 </div>\
@@ -5369,8 +5353,6 @@ d12923</span>\
 <div class="r4">\
 <span class="r279 bal">\
 Riders Forum</span>\
-<span class="r133 bal">\
-Talk kit</span>\
 </div>\
 <div class="r113 bal">\
 An online group of 300 delivery riders in 1 city, with 12 moderators. It opens on talk.</div>\

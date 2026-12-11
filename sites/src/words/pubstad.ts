@@ -8,7 +8,7 @@ export const layout = {
   nav: [
     { key: 'film', text: 'How it works', path: '/#film' },
     { key: 'rights', text: '6 rights', path: '/#rights' },
-    { key: 'kits', text: 'Kits', path: '/#kits' },
+    { key: 'kits', text: 'What you get', path: '/#kits' },
     { key: 'pilot', text: 'Pilot', path: '/pilot/' },
     { key: 'limits', text: 'Limits', path: '/#limits' },
   ],
@@ -21,7 +21,7 @@ export const layout = {
   footerColProtocol0: 'protocol0',
   footerFilm: 'How it works',
   footerRights: '6 rights',
-  footerKits: 'Kits',
+  footerKits: 'What you get',
   footerDownload: 'Download',
   footerLimits: 'What the code cannot do',
   footerPrivacy: 'Privacy',
@@ -151,12 +151,12 @@ export const home = {
   },
 
   kits: {
-    title: 'Start with a kit',
-    lead: 'Every community can talk, decide and keep pages. The kit you pick decides which of the 3 opens first.',
+    title: 'Every group comes ready',
+    lead: 'Every group starts with talk, decide and keep. It opens with the sub chats General and Newcomers and the page Our list.',
     items: [
-      { title: 'Talk kit', text: 'Members talk in sub chats and in smaller sub chats inside them.' },
-      { title: 'Decide kit', text: 'Members propose and sign decisions and each square shows 1 member.' },
-      { title: 'Keep kit', text: 'Members keep pages that change only by a decision of the group.' },
+      { title: 'Talk', text: 'Members talk in sub chats and in smaller sub chats inside them.' },
+      { title: 'Decide', text: 'Members propose and sign decisions and each square shows 1 member.' },
+      { title: 'Keep', text: 'Members keep pages that change only by a decision of the group.' },
     ],
   },
 
