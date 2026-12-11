@@ -256,7 +256,7 @@ test('Run 13 fix 6: the first name starts empty with a hint, and no key is made 
   }
 });
 
-// Run 15: rename and close, in a real group alone (1 of 1 decides at once).
+// Run 15: rename, close, leave and remove from this computer, in a real group alone (1 of 1 decides at once).
 
 test('Run 15: a real group renames itself by decision, and the decision shows the name before and after', async () => {
   const { app, page } = await launch();
@@ -335,6 +335,73 @@ test('Run 15: a closed group reads only, and the objection to the closing opens 
     await t('fo.draft').fill('Open again.');
     await t('fo.post').click();
     await expect(page.getByTestId('fo.posts-item').filter({ hasText: 'Open again.' })).toHaveCount(1);
+  } finally {
+    await app.close();
+  }
+});
+
+test('Run 15: Leave this group asks first, writes the leave, and the group then reads only', async () => {
+  const { app, page } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  try {
+    const id = await startAlone(page, 'Field test');
+    await t('tab-members').click();
+    await t('mem.leaveButton').click();
+    await expect(t('mem.leaveText')).toHaveText('You stop being a member of this group. Your copy stays on this computer, so you can still read it.');
+    // Cancel keeps everything.
+    await t('mem.leaveCancel').click();
+    await expect(t('mem.leaveText')).toHaveCount(0);
+    await t('mem.leaveButton').click();
+    await t('mem.leaveYes').click();
+    await expect(t('mem.left')).toHaveText('You left this group. You can read it and you write nothing here.');
+    await expect(t('head.leftLine')).toHaveText('You left this group. You can read it and you write nothing here.');
+    await expect(t('mem.makeCode')).toHaveCount(0);
+    const v = (await bridge<GroupData>(page, 'group', id)).view;
+    expect(v.me.role).toBe('left');
+    expect(v.entries.some((e) => e.kind === 'leave')).toBe(true);
+    await t('tab-talk').click();
+    await t('ft.general').click();
+    await expect(t('fo.draft')).toHaveCount(0);
+    await t('tab-keep').click();
+    await expect(t('pg.add')).toHaveCount(0);
+  } finally {
+    await app.close();
+  }
+});
+
+test('Run 15: Remove from this computer asks first, moves the record out, and Bring back on You moves it back', async () => {
+  const { app, page, dirs } = await launch();
+  const t = (id: string) => page.getByTestId(id);
+  const { existsSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  try {
+    const id = await startAlone(page, 'Field test');
+    const entries = (await bridge<GroupData>(page, 'group', id)).view.entries.length;
+    const shared = join(dirs.home, 'records', id);
+    expect(existsSync(shared)).toBe(true);
+    await t('nav.groups').click();
+    await t('g.remove').click();
+    await expect(t('g.removeText')).toHaveText('Your copy of this group leaves this computer. The other members keep theirs, and you stay on the member list unless you leave.');
+    await t('g.removeCancel').click();
+    await expect(t('g.removeText')).toHaveCount(0);
+    await t('g.remove').click();
+    await t('g.removeYes').click();
+    await expect(t('g.extra-item')).toHaveCount(0);
+    await expect(t(`side.group.${id.slice(0, 8)}`)).toHaveCount(0);
+    expect(existsSync(shared)).toBe(false);
+    expect(existsSync(join(dirs.data, 'removed', id))).toBe(true);
+    // The page You lists it, with Bring back.
+    await t('nav.you').click();
+    await expect(t('y.removed-item')).toHaveCount(1);
+    await expect(t('y.removed-item')).toContainText('Field test');
+    await t('y.bringBack').click();
+    await expect(t('y.removed-item')).toHaveCount(0);
+    await expect(t('y.removedNone')).toBeVisible();
+    expect(existsSync(shared)).toBe(true);
+    await t('nav.groups').click();
+    await expect(t('g.extra-item')).toContainText('Field test');
+    // Removing wrote no entry.
+    expect((await bridge<GroupData>(page, 'group', id)).view.entries.length).toBe(entries);
   } finally {
     await app.close();
   }

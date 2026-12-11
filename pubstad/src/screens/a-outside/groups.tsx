@@ -99,6 +99,22 @@ function GroupCard(p: {
 
 export function Groups(p: ScreenProps) {
   const [busy, setBusy] = useState(false);
+  // the real group whose remove step is open, and what went wrong
+  const [removing, setRemoving] = useState<string | null>(null);
+  const [removeError, setRemoveError] = useState<string | null>(null);
+  const R = W.remove;
+  const remove = async (id: string) => {
+    setBusy(true);
+    try {
+      p.setStatus(await api.invoke('removeFromComputer', id));
+      setRemoving(null);
+      setRemoveError(null);
+    } catch (e) {
+      setRemoveError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
   const ex = useExamples(p);
   const cardOf = (example: string) => p.status.groups.find((g) => g.example === example);
   const go = (id: string, kit: string) => p.nav({ screen: 'group', id, tab: firstTab(kit) });
@@ -164,7 +180,8 @@ export function Groups(p: ScreenProps) {
   if (forumWait && rv) waits.push({ id: rv.id, text: W.waitForum({ join: joinWait ? miaName : null, hide: hideWait }) });
   if (netWait && net && sv) waits.push({ id: sv.id, text: W.waitNet(net.no) });
 
-  const others = p.status.groups.filter((g) => !g.example).slice(-4);
+  // every real group, each with its own step to remove it from this computer
+  const others = p.status.groups.filter((g) => !g.example);
   const none = p.status.groups.length === 0;
 
   return (
@@ -360,15 +377,47 @@ export function Groups(p: ScreenProps) {
               {W.otherHeading}
             </h2>
             {others.map((g) => (
-              <button key={g.id} className="o-extra" data-testid="g.extra-item" onClick={() => go(g.id, g.kit)}>
-                <GroupMark code={g.id} example={g.example} size={24} />
-                <div style={{ minWidth: 0 }}>
-                  <div data-testid={`open-group-${g.id}`} className="text" style={{ fontWeight: 600 }}>
-                    {g.name}
+              <div key={g.id} data-testid="g.extra-row" data-group={g.id}>
+                <button className="o-extra" data-testid="g.extra-item" onClick={() => go(g.id, g.kit)}>
+                  <GroupMark code={g.id} example={g.example} size={24} />
+                  <div style={{ minWidth: 0 }}>
+                    <div data-testid={`open-group-${g.id}`} className="text" style={{ fontWeight: 600 }}>
+                      {g.name}
+                    </div>
+                    <div className="small">{W.otherKind({ members: g.memberCount, kit: g.kit === 'none' ? null : KITS[g.kit], setting: W.settings[g.setting] ?? g.setting, role: g.role })}</div>
                   </div>
-                  <div className="small">{W.otherKind({ members: g.memberCount, kit: g.kit === 'none' ? null : KITS[g.kit], setting: W.settings[g.setting] ?? g.setting, role: g.role })}</div>
-                </div>
-              </button>
+                </button>
+                {removing === g.id ? (
+                  <div className="note" style={{ margin: '4px 0 8px 34px', padding: '10px 12px', fontSize: 14 }} data-testid="g.removeConfirm">
+                    <div data-testid="g.removeText">{R.text}</div>
+                    {removeError && (
+                      <div className="refused-box" style={{ marginTop: 8 }} data-testid="g.removeError">
+                        {removeError}
+                      </div>
+                    )}
+                    <div className="row" style={{ gap: 8, marginTop: 10 }}>
+                      <button className="btn small" data-testid="g.removeYes" disabled={busy} onClick={() => void remove(g.id)}>
+                        {R.confirm}
+                      </button>
+                      <button className="btn second small" data-testid="g.removeCancel" onClick={() => setRemoving(null)}>
+                        {R.cancel}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    className="o-link"
+                    style={{ margin: '0 0 8px 34px', fontSize: 13 }}
+                    data-testid="g.remove"
+                    onClick={() => {
+                      setRemoving(g.id);
+                      setRemoveError(null);
+                    }}
+                  >
+                    {R.button}
+                  </button>
+                )}
+              </div>
             ))}
           </div>
         )}

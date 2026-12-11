@@ -496,6 +496,42 @@ export function You(p: Props) {
             )}
           </div>
         </div>
+        <div className="o-card" data-testid="y.removed">
+          <h2 className="o-card-title">{w.removed.heading}</h2>
+          {(p.status.removed ?? []).length === 0 && (
+            <div className="o-sub" style={{ marginTop: 4 }} data-testid="y.removedNone">
+              {w.removed.none}
+            </div>
+          )}
+          {(p.status.removed ?? []).map((r) => (
+            <div className="o-computer" key={r.id} data-testid="y.removed-item" data-group={r.id}>
+              <span className="o-computer-icon">
+                <GroupMark code={r.id} size={24} />
+              </span>
+              <div className="o-computer-text">
+                <div className="text" style={{ fontWeight: 600 }}>
+                  {r.name}
+                </div>
+                <div className="o-tiny">{w.removed.when(fmt.day(r.removedAt))}</div>
+              </div>
+              <Btn
+                kind="second"
+                size="eq-s"
+                testId="y.bringBack"
+                onClick={async () => {
+                  setError('');
+                  try {
+                    p.setStatus(await api.invoke('bringBack', r.id));
+                  } catch (e) {
+                    setError(reason(e));
+                  }
+                }}
+              >
+                {w.removed.back}
+              </Btn>
+            </div>
+          ))}
+        </div>
         <SettingsPanel {...p} />
         {error && (
           <div className="refused-box" data-testid="y.error">

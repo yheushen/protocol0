@@ -26,6 +26,7 @@ export function Members({ data, route, act }: Props) {
   const [code, setCode] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState(false);
   // A member who left, or a closed group, reads only (canWrite comes false from the service then).
   const canAct = v.canWrite && v.me.role === 'member';
   const selRef = useRef<HTMLDivElement | null>(null);
@@ -206,6 +207,41 @@ export function Members({ data, route, act }: Props) {
             <div className="b-block-head" style={{ fontSize: 14, fontWeight: 600 }}>{network ? W.removeHeadNet : W.removeHead}</div>
             <div className="b-card-body" data-testid="mem.remove">{network ? W.removeTextNet : W.removeText({ needed: needAdd, body: people.body })}</div>
           </div>
+          {!data.example && canAct && (
+            <div className="b-card" data-testid="mem.leave">
+              <div className="b-block-head" style={{ fontSize: 14, fontWeight: 600 }}>{W.leave.head}</div>
+              {leaving ? (
+                <>
+                  <div className="b-card-body" data-testid="mem.leaveText">{W.leave.text}</div>
+                  <div className="b-card-actions">
+                    <button
+                      className="btn b-btn mid wide"
+                      data-testid="mem.leaveYes"
+                      onClick={() =>
+                        void run({ type: 'leave' }).then(() => setLeaving(false))
+                      }
+                    >
+                      {W.leave.confirm}
+                    </button>
+                    <button className="btn second b-btn mid wide" data-testid="mem.leaveCancel" onClick={() => setLeaving(false)}>
+                      {W.leave.cancel}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="b-card-actions">
+                  <button className="btn second b-btn mid wide" data-testid="mem.leaveButton" onClick={() => setLeaving(true)}>
+                    {W.leave.button}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+          {!data.example && v.me.role === 'left' && (
+            <div className="b-card grey" data-testid="mem.left">
+              <div className="b-card-body">{W.leave.left}</div>
+            </div>
+          )}
         </div>
       </div>
     </div>

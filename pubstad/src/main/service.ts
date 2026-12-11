@@ -1,6 +1,6 @@
 // The service behind the bridge. It holds the user's key and the copies of the groups,
 // stores records as plain files in the shared protocol0 folder, and runs every action through protocol0.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   ready,
@@ -27,7 +27,7 @@ import {
 } from 'protocol0';
 import { entropyToMnemonic, mnemonicToEntropy, validateMnemonic } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english.js';
-import type { Action, ActResult, Api, ApiName, AppSettings, AppStatus, GroupCard, GroupData, Kit, NoticeLine, StartGroupInput, UpdateCheck } from '../shared/api';
+import type { Action, ActResult, Api, ApiName, AppSettings, AppStatus, GroupCard, GroupData, Kit, NoticeLine, RemovedGroup, StartGroupInput, UpdateCheck } from '../shared/api';
 import { exportStudyCounts } from './study';
 import { checkUpdates } from './updates';
 import { SafeKeyStore } from './keystore';
@@ -116,6 +116,7 @@ export class Service {
   }
 
   private async load(): Promise<void> {
+    if (existsSync(this.removedFile())) this.removed = JSON.parse(readFileSync(this.removedFile(), 'utf8')) as RemovedGroup[];
     if (existsSync(this.hintFile())) this.hints = JSON.parse(readFileSync(this.hintFile(), 'utf8')) as Record<string, string[]>;
     if (existsSync(this.meFile())) {
       const read = JSON.parse(readFileSync(this.meFile(), 'utf8')) as MeFile & { email?: string };
@@ -183,6 +184,89 @@ export class Service {
     return join(this.dataDir, 'relay-hints.json');
   }
 
+  // ----- groups removed from this computer: their record folders wait in the Pubstad data folder
+
+  private removed: RemovedGroup[] = [];
+  /** Syncs of 1 copy that have not finished yet. A removal waits for them, so no sync writes the folder back. */
+  private inflight = 0;
+
+  private removedDir(): string {
+    return join(this.dataDir, 'removed');
+  }
+
+  private removedFile(): string {
+    return join(this.dataDir, 'removed.json');
+  }
+
+  private saveRemoved(): void {
+    writeFileSync(this.removedFile(), JSON.stringify(this.removed, null, 2));
+  }
+
+  /** Moves a folder, and copies it when the 2 places are on different disks. */
+  private moveDir(from: string, to: string): void {
+    rmSync(to, { recursive: true, force: true });
+    try {
+      renameSync(from, to);
+    } catch {
+      cpSync(from, to, { recursive: true });
+      rmSync(from, { recursive: true, force: true });
+    }
+  }
+
+  private async quiet(): Promise<void> {
+    while (this.syncing || this.inflight > 0) await new Promise((r) => setTimeout(r, 50));
+  }
+
+  /**
+   * Takes the copy of a real group off this computer: its record folder moves out of the shared protocol0 folder
+   * into the Pubstad data folder, it stops syncing and leaves the list. It writes no entry, so the other members
+   * keep their copies and the user stays on the member list.
+   */
+  async removeFromComputer(id: string): Promise<AppStatus> {
+    const c = this.copy(id);
+    if (this.isExample(c)) throw new ProtocolError(words.outside.groups.remove.example);
+    await this.quiet();
+    this.syncing = true;
+    try {
+      this.folder.save(c);
+      const name = c.view().name;
+      this.copies.delete(id);
+      mkdirSync(this.removedDir(), { recursive: true });
+      this.moveDir(join(this.home, 'records', id), join(this.removedDir(), id));
+      this.removed = [...this.removed.filter((r) => r.id !== id), { id, name, removedAt: Date.now() }];
+      this.saveRemoved();
+    } finally {
+      this.syncing = false;
+    }
+    this.changed();
+    return this.status();
+  }
+
+  /** Moves a removed copy back into the shared protocol0 folder and opens it again. */
+  async bringBack(id: string): Promise<AppStatus> {
+    const r = this.removed.find((x) => x.id === id);
+    if (!r) throw new Error('no such removed group');
+    await this.quiet();
+    this.syncing = true;
+    try {
+      const from = join(this.removedDir(), id);
+      const to = join(this.home, 'records', id);
+      if (existsSync(to)) {
+        // another app put the record back meanwhile: the entries of the removed copy join it
+        const back = new FolderStore(this.removedDir());
+        await this.folder.push(id, (await back.pull(id, 0)).items);
+        rmSync(from, { recursive: true, force: true });
+      } else if (existsSync(from)) this.moveDir(from, to);
+      this.removed = this.removed.filter((x) => x.id !== id);
+      this.saveRemoved();
+      await this.loadRecord(id);
+    } finally {
+      this.syncing = false;
+    }
+    this.changed();
+    return this.status();
+  }
+
   private addHint(id: string, relay: string): void {
     this.hints[id] = [...new Set([...(this.hints[id] ?? []), relay])];
     writeFileSync(this.hintFile(), JSON.stringify(this.hints));
@@ -208,7 +292,7 @@ export class Service {
       for (const id of this.folder.records()) if (!this.copies.has(id)) if (await this.loadRecord(id)) any = true;
       for (const copy of this.copies.values()) {
         const r = await sync(copy, this.transports(copy));
-        if (r.received > 0) {
+        if (r.received > 0 && this.copies.has(copy.id)) {
           this.save(copy);
           this.notify.check(copy.view());
           any = true;
@@ -242,6 +326,7 @@ export class Service {
       protocol: { ...PROTOCOL },
       protocols: VERSIONS.map((x) => ({ ...x })),
       apps: this.me?.apps ?? [],
+      removed: [...this.removed],
     };
   }
 
@@ -455,15 +540,18 @@ export class Service {
   }
 
   private async syncOne(c: Copy): Promise<void> {
+    this.inflight++;
     try {
       const r = await sync(c, this.transports(c));
-      if (r.received > 0) {
+      if (r.received > 0 && this.copies.has(c.id)) {
         this.save(c);
         this.notify.check(c.view());
         this.changed();
       }
     } catch {
       // the timer tries again
+    } finally {
+      this.inflight--;
     }
   }
 

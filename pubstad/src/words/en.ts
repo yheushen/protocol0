@@ -52,10 +52,11 @@ export const words = {
       examples: L('Examples'),
       madeUp: L('Made up'),
     },
-    // a group that a decision closed (run 15)
+    // a group that a decision closed, and a group the user left (run 15)
     closed: {
       tag: L('Closed'),
       line: (no: number) => `Decision ${n(no)} closed this group. Members can still object to it in Decide.`,
+      left: 'You left this group. You can read it and you write nothing here.',
     },
     // the band at the top of an example group
     exampleBand: {
@@ -183,6 +184,14 @@ export const words = {
     },
     // Your groups
     groups: {
+      // take a real group off this computer (run 15)
+      remove: {
+        button: L('Remove from this computer'),
+        text: 'Your copy of this group leaves this computer. The other members keep theirs, and you stay on the member list unless you leave.',
+        confirm: L('Yes remove it'),
+        cancel: L('Cancel'),
+        example: 'Example groups leave this computer from the page You, all 6 at once.',
+      },
       none: 'No group is on this computer yet. Start a community, join one with a code, or open the example groups to look around.',
       forumCard: (members: number) => `An online group of ${n(members)} renters in 1 city`,
       floodCard: (members: number, towns: number) => `A network of ${n(towns)} town groups with ${n(members)} volunteers`,
@@ -299,6 +308,13 @@ export const words = {
     },
     // You
     you: {
+      // groups taken off this computer (run 15)
+      removed: {
+        heading: L('Removed groups'),
+        none: 'No group has been removed from this computer.',
+        back: L('Bring back'),
+        when: L((day: string) => `Removed on ${day}`),
+      },
       shortCode: L('Your key has the short code'),
       madeOn: (day: string) => `This computer made your key on ${day} and it never leaves your computers.`,
       computersHeading: L('Computers linked to your key'),
@@ -599,6 +615,15 @@ export const words = {
       unknownPage: L('a page'),
     },
     members: {
+      // leave the group (run 15)
+      leave: {
+        head: L('Leave this group'),
+        button: L('Leave this group'),
+        text: 'You stop being a member of this group. Your copy stays on this computer, so you can still read it.',
+        confirm: L('Yes leave the group'),
+        cancel: L('Cancel'),
+        left: 'You left this group. You can read it and you write nothing here.',
+      },
       countLine: (o: { name: string; count: number; people: string; person: string }) =>
         `${o.name} has ${n(o.count)} ${o.people}, and each ${o.person} holds 1 signature.`,
       invite: L('Invite with a code'),

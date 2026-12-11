@@ -1,7 +1,7 @@
-// Run 15: rename and close, on the service behind the bridge.
+// Run 15: rename, close, leave and remove from this computer, on the service behind the bridge.
 // Electron is replaced by a stub. The key lives in a plain test key file in a folder that the test deletes at the end.
 import { it, expect, vi, beforeAll, afterAll } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { ready, Copy, FileKeyStore, FolderStore, PROTOCOL_0_1, PROTOCOL_0_2 } from 'protocol0';
 import type { StartGroupInput } from '../src/shared/api';
@@ -79,4 +79,39 @@ it('Run 15: a group of protocol0 0.1 moves to 0.2 by a constitution change, then
   expect(svc.group(id).view.settings.protocol).toEqual(PROTOCOL_0_2);
   expect(svc.act(id, { type: 'rename', name: 'New name', title: 'Rename' }).ok).toBe(true);
   expect(svc.group(id).view.name).toBe('New name');
+});
+
+it('Run 15: a member who leaves reads only', async () => {
+  const svc = await serviceAt('leave');
+  svc.makeKey('Pia');
+  const id = svc.startGroup({ name: 'Garden', threshold: 'half', inside: false } as StartGroupInput).id;
+  expect(svc.act(id, { type: 'leave' }).ok).toBe(true);
+  const v = svc.group(id).view;
+  expect(v.me.role).toBe('left');
+  expect(v.canWrite).toBe(false);
+});
+
+it('Run 15: remove from this computer moves the record out of the shared folder, writes no entry, and Bring back moves it back', async () => {
+  const names = dirsOf('remove');
+  const svc = await serviceAt('remove');
+  svc.makeKey('Pia');
+  const id = svc.startGroup({ name: 'Garden', threshold: 'half', inside: false } as StartGroupInput).id;
+  const entries = svc.group(id).view.entries.length;
+  const shared = join(names.home, 'records', id);
+  expect(existsSync(shared)).toBe(true);
+  const after = await svc.removeFromComputer(id);
+  expect(existsSync(shared)).toBe(false);
+  expect(existsSync(join(names.dataDir, 'removed', id))).toBe(true);
+  expect(after.groups.some((g) => g.id === id)).toBe(false);
+  expect(after.removed.map((r) => [r.id, r.name])).toEqual([[id, 'Garden']]);
+  // A new start of the app keeps it removed.
+  const again = await serviceAt('remove');
+  expect(again.status().groups.some((g) => g.id === id)).toBe(false);
+  expect(again.status().removed).toHaveLength(1);
+  const back = await again.bringBack(id);
+  expect(existsSync(shared)).toBe(true);
+  expect(back.removed).toHaveLength(0);
+  expect(back.groups.some((g) => g.id === id)).toBe(true);
+  // No entry was written by removing it.
+  expect(again.group(id).view.entries.length).toBe(entries);
 });

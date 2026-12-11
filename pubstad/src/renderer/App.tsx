@@ -189,6 +189,11 @@ export function App() {
               {W.closed.line(v.proposals.find((x) => x.code === v.closedBy)?.no ?? 0)}
             </p>
           )}
+          {!v.closed && v.me.role === 'left' && (
+            <p className="caption" data-testid="head.leftLine">
+              {W.closed.left}
+            </p>
+          )}
         </div>
         <div className="head-actions" id="head-actions" data-testid="head.actions" />
       </header>

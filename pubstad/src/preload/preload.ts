@@ -5,6 +5,7 @@ const NAMES = new Set([
   'status', 'makeKey', 'openExamples', 'group', 'act', 'startGroup', 'join', 'linkComputer', 'approveApp',
   'recoveryWords', 'restoreFromWords', 'attack', 'ask', 'helperTrySign', 'copyText', 'resetExamples',
   'removeExamples', 'settings', 'setSettings', 'notices', 'exportStudyCounts', 'checkUpdates',
+  'removeFromComputer', 'bringBack',
 ]);
 
 contextBridge.exposeInMainWorld('pubstad', {

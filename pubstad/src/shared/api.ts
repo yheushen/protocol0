@@ -36,6 +36,12 @@ export interface GroupCard {
   closed: boolean;
 }
 
+/** A group whose copy was moved off this computer, into the removed folder of the Pubstad data folder. */
+export interface RemovedGroup {
+  id: string;
+  name: string;
+  removedAt: number;
+}
 
 /** The kit of a group made before run 10. 'none' is a group that starts with talk and a page, and shows no kit. */
 export type Kit = 'talk' | 'decide' | 'keep' | 'empty' | 'none';
@@ -50,6 +56,8 @@ export interface AppStatus {
   /** Every version of protocol0 that this app runs. */
   protocols: { version: string; code: string }[];
   apps: { name: string; approvedAt: number }[];
+  /** The groups removed from this computer, which can come back. */
+  removed: RemovedGroup[];
 }
 
 export interface GroupData {
@@ -173,6 +181,10 @@ export interface Api {
   exportStudyCounts(id: string): { path: string; csv: string };
   /** E2: reads the latest release from UPDATE_ADDRESS, only when the user clicks. */
   checkUpdates(): UpdateCheck;
+  /** Moves the copy of a real group out of the shared protocol0 folder. It writes no entry. */
+  removeFromComputer(id: string): AppStatus;
+  /** Moves a removed copy back into the shared protocol0 folder. */
+  bringBack(id: string): AppStatus;
 }
 
 export type ApiName = keyof Api;
@@ -181,6 +193,7 @@ export const API_NAMES: ApiName[] = [
   'status', 'makeKey', 'openExamples', 'group', 'act', 'startGroup', 'join', 'linkComputer', 'approveApp',
   'recoveryWords', 'restoreFromWords', 'attack', 'ask', 'helperTrySign', 'copyText', 'resetExamples',
   'removeExamples', 'settings', 'setSettings', 'notices', 'exportStudyCounts', 'checkUpdates',
+  'removeFromComputer', 'bringBack',
 ];
 
 export interface Bridge {
