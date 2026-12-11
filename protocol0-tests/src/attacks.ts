@@ -1,4 +1,4 @@
-// All 15 attacks, in order.
+// All 17 attacks, in order.
 import { attack01 } from './attacks/a01-silent-copies.js';
 import { attack02 } from './attacks/a02-changed-entry.js';
 import { attack03 } from './attacks/a03-one-signature.js';
@@ -14,11 +14,14 @@ import { attack12 } from './attacks/a12-final.js';
 import { attack13 } from './attacks/a13-community.js';
 import { attack14 } from './attacks/a14-pause.js';
 import { attack15 } from './attacks/a15-rival-lists.js';
+import { attack16 } from './attacks/a16-rename-few.js';
+import { attack17 } from './attacks/a17-closed-group.js';
 import type { AttackResult } from './report.js';
 
 export const ATTACKS: (() => Promise<AttackResult>)[] = [
   attack01, attack02, attack03, attack04, attack05, attack06, attack07,
   attack08, attack09, attack10, attack11, attack12, attack13, attack14, attack15,
+  attack16, attack17,
 ];
 
 export { changedEntry } from './attacks/a02-changed-entry.js';

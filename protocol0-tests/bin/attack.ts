@@ -1,4 +1,4 @@
-// pnpm attack: runs the 15 attacks and prints a table for a reader who does not code.
+// pnpm attack: runs the 17 attacks and prints a table for a reader who does not code.
 import { ATTACKS } from '../src/attacks.js';
 
 const W = [26, 44, 70];
@@ -27,7 +27,7 @@ function row(cells: string[]): string {
 }
 
 const rule = '+' + W.map((w) => '-'.repeat(w + 2)).join('+') + '+';
-console.log('protocol0: the 15 attack tests\n');
+console.log(`protocol0: the ${ATTACKS.length} attack tests\n`);
 console.log(rule);
 console.log(row(['The test', 'What was tried', 'What every copy did']));
 console.log(rule.replace(/-/g, '='));
