@@ -21,8 +21,8 @@ for (const path of ['/tests/', '/']) {
   test(`the tests on ${path} match the attack files`, () => {
     const files = readdirSync(ATTACKS).filter((f) => /^a\d\d-.*\.ts$/.test(f)).sort();
     const tests = testsOn(path);
-    // Tests 1 to 15, each once. The tests page shows them in the 5 groups of the board, so the order is free.
-    expect(tests.map((t) => t.n).sort((a, b) => a - b)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
+    // Tests 1 to 17, each once. The tests page shows them in the 5 groups of the board, so the order is free.
+    expect(tests.map((t) => t.n).sort((a, b) => a - b)).toEqual(Array.from({ length: 17 }, (_, i) => i + 1));
     for (const t of tests.filter((t) => t.n <= 14)) {
       const want = 'a' + String(t.n).padStart(2, '0') + '-';
       expect(t.file, `test ${t.n} names its file`).not.toBeNull();

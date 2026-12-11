@@ -25,7 +25,7 @@ export const layout = {
   footerDownload: 'Download',
   footerLimits: 'What the code cannot do',
   footerPrivacy: 'Privacy',
-  footerTests: 'Run the 15 tests',
+  footerTests: 'Run the 17 tests',
   footerSecurity: 'Report a security problem',
   footerSite: 'protocol0.org',
   footerGithub: 'Code on GitHub',
@@ -102,7 +102,7 @@ export const home = {
     p0Title: 'On protocol0',
     p0Text: 'The members hold every copy of their community and no maker or host can switch it off. Moderators change only when enough members sign and the members can open their community in another app.',
     standsLabel: 'Where it stands.',
-    stands: 'protocol0 is at version 0.1 and nobody outside the project has reviewed it yet. Its first pilot will run with 5 to 10 people.',
+    stands: 'protocol0 is at version 0.2 and nobody outside the project has reviewed it yet. Its first pilot will run with 5 to 10 people.',
   },
 
   rights: {
@@ -215,13 +215,13 @@ export const download = {
     name: 'Mac',
     text: 'The file holds version 0.1 of Pubstad for Mac.',
     button: 'Download for Mac',
-    file: 'Pubstad-0.1.2-mac.zip',
+    file: 'Pubstad-0.1.3-mac.zip',
   },
   windows: {
     name: 'Windows',
     text: 'The file holds version 0.1 of Pubstad for Windows.',
     button: 'Download for Windows',
-    file: 'Pubstad-Setup-0.1.2.exe',
+    file: 'Pubstad-Setup-0.1.3.exe',
   },
   fileName: 'File name',
   fileCode: 'Code of the file',

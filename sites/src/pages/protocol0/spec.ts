@@ -210,8 +210,8 @@ ${people(W.refused, 'x', 'no')}
 
 function testsSection(): string {
   // The terminal shows what `pnpm attack` prints: each row is "N. Title" and "Held". A test without a file
-  // (test 15 today) has not run, so its row says it comes with the next build.
-  const all = Array.from({ length: 15 }, (_, i) => i + 1);
+  // has not run, so its row says it comes with the next build.
+  const all = Array.from({ length: 17 }, (_, i) => i + 1);
   const first = (n: number) => `${n}. ${T.items[n].title}`;
   const pad = Math.max(...all.filter((n) => T.items[n].file ?? attackFile(n)).map((n) => first(n).length)) + 3;
   const rows = all

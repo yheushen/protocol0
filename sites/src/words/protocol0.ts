@@ -52,7 +52,7 @@ export const layout = {
 export const spec = {
   title: 'protocol0 specification',
   description:
-    'This page specifies protocol0 as an open protocol for online communities with its 18 rules, the record, the 15 attack tests, the apps that run on it and what it cannot do yet.',
+    'This page specifies protocol0 as an open protocol for online communities with its 18 rules, the record, the 17 attack tests, the apps that run on it and what it cannot do yet.',
 
   // The index on the left (and the 2 columns of the phone).
   indexTitle: 'On this page',
@@ -63,7 +63,7 @@ export const spec = {
     rules: 'The 18 rules',
     record: 'The record',
     copies: 'Every copy checks',
-    tests: 'The 15 attack tests',
+    tests: 'The 17 attack tests',
     apps: 'Apps on protocol0',
     policykit: 'Inspired by PolicyKit',
     limits: 'What it cannot do yet',
@@ -72,7 +72,7 @@ export const spec = {
     docs: 'Read the documentation',
     github: 'Read the code on GitHub',
     npm: 'npm package',
-    tests: 'Run the 15 tests',
+    tests: 'Run the 17 tests',
     releases: 'Releases',
     threat: 'Threat model',
     security: 'Report a security problem',
@@ -85,7 +85,7 @@ export const spec = {
   intro:
     "Any app can run protocol0 for its communities. Each community keeps its rules and its record on its members' computers. No server and no maker of an app can overrule what the members sign.",
   getStarted: 'Get started',
-  runTests: 'Run the 15 tests',
+  runTests: 'Run the 17 tests',
   heroTerminal: ['pnpm install', 'pnpm attack'],
   // The last line of `pnpm attack`, with the number of attack files that exist when the page is built.
   attacksDone: (n: number) => `${n} of ${n} attacks were refused as the rules say.`,
@@ -123,7 +123,7 @@ export const spec = {
     },
   ],
   standsTitle: 'Where it stands',
-  standsText: 'protocol0 is at version 0.1 and nobody outside the project has reviewed it yet. Its first pilot will run with 5 to 10 people.',
+  standsText: 'protocol0 is at version 0.2 and nobody outside the project has reviewed it yet. Its first pilot will run with 5 to 10 people.',
   standsLink: 'Read what it cannot do yet',
 
   // 2 Quick start
@@ -158,13 +158,13 @@ export const spec = {
     9: 'One record can hold several groups and a community decision needs more than half of the groups.',
     10: 'A post is 1 entry signed by its writer and needs no other signature.',
     11: 'A page has a keeper and a new version takes effect only by a decision of that keeper.',
-    12: 'The constitution holds the numbers for each kind of change and the relays of the group.',
+    12: 'The constitution holds the numbers for each kind of change and the relays of the group, and its number also renames the group.',
     13: 'A guest joins with a one-time code and reads what the group leaves open and never signs.',
-    14: "A member can leave with a full copy and a removed member's keys are refused from then on.",
+    14: "A member can leave with a full copy, a removed member's keys are refused from then on, and a decision can close the group.",
     15: 'A helper is an AI with its own key and its signature never counts.',
     16: 'Entries are sealed so that a relay or anyone without a key cannot read them.',
     17: 'Copies pass entries through relays that cannot change an entry or make one.',
-    18: 'A group moves to another version only by a decision at the number for the constitution.',
+    18: 'A group moves to another version only by a decision at the number for the constitution, and a copy writes in each group by the rules of its version.',
   } as Record<number, string>,
   constitutionTitle: 'Flood Relief Network charter in short',
   constitution: [
@@ -199,10 +199,10 @@ export const spec = {
   refused: 'Refused',
   people: ['R', 'O', 'I', 'J', 'YS'],
 
-  // 6 The 15 attack tests (the terminal lists all 15)
+  // 6 The 17 attack tests (the terminal lists all 17)
   testsLead:
-    'The 15 tests attack a community with changed entries, forged signatures, a silent relay and orders from its maker. Anyone can run the tests with 1 command in the protocol0 project folder.',
-  readTests: 'Read the 15 tests',
+    'The 17 tests attack a community with changed entries, forged signatures, a silent relay and orders from its maker. Anyone can run the tests with 1 command in the protocol0 project folder.',
+  readTests: 'Read the 17 tests',
   terminalCommand: 'pnpm attack',
   // The terminal shows what `pnpm attack` prints for each test: "N. Title" and then "Held".
   heldWord: 'Held',
@@ -247,11 +247,11 @@ export const spec = {
 };
 
 export const tests = {
-  title: 'The 15 attack tests',
+  title: 'The 17 attack tests',
   description:
-    'Each of the 15 attack tests of protocol0 attacks a community the way a cheating member, a broken relay or the maker could and passes only when every copy refuses the attack or ends in the same state.',
+    'Each of the 17 attack tests of protocol0 attacks a community the way a cheating member, a broken relay or the maker could and passes only when every copy refuses the attack or ends in the same state.',
   indexTitle: 'On this page',
-  h1: 'The 15 attack tests',
+  h1: 'The 17 attack tests',
   intro:
     'Each test attacks a community the way a cheating member, a broken relay or the maker could. A test passes only when every copy refuses the attack or ends in the same state.',
   terminalCommand: 'pnpm attack',
@@ -265,13 +265,13 @@ export const tests = {
   pillRefused: 'Refused',
   pillAgrees: 'Every copy agrees',
   groups: [
-    { id: 'cheats', title: 'When a member cheats', icon: 'users', color: '#c2410c', tests: [2, 3, 7, 8, 12] },
+    { id: 'cheats', title: 'When a member cheats', icon: 'users', color: '#c2410c', tests: [2, 3, 7, 8, 12, 16, 17] },
     { id: 'maker', title: 'When the maker tries to rule', icon: 'laptop', color: '#be185d', tests: [4, 10] },
     { id: 'network', title: 'When the network fails', icon: 'link', color: '#0369a1', tests: [1, 9, 11] },
     { id: 'helper', title: 'When the helper oversteps', icon: 'bot', color: '#7c3aed', tests: [5, 6] },
     { id: 'communities', title: 'In communities and teams', icon: 'layers', color: '#0f766e', tests: [13, 14, 15] },
   ],
-  // The 14 tests that have a file, and test 15. The titles are the titles inside the files of protocol0-tests/src/attacks/.
+  // The 17 tests. The titles are the titles inside the files of protocol0-tests/src/attacks/.
   items: {
     1: { file: 'a01-silent-copies.ts', title: 'Copies go silent', attack: '2 of 5 copies go silent while the other 3 propose, sign and decide a rule change.', result: 'The 3 decide and after the 2 come back all 5 copies hold the same state.', kind: 'agrees' },
     2: { file: 'a02-changed-entry.ts', title: 'A changed old entry', attack: '1 member changes an old entry in his own copy and offers that copy to the others.', result: 'Every copy refuses it and names the changed entry by its number and its code. A new computer that never saw the true entry refuses it as well.', kind: 'refused' },
@@ -288,6 +288,8 @@ export const tests = {
     13: { file: 'a13-community.ts', title: 'A community of 5 groups', attack: 'A community of 5 groups of 5 holds 3 proposals with signatures spread in different ways.', result: 'All 25 copies agree that only the third proposal is decided because it has signatures from 3 groups.', kind: 'agrees' },
     14: { file: 'a14-pause.ts', title: 'A pause and an appeal', attack: 'A team pauses a member for 30 days and the member posts anyway. Then the group signs an objection to the pause.', result: 'Every copy refuses the posts during the pause and after the objection the member posts again.', kind: 'agrees' },
     15: { file: null, title: '2 rival moderator lists', attack: '2 proposals change the moderator list in different ways and both reach their number.', result: 'Every copy accepts only 1 of them so the community never has 2 moderator lists.', kind: 'refused' },
+    16: { file: 'a16-rename-few.ts', title: 'A rename with too few signatures', attack: '1 member renames the group with his own signature only, then with 3 of 5 when the constitution asks for 4.', result: 'Every copy refuses both renames and the name stays as it was until a fourth member signs.', kind: 'refused' },
+    17: { file: 'a17-closed-group.ts', title: 'Writing in a closed group', attack: 'The group closes by a decision and then 1 member writes a post and a proposal in it with a changed app.', result: 'Every copy refuses the post and the proposal and keeps the full record.', kind: 'refused' },
   } as Record<number, { file: string | null; title: string; attack: string; result: string; kind: 'refused' | 'agrees' }>,
 };
 
@@ -453,11 +455,11 @@ export const pages: Record<DocId, DocWords> = {
   },
   'attack-tests': {
     path: '/docs/attack-tests/',
-    name: 'The 15 attack tests',
-    title: 'The 15 attack tests',
+    name: 'The 17 attack tests',
+    title: 'The 17 attack tests',
     // The attack tests page computes its description and its lead from the number of attack files (see attackTests below).
-    description: 'protocol0 comes with 15 attack tests that try to break a community on purpose. Read what each one tries and run them yourself.',
-    lead: 'protocol0 comes with 15 attack tests. Each one attacks a community on purpose and shows what every copy does about it.',
+    description: 'protocol0 comes with 17 attack tests that try to break a community on purpose. Read what each one tries and run them yourself.',
+    lead: 'protocol0 comes with 17 attack tests. Each one attacks a community on purpose and shows what every copy does about it.',
   },
 };
 
@@ -735,7 +737,10 @@ export const codeReference = {
     MORE_THAN_HALF: 'This threshold needs more than half of the members and is the default of a new community.',
     TWO_OF_THREE: 'This threshold needs at least 2 of every 3 members.',
     EVERYONE: 'This threshold needs every member of the body to sign.',
-    PROTOCOL: 'It holds the version of protocol0 and its code and the first entry of a record names both.',
+    PROTOCOL: 'It holds the version that a new community starts on and its code, and the first entry of a record names both.',
+    PROTOCOL_0_1: 'It holds version 0.1 and its code, which every community made before version 0.2 still runs.',
+    PROTOCOL_0_2: 'It holds version 0.2 and its code, the version in which a community can rename and close itself.',
+    VERSIONS: 'It lists every version this package runs, and a copy writes in each community by the rules of its version.',
     RULE_NAMES: 'It lists the 18 rules of protocol0 in order, and the code of the version is made from this list.',
     memberId: 'It turns the first signing key of a member into the id of that member.',
   } as Record<string, string>,
@@ -758,35 +763,35 @@ export const fixedRule = {
     2: 'A member is a name and a list of keys and each computer or app of the member has its own key. A member counts once however many of its keys sign.',
     5: 'A proposal names what changes, the deciding body and the number it needs. When enough different members of that body have signed, the change takes effect in every copy.',
     11: 'A page has a name, a keeper and versions. A new version takes effect only by a decision of its keeper and the keeper is the group or a team.',
-    12: 'The constitution holds the number that each kind of change needs. It also holds the lifetime of a proposal, the rules for guests, the relay addresses and the version of protocol0.',
+    12: 'The constitution holds the number that each kind of change needs. It also holds the lifetime of a proposal, the rules for guests, the relay addresses and the version of protocol0. Its number also renames the group.',
     13: 'A newcomer joins with a one-time code and becomes a guest. A guest never signs and becomes a member only by a decision on the member list.',
-    14: 'A member can leave and keep the full copy. A decision on the member list removes a member and every copy then refuses the keys of that member.',
+    14: 'A member can leave and keep the full copy. A decision on the member list removes a member and every copy then refuses the keys of that member. A decision at the number for the constitution closes the group, and an objection to it opens the group again.',
     15: 'A helper is an AI with its own key and its signature never counts. It reads only the pages that a decision opened to it.',
     17: 'Copies pass entries through the relays that the constitution lists. A relay cannot make an entry and every copy sees it when a relay changes one.',
   } as Record<number, string>,
 };
 
-// ----- The 15 attack tests
+// ----- The 17 attack tests
 
 // `n` is the number of attack files that exist when the page is built. The words say what is true today and
-// they change by themselves when the app session adds test 15.
+// they change by themselves when a test is added.
 export const attackTests = {
   description: (n: number) =>
-    n >= 15
-      ? 'protocol0 comes with 15 attack tests that try to break a community on purpose. Read what each one tries and run them yourself.'
-      : `protocol0 comes with 15 attack tests and ${n} of them run today. Read what each one tries and run the ones that exist yourself.`,
+    n >= 17
+      ? 'protocol0 comes with 17 attack tests that try to break a community on purpose. Read what each one tries and run them yourself.'
+      : `protocol0 comes with 17 attack tests and ${n} of them run today. Read what each one tries and run the ones that exist yourself.`,
   lead: (n: number) =>
-    n >= 15
-      ? 'protocol0 comes with 15 attack tests. Each one attacks a community on purpose and shows what every copy does about it.'
-      : `protocol0 comes with 15 attack tests and ${n} of them run today while the rest come with the next build. Each one attacks a community on purpose and shows what every copy does about it.`,
+    n >= 17
+      ? 'protocol0 comes with 17 attack tests. Each one attacks a community on purpose and shows what every copy does about it.'
+      : `protocol0 comes with 17 attack tests and ${n} of them run today while the rest come with the next build. Each one attacks a community on purpose and shows what every copy does about it.`,
   steps: (n: number) => [
     {
       title: 'What the tests do',
       text: [
         'An attack test builds a community, lets one member or one relay break a rule on purpose and checks that every copy refuses it.',
-        n >= 15
-          ? 'The [Tests](/tests/) page lists the 15 attacks with the result of each.'
-          : 'The [Tests](/tests/) page lists the 15 attacks with the result of each and test 15 comes with the next build.',
+        n >= 17
+          ? 'The [Tests](/tests/) page lists the 17 attacks with the result of each.'
+          : 'The [Tests](/tests/) page lists the 17 attacks with the result of each and test 17 comes with the next build.',
       ],
     },
     {
@@ -794,5 +799,5 @@ export const attackTests = {
       text: ['Run this command in the folder of the protocol0 project and it prints a plain table with 1 row for each attack.'],
     },
   ],
-  linkText: 'Read the 15 attack tests',
+  linkText: 'Read the 17 attack tests',
 };

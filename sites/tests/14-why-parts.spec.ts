@@ -127,7 +127,7 @@ for (const width of [1440, 390]) {
         limits: (document.getElementById('limits') as HTMLElement).innerText,
       };
     });
-    const parts = ['Why it matters', 'Quick start', 'The 18 rules', 'The record', 'Every copy checks', 'The 15 attack tests', 'Apps on protocol0', 'Inspired by PolicyKit', 'What it cannot do yet'];
+    const parts = ['Why it matters', 'Quick start', 'The 18 rules', 'The record', 'Every copy checks', 'The 17 attack tests', 'Apps on protocol0', 'Inspired by PolicyKit', 'What it cannot do yet'];
     const ids = ['why', 'quick-start', 'rules', 'record', 'copies', 'tests', 'apps', 'policykit', 'limits'];
     expect(r.index.map((i) => i.text), '"On this page" lists the 9 parts with their numbers').toEqual(parts.map((p, i) => `${i + 1} ${p}`));
     expect(r.index.map((i) => i.href)).toEqual(ids.map((id) => '#' + id));
