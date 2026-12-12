@@ -102,19 +102,19 @@ export const home = {
     p0Title: 'On protocol0',
     p0Text: 'The members hold every copy of their community and no maker or host can switch it off. Moderators change only when enough members sign and the members can open their community in another app.',
     standsLabel: 'Where it stands.',
-    stands: 'protocol0 is at version 0.2 and nobody outside the project has reviewed it yet. A first group of 7 people used it together on 11 December 2026.',
+    stands: 'protocol0 is at version 0.2 and nobody outside the project has reviewed it yet. A first group of 7 people used it together in 2026.',
   },
 
   // The first group, right after the part that holds "Where it stands". Only what the record of that group shows.
   firstGroup: {
     title: 'The first group',
-    lead: 'On 11 December 2026, 7 people used Pubstad together for the first time, each on their own Mac or Windows laptop.',
+    lead: 'In 2026, 7 people used Pubstad together for the first time, each on their own Mac or Windows laptop.',
     items: [
       { title: 'Joined by decision', text: '6 people joined, each admitted by a decision of the members.' },
       { title: '4 of 7 decide', text: 'A plan and a money rule passed when 4 of the 7 signed.' },
       { title: 'The founder alone', text: 'In a test, the person who started the group proposed alone to delete the rule. It stayed at 1 of 7.' },
       { title: 'An objection', text: 'A member objected. When 4 of 7 signed the objection, the rule was undone on every computer.' },
-      { title: 'A cheat refused', text: 'A second app tried to make its own rule with 1 signature. Every copy refused it.' },
+      { title: 'A cheat refused', text: 'A second app tried to make its own rule with 1 signature. Pubstad on the founder\'s computer refused it.' },
       { title: 'A new name', text: 'The group renamed itself by a decision of 4 of 7.' },
     ],
   },

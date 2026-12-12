@@ -92,7 +92,7 @@ Everything the library offers is exported from its entry point, and apps use not
 
 ## Tests
 
-The project holds 15 attack tests that try to break the rules, such as a decision with too few signatures.
+The project has 17 attack tests that try to break the rules, such as a decision with too few signatures.
 Run them from the project folder with `pnpm attack`, which prints a plain table of every attack.
 
 ## Licence

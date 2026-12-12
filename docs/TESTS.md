@@ -1,11 +1,11 @@
-# The 15 attack tests in plain words
+# The 17 attack tests in plain words
 
 Run all of them with 1 command in the project folder:
 
     pnpm attack
 
 It prints a table: the test, what was tried, and what every copy did. `pnpm test` runs the same
-15 attacks as tests, together with the unit tests, and prints 1 line for each attack.
+17 attacks as tests, together with the unit tests, and prints 1 line for each attack.
 
 Each test builds real copies of a group, with real keys, on this computer. No server takes part.
 
@@ -26,6 +26,8 @@ Each test builds real copies of a group, with real keys, on this computer. No se
 | 13 | A community of 5 groups of 5 holds 3 proposals, signed 2,2,2,2,2 and 5,5,2,0,0 and 3,3,3,0,0. | The first is not decided (10 signatures, 0 groups). The second is not decided (12 signatures, 2 groups). The third is decided (9 signatures, 3 groups). |
 | 14 | A team pauses a member for 30 days. That member posts. Then the group objects to the pause. | Refuse the posts during the pause. The member can still read and object. After the objection the member posts again. |
 | 15 | 2 rival moderator lists are open. The first to reach its number takes effect. The second list then gets enough signatures to reach its number too. | Close the second list as replaced when the first takes effect. It never takes effect, even after it reaches its number. Every copy, also one that read the entries in another order, keeps the first list. |
+| 16 | 1 member renames the group with fewer signatures than the number for the constitution. | Refuse the rename. The name stays the same in every copy. |
+| 17 | A decision closed the group. 1 member still writes a post and a proposal in it. | Refuse the post and the proposal. Only an objection to the closing still counts in a closed group. |
 
 The code of each test is in `protocol0-tests/src/attacks/`, and each test file is in `protocol0-tests/test/`.
 

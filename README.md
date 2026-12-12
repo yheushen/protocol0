@@ -14,7 +14,7 @@ Pubstad holds no rule of its own, so any other app that runs protocol0 checks th
 | Folder | What it holds |
 |---|---|
 | `protocol0` | The rules as a TypeScript library, which knows nothing about Pubstad. |
-| `protocol0-tests` | The 15 attack tests, the 5 attacks of a fresh review, and the border check. |
+| `protocol0-tests` | The 17 attack tests, the 10 attacks of 2 fresh reviews, and the border check. |
 | `pubstad` | The Electron app, which runs protocol0 and adds the screens. |
 | `tiny-example` | A second small command line app, which proves that 2 apps can share 1 record. |
 | `relay` | A small server that passes sealed entries between computers and does nothing else. |
@@ -30,7 +30,7 @@ You need Node 20 or later and pnpm. Run these 4 commands in the project folder, 
     pnpm check:border
 
 - `pnpm test` runs every test of every package, and prints 1 line for each attack test.
-- `pnpm attack` prints a plain table of the 15 attacks, with what was tried and what every copy did.
+- `pnpm attack` prints a plain table of the 17 attacks, with what was tried and what every copy did.
 - `pnpm check:border` checks that protocol0 uses no code from the other folders.
 
 Each attack builds real copies of a group, with real keys, on your own computer, and no server takes part.
